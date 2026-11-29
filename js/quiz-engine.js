@@ -145,7 +145,7 @@ function showQuestion() {
 function renderMultipleChoice(q, index) {
   return `
     <div class="q" data-index="${index}" data-type="multiple_choice" data-correct="${q.c}">
-      <div class="q-num">Вопрос ${index + 1} из ${TEST_DATA.questions.length}</div>
+      <div class="q-num">Вопрос ${index} из ${TEST_DATA.questions.length}</div>
       <div class="qt">${q.q}</div>
       <div class="opts">
         ${q.opts.map((opt, i) => `<div class="opt" onclick="selectMC(this, ${i})">${opt}</div>`).join('')}
