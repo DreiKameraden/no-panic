@@ -1,0 +1,414 @@
+{
+  "name": "Комплексный грамматический тест:",
+  "subtitle": "Акцент на грамматические структуры, времена, артикли и синтаксис",
+  "timeLimit": 1800,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "q": "Выберите правильную форму Present Simple Passive: The house ___ every day.",
+      "opts": [
+        "is cleaned",
+        "cleans",
+        "cleaned",
+        "is cleaning"
+      ],
+      "c": 0
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя сравнительную степень прилагательного. My brother is ___ (tall) than me.",
+      "answer": "taller"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct reflexive pronoun: I bought this book for ___.",
+      "opts": [
+        "me",
+        "myself",
+        "mine",
+        "my"
+      ],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct modal verb for strict prohibition: You ___ smoke here.",
+      "opts": [
+        "don't have to",
+        "mustn't",
+        "shouldn't",
+        "needn't"
+      ],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Составьте вопрос в Present Simple. ___ she have a nephew?",
+      "answer": "Does"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form of 'to have': She ___ a big family.",
+      "opts": [
+        "have",
+        "has",
+        "is having",
+        "had"
+      ],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя Present Continuous. Listen! They ___ (play) football now.",
+      "answer": "are playing"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form after 'enjoy': I enjoy ___ TV in the evening.",
+      "opts": [
+        "to watch",
+        "watching",
+        "watch",
+        "watches"
+      ],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct time preposition: We have English classes ___ 9 o'clock.",
+      "opts": [
+        "in",
+        "on",
+        "at",
+        "by"
+      ],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя форму будущего времени (спонтанное решение). I think it ___ (rain) tomorrow.",
+      "answer": "will rain"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form after 'decide': She decided ___ by train.",
+      "opts": [
+        "to go",
+        "go",
+        "going",
+        "went"
+      ],
+      "c": 0
+    },
+    {
+      "type": "fill_blank",
+      "q": "Поставьте наречие частотности. He is ___ late. (всегда)",
+      "answer": "always"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form: ___ two bathrooms in this detached house.",
+      "opts": [
+        "There is",
+        "There are",
+        "It is",
+        "They are"
+      ],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Are there ___ apples in the kitchen?",
+      "opts": [
+        "some",
+        "any",
+        "no",
+        "one"
+      ],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Вставьте модальный глагол для вежливой просьбы. ___ you help me, please?",
+      "answer": "Could"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "The bank is ___ the post office (находится напротив).",
+      "opts": [
+        "under",
+        "opposite",
+        "between",
+        "inside"
+      ],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Составьте специальный вопрос. ___ is the nearest square?",
+      "answer": "Where"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "I need ___ to drink. I am very thirsty.",
+      "opts": [
+        "anything",
+        "something",
+        "nothing",
+        "anyone"
+      ],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Дополните этикетную формулу. Should you have any questions, ___ free to ask.",
+      "answer": "feel"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the uncountable noun:",
+      "opts": [
+        "A sandwich",
+        "Milk",
+        "A bottle"
+      ],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Тема 1.4: Вставьте much или many. How ___ milk do we need?",
+      "answer": "much"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "There are ___ students in the classroom. (небольшое количество, исчисляемое, позитивный оттенок)",
+      "opts": [
+        "a few",
+        "a little",
+        "much",
+        "any"
+      ],
+      "c": 0
+    },
+    {
+      "type": "fill_blank",
+      "q": "Вставьте подходящий неопределенный артикль. I bought ___ new blouse yesterday.",
+      "answer": "a"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "he is ___ honest person.",
+      "opts": [
+        "a",
+        "an",
+        "the",
+        "-"
+      ],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Вставьте much, many, little или few. I don't have ___ money right now.",
+      "answer": "much"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Which noun is ALWAYS plural in English?",
+      "opts": [
+        "shirt",
+        "shoe",
+        "trousers",
+        "hat"
+      ],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Вставьте слово, обозначающее арифметическое действие. Five ___ three equals eight.",
+      "answer": "plus"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "What is the correct plural form of 'analysis' (Greek origin)?",
+      "opts": [
+        "analysises",
+        "analyses",
+        "analysis",
+        "analyseses"
+      ],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Which word has the same form for singular and plural (invariant)?",
+      "opts": [
+        "dog",
+        "cat",
+        "sheep",
+        "box"
+      ],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя Past Simple (regular verb). She ___ (cook) dinner yesterday.",
+      "answer": "cooked"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct Past Simple irregular form: I ___ a cold last week.",
+      "opts": [
+        "catched",
+        "catch",
+        "caught",
+        "catching"
+      ],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя конструкцию used to. I ___ (use) to play football, but now I prefer yoga.",
+      "answer": "used"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct negative form of 'used to': I ___ like vegetables.",
+      "opts": [
+        "didn't use to",
+        "didn't used to",
+        "don't used to",
+        "wasn't used to"
+      ],
+      "c": 0
+    },
+    {
+      "type": "fill_blank",
+      "q": "Напишите множественное число слова 'foot' (внутренняя флексия). One foot, two ___.",
+      "answer": "feet"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct infinitive form: I want ___ Paris next year.",
+      "opts": [
+        "visit",
+        "to visit",
+        "visiting",
+        "visited"
+      ],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct indefinite pronoun: ___ wants to be happy.",
+      "opts": [
+        "Someone",
+        "Anyone",
+        "Everyone",
+        "No one"
+      ],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя сравнительную степень наречия. He runs ___ (fast) than his brother.",
+      "answer": "faster"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the adverb of place: Please put the luggage ___.",
+      "opts": [
+        "here",
+        "yesterday",
+        "soon",
+        "always"
+      ],
+      "c": 0
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя инфинитив. She needs ___ (buy) a ticket.",
+      "answer": "to buy"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the superlative adverb: Who runs the ___ in your family?",
+      "opts": [
+        "fast",
+        "faster",
+        "fastest",
+        "most fast"
+      ],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "The book was written ___ a famous author. (Passive agent)",
+      "opts": [
+        "from",
+        "by",
+        "with",
+        "of"
+      ],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct future form for a planned action: I ___ visit my grandparents next week.",
+      "opts": [
+        "will",
+        "am going to",
+        "go",
+        "am going"
+      ],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Используйте конструкцию there is/are в отрицании. ___ (not) any milk in the fridge.",
+      "answer": "There isn't"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct article (Zero article for generalization): I love ___ music.",
+      "opts": [
+        "a",
+        "the",
+        "∅ (Zero)",
+        "an"
+      ],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Напишите Past Simple форму неправильного глагола 'eat'. Yesterday I ___ an apple.",
+      "answer": "ate"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the Perfect Infinitive form: He claims ___ 20 countries already.",
+      "opts": [
+        "to visit",
+        "visiting",
+        "to have visited",
+        "to be visited"
+      ],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the Passive Infinitive form: The ticket needs ___ at least a week before departure.",
+      "opts": [
+        "to book",
+        "to be booked",
+        "booking",
+        "book"
+      ],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя Present Simple (3rd person singular). My sister ___ (study) programming.",
+      "answer": "studies"
+    }
+  ]
+}

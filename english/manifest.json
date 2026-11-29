@@ -162,7 +162,7 @@
 
   ],
   "finalTest": {
-    "file": "tests/test-final.json",
+    "file": "tests/final1.json",
     "title": "⭐ Final Assessment",
     "description": "Итоговый тест по всем материалам курса",
     "questions": 20,
