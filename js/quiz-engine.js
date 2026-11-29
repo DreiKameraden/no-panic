@@ -162,7 +162,7 @@ function selectMC(el, idx) {
   if (idx === correct) score++;
   q.querySelectorAll('.opt').forEach((o, i) => {
     o.style.pointerEvents = 'none';
-    if (i + 1 === correct) o.classList.add('ok');
+    if (i === correct) o.classList.add('ok');
     else if (o === el) o.classList.add('no');
   });
   setTimeout(() => { currentQ++; showQuestion(); }, 600);
