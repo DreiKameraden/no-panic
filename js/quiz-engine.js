@@ -1,6 +1,6 @@
 /* =========================================
    quiz-engine.js — Универсальный движок тестов
-   Исправлено: fill_blank + гарантированная отправка без CORS ошибок
+   Исправлено: двойная отправка, таймер, номера ошибок
    ========================================= */
 
 // ====== ЧИТАЕМ ПАРАМЕТРЫ ИЗ URL ======
@@ -32,8 +32,10 @@ let score = 0;
 let currentQ = 0;
 let timeLeft = 900;
 let timerInterval = null;
+let transitionTimer = null;
 let testStarted = false;
 let testFinished = false;
+let wrongQuestions = [];   // номера вопросов (с 1), где ответ неверный
 
 // ====== ЗАГРУЖАЕМ JSON ======
 fetch(testPath.endsWith('.json') ? testPath : `${testPath}.json`)
@@ -62,14 +64,15 @@ fetch(testPath.endsWith('.json') ? testPath : `${testPath}.json`)
   });
 
 // ====== ЗАЩИТА ОТ ЗАКРЫТИЯ ВКЛАДКИ ======
-window.addEventListener('beforeunload', (e) => {
+function handleBeforeUnload(e) {
   if (testStarted && !testFinished) {
-    sendResultSync(true); // Отправляем как "незавершенный"
+    sendResultSync(true);
     e.preventDefault();
-    e.returnValue = 'Тест ещё не завершён! Результат будет сохранен.';
+    e.returnValue = 'Тест ещё не завершён! Результат будет сохранён.';
     return e.returnValue;
-    }
-});
+  }
+}
+window.addEventListener('beforeunload', handleBeforeUnload);
 
 // ====== СТАРТ ТЕСТА ======
 function startTest() {
@@ -77,15 +80,15 @@ function startTest() {
     alert("Тест ещё загружается, подождите...");
     return;
   }
-  
+
   const name = document.getElementById('studentName').value.trim();
   const group = document.getElementById('studentGroup').value.trim();
-  
+
   if (name.length < 3 || group.length < 2) {
     alert("Введите ФИО (минимум 3 символа) и номер группы");
     return;
   }
-  
+
   studentName = name;
   studentGroup = group;
   testStarted = true;
@@ -121,20 +124,21 @@ function updateTimerDisplay() {
 
 // ====== РЕНДЕР ВОПРОСА ======
 function showQuestion() {
+  if (testFinished) return;                 // защита от «хвостовых» переходов
   if (currentQ >= TEST_DATA.questions.length) {
     finishTest();
     return;
   }
-  
+
   const q = TEST_DATA.questions[currentQ];
   const progress = ((currentQ) / TEST_DATA.questions.length) * 100;
   document.getElementById('progressFill').style.width = progress + '%';
-  
+
   let html = '';
   switch (q.type) {
     case 'multiple_choice': html = renderMultipleChoice(q, currentQ); break;
-    case 'true_false': html = renderTrueFalse(q, currentQ); break;
-    case 'fill_blank': html = renderFillBlank(q, currentQ); break;
+    case 'true_false':      html = renderTrueFalse(q, currentQ); break;
+    case 'fill_blank':      html = renderFillBlank(q, currentQ); break;
     case 'multiple_select': html = renderMultipleSelect(q, currentQ); break;
     default: html = `<div class="q"><div class="qt">Неизвестный тип: ${q.type}</div></div>`;
   }
@@ -160,12 +164,13 @@ function selectMC(el, idx) {
   q.dataset.done = "1";
   const correct = parseInt(q.dataset.correct);
   if (idx === correct) score++;
+  else wrongQuestions.push(currentQ + 1);
   q.querySelectorAll('.opt').forEach((o, i) => {
     o.style.pointerEvents = 'none';
     if (i === correct) o.classList.add('ok');
     else if (o === el) o.classList.add('no');
   });
-  setTimeout(() => { currentQ++; showQuestion(); }, 600);
+  transitionTimer = setTimeout(() => { currentQ++; showQuestion(); }, 600);
 }
 
 // ====== ТИП 2: Правда / Ложь ======
@@ -188,13 +193,14 @@ function selectTF(el, val) {
   q.dataset.done = "1";
   const correct = q.dataset.correct === "true";
   if (val === correct) score++;
+  else wrongQuestions.push(currentQ + 1);
   q.querySelectorAll('.opt').forEach(o => {
     o.style.pointerEvents = 'none';
     if (o.textContent.includes("True") && correct) o.classList.add('ok');
     else if (o.textContent.includes("False") && !correct) o.classList.add('ok');
     else if (o === el && val !== correct) o.classList.add('no');
   });
-  setTimeout(() => { currentQ++; showQuestion(); }, 600);
+  transitionTimer = setTimeout(() => { currentQ++; showQuestion(); }, 600);
 }
 
 // ====== ТИП 3: Ввод текста ======
@@ -223,13 +229,14 @@ function checkFB(inputEl) {
   q.dataset.done = "1";
   const isCorrect = userAnswer === correct;
   if (isCorrect) score++;
+  else wrongQuestions.push(currentQ + 1);
   inputEl.disabled = true;
   inputEl.style.borderColor = isCorrect ? 'var(--accent-4)' : 'var(--danger)';
   inputEl.style.background = isCorrect ? 'rgba(52,211,153,0.15)' : 'rgba(239,68,68,0.15)';
   const btn = q.querySelector('button');
   btn.disabled = true;
   btn.style.opacity = '0.5';
-  setTimeout(() => { currentQ++; showQuestion(); }, 1000);
+  transitionTimer = setTimeout(() => { currentQ++; showQuestion(); }, 1000);
 }
 
 // ====== ТИП 4: Выбор нескольких ======
@@ -268,6 +275,7 @@ function checkMS(el) {
   const selected = q.dataset.selected ? JSON.parse(q.dataset.selected) : [];
   const isCorrect = correct.length === selected.length && correct.every(c => selected.includes(c));
   if (isCorrect) score++;
+  else wrongQuestions.push(currentQ + 1);
   q.querySelectorAll('.opt').forEach((o, i) => {
     o.style.pointerEvents = 'none';
     if (correct.includes(i)) o.classList.add('ok');
@@ -275,34 +283,39 @@ function checkMS(el) {
   });
   el.disabled = true;
   el.style.opacity = '0.5';
-  setTimeout(() => { currentQ++; showQuestion(); }, 1200);
+  transitionTimer = setTimeout(() => { currentQ++; showQuestion(); }, 1200);
 }
 
 // ====== ЗАВЕРШЕНИЕ ТЕСТА ======
 function finishTest() {
   if (testFinished) return;
   testFinished = true;
+
+  // Останавливаем таймер и возможный «хвостовой» переход
   clearInterval(timerInterval);
+  if (transitionTimer) { clearTimeout(transitionTimer); transitionTimer = null; }
+
+  // Снимаем защиту от закрытия вкладки — тест завершён
+  window.removeEventListener('beforeunload', handleBeforeUnload);
 
   document.getElementById('quizScreen').classList.remove('active');
   document.getElementById('resultScreen').classList.add('active');
 
   document.getElementById('scoreBig').textContent = `${score}/${TEST_DATA.questions.length}`;
-  
+
   const pct = (score / TEST_DATA.questions.length) * 100;
   let grade = "";
   if (pct >= 90) grade = "Оценка: 5 (Отлично)";
   else if (pct >= 75) grade = "Оценка: 4 (Хорошо)";
   else if (pct >= 50) grade = "Оценка: 3 (Удовлетворительно)";
   else grade = "Оценка: 2 (Пересдача)";
-  
+
   document.getElementById('gradeBig').textContent = grade;
 
-  // Вызываем отправку
   sendResult(false);
 }
 
-// ====== ОТПРАВКА В GOOGLE ТАБЛИЦУ (ЕДИНСТВЕННЫЙ ПРАВИЛЬНЫЙ ВАРИАНТ) ======
+// ====== ОТПРАВКА В GOOGLE ТАБЛИЦУ (ЕДИНСТВЕННЫЙ МЕТОД) ======
 function sendResult(incomplete) {
   console.log("🔄 Запуск отправки данных...");
   sendResultSync(incomplete, null);
@@ -312,35 +325,28 @@ function sendResultSync(incomplete, data = null) {
   if (!data) {
     const namePart = studentName.substring(0, 3).toUpperCase().replace(/[^A-ZА-Я]/g, 'X').padEnd(3, 'X');
     const code = `${namePart}-${score}-${Math.floor(1000 + Math.random() * 9000)}`;
-    
+
     data = {
       testName: TEST_DATA ? TEST_DATA.name : "Unknown",
       group: studentGroup,
       studentName: studentName,
       score: score,
       total: TEST_DATA ? TEST_DATA.questions.length : 0,
-      grade: score >= ((TEST_DATA?.questions.length || 0) * 0.9) ? "5" : score >= ((TEST_DATA?.questions.length || 0) * 0.75) ? "4" : score >= ((TEST_DATA?.questions.length || 0) * 0.5) ? "3" : "2",
+      grade: score >= ((TEST_DATA?.questions.length || 0) * 0.9) ? "5"
+           : score >= ((TEST_DATA?.questions.length || 0) * 0.75) ? "4"
+           : score >= ((TEST_DATA?.questions.length || 0) * 0.5) ? "3" : "2",
       code: code,
       incomplete: incomplete ? "YES" : "NO",
+      wrongQuestions: wrongQuestions.join(','),   // например "2,5,7" — одна ячейка
+      answeredCount: score + wrongQuestions.length,
       timestamp: new Date().toISOString()
     };
   }
 
   console.log("📤 Данные для отправки:", data);
 
-  // Метод 1: sendBeacon (Самый надежный, работает при закрытии вкладки)
-  // КРИТИЧЕСКИ ВАЖНО: type: 'text/plain' предотвращает CORS preflight запрос
+  // Только sendBeacon — предотвращает дублирование записей
   const blob = new Blob([JSON.stringify(data)], { type: 'text/plain' });
   const beaconSent = navigator.sendBeacon(SCRIPT_URL, blob);
   console.log("📡 sendBeacon:", beaconSent ? "✅ Успешно поставлен в очередь" : "⚠️ Отклонен браузером");
-
-  // Метод 2: Fetch как подстраховка
-  // КРИТИЧЕСКИ ВАЖНО: mode: 'no-cors' и ОТСУТСТВИЕ явного Content-Type предотвращают блокировку
-  fetch(SCRIPT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    body: JSON.stringify(data)
-  })
-  .then(() => console.log("✅ Fetch: запрос ушёл (fire-and-forget)"))
-  .catch(err => console.error("❌ Fetch ошибка:", err));
 }

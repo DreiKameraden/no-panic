@@ -165,8 +165,8 @@
     "file": "tests/final1.json",
     "title": "⭐ Final Assessment",
     "description": "Итоговый тест по всем материалам курса",
-    "questions": 20,
-    "time": 20,
+    "questions": 48,
+    "time": 30,
     "groups": [""]
   }
 }
