@@ -34,77 +34,45 @@
           "icon": ""
         }
       ]
+    },    
+    {
+      "id": "theme-b1-2",
+      "level": "B1",
+      "unit": 1,
+      "canDo": "",
+      "grammar": "",
+      "vocabulary": "",
+      "product": "",
+      "material": {
+        "file": "materials/themes/b1_2.md",
+        "title": "Lesson 2. Reply to email",
+        "description": "",
+        "type": ""
+      },
+      "test": {
+        "file": "tests/themes/b1-2.json",
+        "title": "Тест по теме",
+        "description": "Проверка базовой грамматики",
+        "questions": 40,
+        "time": 30
+      },
+      "groups": ["B1-B2"],
+      "branches": [
+        {
+          "title": "Passive",
+          "file": "materials/grammar/passive.md",
+          "icon": ""
+        },
+        {
+          "title": "",
+          "file": "",
+          "icon": ""
+        }
+      ]
     },
 
-    {
-      "id": "9.1",
-      "material": {
-        "file": "materials/09/01.md",
-        "title": "Лекция №1",
-        "description": "",
-        "type": "Лекция"
-      },
-      "test": {
-        "file": "tests/09/01.json",
-        "title": "Test 1",
-        "description": "",
-        "questions": 15,
-        "time": 15
-      },
-      "groups": ["09"]
-    },
-    {
-      "id": "9.2",
-      "material": {
-        "file": "materials/09/02.md",
-        "title": "Лекция №2",
-        "description": "",
-        "type": "Лекция"
-      },
-      "test": {
-        "file": "tests/09/02.json",
-        "title": "Test 2",
-        "description": "",
-        "questions": 10,
-        "time": 15
-      },
-      "groups": ["09"]
-    },
-    {
-      "id": "9.3",
-      "material": {
-        "file": "materials/09/03.md",
-        "title": "Лекция №3",
-        "description": "",
-        "type": "Лекция"
-      },
-      "test": {
-        "file": "tests/09/03.json",
-        "title": "Test 3",
-        "description": "",
-        "questions": 10,
-        "time": 15
-      },
-      "groups": ["09"]
-    },
-    {
-      "id": "9.4",
-      "material": {
-        "file": "materials/09/04.md",
-        "title": "",
-        "description": "Правила, схемы и примеры использования настоящего простого времени",
-        "type": "Лекция",
-        "time": 5
-      },
-      "test": {
-        "file": "tests/09/04.json",
-        "title": "Test 4",
-        "description": "",
-        "questions": 10,
-        "time": 10
-      },
-      "groups": ["09"]
-    },
+
+
     {
       "id": "grammar-1",
       "material": {
@@ -115,50 +83,16 @@
         "time": 5
       },
       "test": {
-        "file": "tests/grammar/presence.json",
+        "file": "tests/grammar/times.json",
         "title": "Test 1",
         "description": "",
         "questions": 10,
         "time": 10
       },
       "groups": ["gr"]
-    },
-    {
-      "id": "grammar-2",
-      "material": {
-        "file": "materials/grammar/past.html",
-        "title": "Прошедшее время",
-        "description": "Правила, схемы и примеры использования прошедшего времени",
-        "type": "",
-        "time": 5
-      },
-      "test": {
-        "file": "tests/grammar/past.json",
-        "title": "Test 2",
-        "description": "",
-        "questions": 10,
-        "time": 10
-      },
-      "groups": ["gr"]
-    },
-    {
-      "id": "grammar-3",
-      "material": {
-        "file": "materials/grammar/future.html",
-        "title": "Будущее время",
-        "description": "Правила, схемы и примеры использования будущего времени",
-        "type": "",
-        "time": 5
-      },
-      "test": {
-        "file": "tests/grammar/future.json",
-        "title": "Test 3",
-        "description": "",
-        "questions": 10,
-        "time": 10
-      },
-      "groups": ["gr"]
     }
+
+
 
   ],
   "finalTest": {

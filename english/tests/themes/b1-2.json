@@ -1,0 +1,120 @@
+{
+  "name": "Условные предложения (Conditionals)",
+  "subtitle": "0, 1, 2, 3 типы, mixed conditionals, unless, инверсия",
+  "timeLimit": 1200,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form (Zero Conditional): If you ___ water to 100°C, it boils.",
+      "opts": ["heat", "will heat", "heated", "would heat"],
+      "c": 0
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки (First Conditional). If it ___ (rain) tomorrow, we will cancel the picnic.",
+      "answer": "rains"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form (First Conditional): She will pass the exam if she ___ hard.",
+      "opts": ["studies", "will study", "studied", "would study"],
+      "c": 0
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form (Second Conditional): If I ___ you, I would negotiate the salary.",
+      "opts": ["am", "was", "were", "will be"],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки (Second Conditional). What would you do if you ___ (not / have) to worry about money?",
+      "answer": "didn't have"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form (Third Conditional): If I ___ about the vacancy, I would have applied.",
+      "opts": ["knew", "had known", "have known", "would know"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки (Third Conditional). If she had prepared, she ___ (get) the job.",
+      "answer": "would have got"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form (Mixed Conditional): If I had studied harder, I ___ a manager now.",
+      "opts": ["would be", "would have been", "will be", "am"],
+      "c": 0
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct connective: I won't accept the job ___ they offer a good salary.",
+      "opts": ["if", "unless", "when", "whether"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Вставьте unless или if. ___ you prepare for the interview, you won't get the job.",
+      "answer": "Unless"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form (Zero Conditional): If my productivity ___, my social rating decreases.",
+      "opts": ["drops", "will drop", "dropped", "would drop"],
+      "c": 0
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form (First Conditional): If you work overtime, you ___ burnout.",
+      "opts": ["get", "will get", "got", "would get"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки (Second Conditional). If they ___ (offer) me a four-day week, I would accept immediately.",
+      "answer": "offered"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form after 'wish' (present regret): I wish I ___ more free time.",
+      "opts": ["have", "had", "will have", "would have"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form after 'wish' (past regret): I wish I ___ my job.",
+      "opts": ["didn't quit", "hadn't quit", "wouldn't quit", "don't quit"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки (инверсия, B2+). ___ (have) I known about the deadline, I would have applied.",
+      "answer": "Had"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form (Mixed Conditional, результат в прошлом): If I were more organised, I ___ the deadline yesterday.",
+      "opts": ["met", "would meet", "would have met", "will meet"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct form (First Conditional, negative): If you ___ apply now, you will miss the chance.",
+      "opts": ["don't", "won't", "didn't", "wouldn't"],
+      "c": 0
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки (Third Conditional). If we ___ (not / leave) early, we would have missed the train.",
+      "answer": "hadn't left"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct type: 'If I had known, I would have told you.' — Это…",
+      "opts": ["Zero Conditional", "First Conditional", "Second Conditional", "Third Conditional"],
+      "c": 3
+    }
+  ]
+}

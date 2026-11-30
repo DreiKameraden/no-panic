@@ -1,0 +1,139 @@
+{
+  "name": "Все 12 времён английского языка",
+  "subtitle": "Present / Past / Future × Simple / Continuous / Perfect / Perfect Continuous",
+  "timeLimit": 1800,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "q": "Present Simple: She ___ to work by bus every day.",
+      "opts": ["go", "goes", "is going", "has gone"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Present Simple (negative): He ___ (not / like) coffee.",
+      "answer": "doesn't like"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Present Continuous: Listen! They ___ football in the yard.",
+      "opts": ["play", "are playing", "have played", "played"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Present Continuous (question): ___ you ___ (work) now?",
+      "answer": "Are you working"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Present Perfect: I ___ my keys, so I can't open the door.",
+      "opts": ["lose", "lost", "have lost", "am losing"],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Present Perfect: She ___ (already / finish) her homework.",
+      "answer": "has already finished"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Present Perfect Continuous: I ___ for two hours and I'm tired.",
+      "opts": ["study", "am studying", "have been studying", "studied"],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Present Perfect Continuous: How long ___ you ___ (wait) for the bus?",
+      "answer": "have you been waiting"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Past Simple: We ___ to the cinema last night.",
+      "opts": ["go", "went", "have gone", "were going"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Past Simple (irregular): Yesterday I ___ (eat) an apple.",
+      "answer": "ate"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Past Continuous: At 8 PM yesterday I ___ dinner.",
+      "opts": ["cook", "cooked", "was cooking", "have cooked"],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Past Continuous: They ___ (play) when it started to rain.",
+      "answer": "were playing"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Past Perfect: By the time we arrived, the film ___.",
+      "opts": ["started", "had started", "has started", "was starting"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Past Perfect: She ___ (never / see) the sea before that trip.",
+      "answer": "had never seen"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Past Perfect Continuous: He ___ for three hours before he took a break.",
+      "opts": ["worked", "was working", "had been working", "has been working"],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Past Perfect Continuous: They ___ (wait) since morning when the bus finally came.",
+      "answer": "had been waiting"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Future Simple: I think it ___ tomorrow.",
+      "opts": ["rains", "will rain", "is raining", "rained"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Future Simple (spontaneous decision): Don't worry, I ___ (help) you.",
+      "answer": "will help"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Future Continuous: This time tomorrow I ___ on a beach.",
+      "opts": ["lie", "will lie", "will be lying", "am lying"],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Future Continuous: At 9 PM they ___ (watch) a film.",
+      "answer": "will be watching"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Future Perfect: By next June she ___ her degree.",
+      "opts": ["finishes", "will finish", "will have finished", "has finished"],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Future Perfect: By the end of the year we ___ (save) enough money.",
+      "answer": "will have saved"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Future Perfect Continuous: By 2030 he ___ here for ten years.",
+      "opts": ["works", "will work", "will have been working", "has been working"],
+      "c": 2
+    },
+    {
+      "type": "fill_blank",
+      "q": "Future Perfect Continuous: In May they ___ (build) the house for a year.",
+      "answer": "will have been building"
+    }
+  ]
+}
