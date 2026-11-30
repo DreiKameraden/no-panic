@@ -1,7 +1,7 @@
 {
   "name": "Grammar: Passive Voice (All Tenses)",
   "subtitle": "Полный тест по пассивному залогу: от Present Simple до Mixed Transformations",
-  "timeLimit": 1200,
+  "timeLimit": 50,
   "questions": [
     {
       "type": "multiple_choice",
