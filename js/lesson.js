@@ -57,9 +57,24 @@ if (!filePath || !section) {
       if (material.type) metaHtml.push(`<span class="meta-tag">📂 ${material.type}</span>`);
       document.getElementById('lessonMeta').innerHTML = metaHtml.join(' ');
 
-      const cleanText = text.replace(/^---[\s\S]*?---\n/, '');
-      document.getElementById('lessonContent').innerHTML = marked.parse(cleanText);
-
+      const isJson = filePath.toLowerCase().endsWith('.json');
+      if (isJson) {
+        // JSON-урок — рендерим через lesson-renderer.js
+        try {
+          const data = JSON.parse(text);
+          window.renderJsonLesson(data, document.getElementById('lessonContent'));
+          buildTocTree(); // TOC построится по h2 из рендерера
+        } catch (e) {
+          document.getElementById('lessonContent').innerHTML =
+            `<div class="error-box">❌ Ошибка в JSON: ${e.message}</div>`;
+        }
+      } else {
+        // Markdown — как раньше
+        const cleanText = text.replace(/^---[\s\S]*?---\n/, '');
+        document.getElementById('lessonContent').innerHTML = marked.parse(cleanText);
+        buildTocTree();
+        initInteractiveQuiz();
+      }
       // Строим оглавление!
       buildTocTree();
 

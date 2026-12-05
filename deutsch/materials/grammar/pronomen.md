@@ -1,7 +1,8 @@
-
 # Местоимения в немецком языке
 
 ## I. Личные местоимения (Personalpronomen)
+
+Для тренировки: Klipp_und_Klar (16), Grammatik_aktiv (20)
 
 | Падеж  | ich  | du   | er/es  | sie | wir | ihr  | sie/Sie     |
 | ----------- | ---- | ---- | ------ | --- | --- | ---- | ----------- |
@@ -10,6 +11,7 @@
 | **A** | mich | dich | ihn/es | sie | uns | euch | sie/Sie     |
 
 *Genitiv у личных местоимений практически не употребляется.*
+
 
 ---
 

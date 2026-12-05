@@ -1,0 +1,159 @@
+{
+  "name": "Wortbildung im Deutschen: 100 Fragen",
+  "subtitle": "Komposita, Suffixe, Präfixe, Konversion · B1–B2",
+  "blocks": [
+    {
+      "title": "Блок 1. Ungewöhnliche Komposita (необычные сложные слова)",
+      "theory": "В немецком есть сложные слова, значение которых <b>невозможно вывести из составных частей</b> (например, <code>Ohrwurm</code> — не червь в ухе, а песня, застрявшая в голове).",
+      "questions": [
+        { "type": "multiple_choice", "q": "Torschlusspanik — это...", "opts": ["Страх опоздать на спорт", "Страх упустить важное в жизни", "Паника перед закрытыми дверями", "Нервозность перед экзаменом"], "c": 1, "explanation": "Буквально «паника перед закрытием ворот»: страх не успеть принять важное жизненное решение." },
+        { "type": "multiple_choice", "q": "Fernweh — это...", "opts": ["Тоска по дому", "Боль от пульта", "Тоска по далёким странам", "Страх полётов"], "c": 2, "explanation": "Противоположность Heimweh: тяга вдаль. Weh здесь — тоска." },
+        { "type": "multiple_choice", "q": "Kummerspeck — это...", "opts": ["Сорт колбасы", "Жир, набранный от эмоционального переедания", "Подарок для утешения", "Ругательство"], "c": 1, "explanation": "Буквально «жир от горя»: лишние килограммы, набранные из-за стресса." },
+        { "type": "multiple_choice", "q": "Ohrwurm — это...", "opts": ["Насекомое в ухе", "Песня, застрявшая в голове", "Слуховой аппарат", "Ругательство"], "c": 1, "explanation": "Буквально «ушной червь»: мелодия, которая не выходит из головы." },
+        { "type": "multiple_choice", "q": "Schnapsidee — это...", "opts": ["Креативная бизнес-идея", "Глупая, безумная идея", "Рецепт шнапса", "Идея, пришедшая спьяну, но хорошая"], "c": 1, "explanation": "Буквально «идея от шнапса»: настолько абсурдная, что могла прийти только нетрезвому." },
+        { "type": "multiple_choice", "q": "Dreikäsehoch — это...", "opts": ["Очень высокий мужчина", "Маленький ребёнок", "Продавец сыра", "Любитель сыра"], "c": 1, "explanation": "Шутливое прозвище маленького ребёнка: «высотой в три головки сыра»." },
+        { "type": "multiple_choice", "q": "Weltschmerz — это...", "opts": ["Боли во всём мире", "Мировая меланхолия, разочарование в несовершенстве мира", "Мировой рекорд по боли", "Болезнь"], "c": 1, "explanation": "Грусть от несоответствия реальности идеалу." },
+        { "type": "multiple_choice", "q": "Fremdschämen — это...", "opts": ["Стыдиться своей семьи", "Стыдиться за другого человека", "Бояться иностранцев", "Стыдиться, что ты иностранец"], "c": 1, "explanation": "Испытывать стыд за чужое неловкое поведение." },
+        { "type": "multiple_choice", "q": "Wanderlust — это...", "opts": ["Страсть к пешим походам и путешествиям", "Желание сидеть дома", "Страх бродить", "Любовь к бродячим собакам"], "c": 0, "explanation": "От wandern (странствовать) + Lust (желание)." },
+        { "type": "multiple_choice", "q": "Zeitgeist — это...", "opts": ["Дух времени, умонастроение эпохи", "Привидение", "Часы", "Машина времени"], "c": 0, "explanation": "Zeit (время) + Geist (дух)." },
+        { "type": "multiple_choice", "q": "Feierabend — это...", "opts": ["Вечеринка", "Окончание рабочего дня", "Праздничный ужин", "Суббота"], "c": 1, "explanation": "Feier (праздник) + Abend (вечер): время после работы." },
+        { "type": "multiple_choice", "q": "Fingerspitzengefühl — это...", "opts": ["Боль в пальцах", "Такт, чуткость, умение деликатно обходиться с людьми", "Маникюр", "Отпечатки пальцев"], "c": 1, "explanation": "Буквально «чувство кончиков пальцев»." },
+        { "type": "multiple_choice", "q": "Schadenfreude — это...", "opts": ["Радость от чужого горя", "Грусть от убытков", "Страх ущерба", "Компенсация ущерба"], "c": 0, "explanation": "Schaden (ущерб) + Freude (радость)." },
+        { "type": "multiple_choice", "q": "Heimweh — это...", "opts": ["Тоска по дому", "Боль дома", "Домашняя работа", "Переезд"], "c": 0, "explanation": "Heim (дом) + Weh (боль/тоска)." },
+        { "type": "multiple_choice", "q": "Lebensmittel — это...", "opts": ["Средства к существованию", "Продукты питания", "Лекарства", "Жизненные цели"], "c": 1, "explanation": "Lebens (жизни) + Mittel (средства) — то, что поддерживает жизнь." }
+      ]
+    },
+    {
+      "title": "Блок 2. Суффиксы существительных: -ung, -heit, -keit",
+      "theory": "<code>-ung</code> — от глаголов (<b>wohnen → Wohnung</b>).<br><code>-heit / -keit</code> — от прилагательных (<b>frei → Freiheit</b>, <b>möglich → Möglichkeit</b>).",
+      "questions": [
+        { "type": "multiple_choice", "q": "wohnen → die ___", "opts": ["Wohnheit", "Wohnung", "Wohnschaft", "Wohner"], "c": 1, "explanation": "-ung — самый продуктивный суффикс для существительных от глаголов." },
+        { "type": "multiple_choice", "q": "frei → die ___", "opts": ["Freiung", "Freiheit", "Freiigkeit", "Freier"], "c": 1, "explanation": "frei → Freiheit: -heit от простых прилагательных." },
+        { "type": "multiple_choice", "q": "möglich → die ___", "opts": ["Möglichheit", "Möglichung", "Möglichkeit", "Möglichschaft"], "c": 2, "explanation": "Прилагательные на -lich/-ig → -keit." },
+        { "type": "multiple_choice", "q": "sicher → die ___", "opts": ["Sicherkeit", "Sicherung", "Sicherheit", "Sicherschaft"], "c": 2, "explanation": "sicher → Sicherheit. -heit." },
+        { "type": "multiple_choice", "q": "freiwillig → die ___", "opts": ["Freiwilligheit", "Freiwilligkeit", "Freiwilligung", "Freiwilligschaft"], "c": 1, "explanation": "На -ig → -keit: Freiwilligkeit." },
+        { "type": "multiple_choice", "q": "schnell → die ___", "opts": ["Schnellheit", "Schnelligkeit", "Schnellung", "Schnellerei"], "c": 1, "explanation": "schnell → Schnelligkeit." },
+        { "type": "multiple_choice", "q": "bescheiden → die ___", "opts": ["Bescheidenheit", "Bescheidenkeit", "Bescheidenung", "Bescheidung"], "c": 0, "explanation": "bescheiden → Bescheidenheit." },
+        { "type": "multiple_choice", "q": "gerecht → die ___", "opts": ["Gerechtheit", "Gerechtkeit", "Gerechtigkeit", "Gerechtung"], "c": 2, "explanation": "gerecht → Gerechtigkeit." },
+        { "type": "multiple_choice", "q": "gesund → die ___", "opts": ["Gesundung", "Gesundheit", "Gesundkeit", "Gesundschaft"], "c": 1, "explanation": "gesund → Gesundheit." },
+        { "type": "multiple_choice", "q": "dunkel → die ___", "opts": ["Dunkelheit", "Dunkelkeit", "Dunkelung", "Dunkelschaft"], "c": 0, "explanation": "dunkel → Dunkelheit." },
+        { "type": "multiple_choice", "q": "traurig → die ___", "opts": ["Traurigheit", "Traurigkeit", "Traurigung", "Traurigsam"], "c": 1, "explanation": "traurig → Traurigkeit." },
+        { "type": "multiple_choice", "q": "müde → die ___", "opts": ["Müdigkeit", "Müdeheit", "Müdung", "Müdekeit"], "c": 0, "explanation": "müde → Müdigkeit." },
+        { "type": "multiple_choice", "q": "höflich → die ___", "opts": ["Höflichheit", "Höflichkeit", "Höflichung", "Höfligkeit"], "c": 1, "explanation": "höflich → Höflichkeit." },
+        { "type": "multiple_choice", "q": "pünktlich → die ___", "opts": ["Pünktlichkeit", "Pünktlichheit", "Pünktlichung", "Punktualität"], "c": 0, "explanation": "pünktlich → Pünktlichkeit." },
+        { "type": "multiple_choice", "q": "neu → die ___", "opts": ["Neuheit", "Neuigkeit", "Neukung", "Neuschaft"], "c": 1, "explanation": "neu → Neuigkeit (новость) или Neuheit (новизна)." }
+      ]
+    },
+    {
+      "title": "Блок 3. Суффиксы существительных: -schaft, -er, -in, -chen, -lein",
+      "theory": "<code>-schaft</code> — абстрактные/коллективные (<b>Freund → Freundschaft</b>).<br><code>-er / -in</code> — профессия/деятель (<b>lesen → Leser</b>).<br><code>-chen / -lein</code> — уменьшительно-ласкательные (<b>Kind → Kindchen</b>).",
+      "questions": [
+        { "type": "multiple_choice", "q": "Freund → die ___", "opts": ["Freundung", "Freundheit", "Freundkeit", "Freundschaft"], "c": 3, "explanation": "-schaft образует абстрактные и коллективные существительные." },
+        { "type": "multiple_choice", "q": "lesen → der ___", "opts": ["Lesung", "Leser", "Lesheit", "Leserich"], "c": 1, "explanation": "-er образует названия деятеля (Nomen agentis)." },
+        { "type": "multiple_choice", "q": "Lehrer → женщина: die ___", "opts": ["Lehrere", "Lehrerin", "Lehrering", "Lehrersche"], "c": 1, "explanation": "-in образует женскую форму профессии." },
+        { "type": "multiple_choice", "q": "arbeiten → der ___", "opts": ["Arbeitung", "Arbeiter", "Arbeitheit", "Arbeitschaft"], "c": 1, "explanation": "arbeiten → Arbeiter." },
+        { "type": "multiple_choice", "q": "Kind → das ___", "opts": ["Kindchen", "Kindung", "Kindheit", "Kindlein"], "c": 0, "explanation": "Kindchen — уменьшительно-ласкательное." },
+        { "type": "multiple_choice", "q": "Buch → das ___", "opts": ["Buchlein", "Büchlein", "Buchchen", "Büchchen"], "c": 1, "explanation": "Buch → Büchlein (с умлаутом)." },
+        { "type": "multiple_choice", "q": "Mann → das ___", "opts": ["Mannchen", "Männchen", "Mannlein", "Männlein"], "c": 1, "explanation": "Mann → Männchen." },
+        { "type": "multiple_choice", "q": "Student → женщина: die ___", "opts": ["Studentin", "Studente", "Studentine", "Studentin"], "c": 0, "explanation": "Student → Studentin." },
+        { "type": "multiple_choice", "q": "Wissenschaft → учёный: der ___", "opts": ["Wissenschaftler", "Wissenschafter", "Wissenschaftlerin", "Wissenschaft"], "c": 0, "explanation": "Wissenschaft → Wissenschaftler." },
+        { "type": "multiple_choice", "q": "backen → der ___", "opts": ["Backer", "Bäcker", "Backer", "Bäcker"], "c": 1, "explanation": "backen → Bäcker (с умлаутом)." },
+        { "type": "multiple_choice", "q": "musik → der ___", "opts": ["Musiker", "Musikant", "Müsiker", "Musikmann"], "c": 0, "explanation": "Musik → Musiker." },
+        { "type": "multiple_choice", "q": "Maler → женщина: die ___", "opts": ["Malerin", "Malere", "Malerine", "Malersche"], "c": 0, "explanation": "Maler → Malerin." },
+        { "type": "multiple_choice", "q": "frei → die ___", "opts": ["Freiung", "Freiheit", "Freischaft", "Freier"], "c": 1, "explanation": "-heit." },
+        { "type": "multiple_choice", "q": "Vater → das ___", "opts": ["Väterchen", "Vaterchen", "Väterlein", "Vaterlein"], "c": 0, "explanation": "Vater → Väterchen." },
+        { "type": "multiple_choice", "q": "Katze → das ___", "opts": ["Kätzchen", "Katzchen", "Kätzlein", "Katzen"], "c": 0, "explanation": "Katze → Kätzchen." }
+      ]
+    },
+    {
+      "title": "Блок 4. Суффиксы прилагательных: -lich, -ig, -bar, -sam, -los, -isch",
+      "theory": "<code>-lich</code> — <b>freundlich</b>, <b>sprachlich</b>.<br><code>-ig</code> — <b>sonnig</b>.<br><code>-bar</code> — «можно сделать» (<b>lesbar</b>).<br><code>-sam</code> — <b>arbeitsam</b>.<br><code>-los</code> — «без» (<b>arbeitslos</b>).<br><code>-isch</code> — <b>kindisch</b>.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Freund → ___ (дружелюбный)", "opts": ["freundbar", "freundig", "freundlich", "freundlos"], "c": 2, "explanation": "-lich: freundlich." },
+        { "type": "multiple_choice", "q": "Sonne → ___ (солнечный)", "opts": ["sonnlich", "sonnig", "sonnbar", "sonnsam"], "c": 1, "explanation": "-ig: sonnig." },
+        { "type": "multiple_choice", "q": "essen → ___ (съедобный)", "opts": ["esslich", "essig", "essbar", "esssam"], "c": 2, "explanation": "-bar: «можно съесть»." },
+        { "type": "multiple_choice", "q": "Arbeit → ___ (безработный)", "opts": ["arbeitsam", "arbeitslos", "arbeitslich", "arbeitsbar"], "c": 1, "explanation": "-los: «без»." },
+        { "type": "multiple_choice", "q": "Sprache → ___ (языковой)", "opts": ["sprachig", "sprachbar", "sprachlich", "sprachlos"], "c": 2, "explanation": "-lich образует относительные прилагательные." },
+        { "type": "multiple_choice", "q": "helfen → ___ (готовый помочь)", "opts": ["hilfsam", "hilflich", "hilfbar", "hilfig"], "c": 0, "explanation": "hilfsam (реже), чаще hilfreich." },
+        { "type": "multiple_choice", "q": "Kind → ___ (детский/глупый)", "opts": ["kindlich", "kindisch", "kindbar", "kindsam"], "c": 1, "explanation": "kindisch — ребячливый/глупый, kindlich — детский." },
+        { "type": "multiple_choice", "q": "lesen → ___ (читаемый)", "opts": ["leslich", "lesbar", "lesig", "lessam"], "c": 1, "explanation": "-bar." },
+        { "type": "multiple_choice", "q": "Hoffnung → ___ (безнадёжный)", "opts": ["hoffnungsvoll", "hoffnungslos", "hoffnungsbar", "hoffnungssam"], "c": 1, "explanation": "-los = без." },
+        { "type": "multiple_choice", "q": "Angst → ___ (боязливый)", "opts": ["angstlich", "angstbar", "angstig", "angstsam"], "c": 0, "explanation": "-lich: ängstlich (с умлаутом)." },
+        { "type": "multiple_choice", "q": "Jahr → ___ (ежегодный)", "opts": ["jährlich", "jahrbar", "jahrig", "jahrsam"], "c": 0, "explanation": "-lich: jährlich." },
+        { "type": "multiple_choice", "q": "helfen → ___ (полезный/помогающий)", "opts": ["hilflich", "hilfreich", "hilfbar", "hilfsam"], "c": 1, "explanation": "Чаще hilfreich (с -reich)." },
+        { "type": "multiple_choice", "q": "sprechen → ___ (разговорчивый)", "opts": ["sprechlich", "sprechsam", "sprechbar", "sprechig"], "c": 1, "explanation": "gesprächig — разговорчивый, но от sprechen → sprechbar." },
+        { "type": "multiple_choice", "q": "glauben → ___ (невероятный)", "opts": ["glaublich", "unglaublich", "glaubbar", "glaubsam"], "c": 1, "explanation": "unglaublich." },
+        { "type": "multiple_choice", "q": "Arbeit → ___ (трудолюбивый)", "opts": ["arbeitslos", "arbeitsam", "arbeitslich", "arbeitsbar"], "c": 1, "explanation": "-sam: arbeitsam." }
+      ]
+    },
+    {
+      "title": "Блок 5. Соединительные элементы (Fugenelemente) в Komposita",
+      "theory": "При соединении слов часто появляются соединительные элементы: <code>-s-</code> (Arbeit + s + Zimmer), <code>-n-</code> (Straße + n + Bahn), <code>-e-</code> (Hund + e + Hütte), <code>-er-</code> (Kind + er + Garten).",
+      "questions": [
+        { "type": "multiple_choice", "q": "Arbeit + Zimmer = ?", "opts": ["Arbeitzimmer", "Arbeitssimmer", "Arbeitszimmer", "Arbeitzimmer"], "c": 2, "explanation": "Соединительный -s-: Arbeitszimmer." },
+        { "type": "multiple_choice", "q": "Straße + Bahn = ?", "opts": ["Straßebahn", "Straßenbahn", "Straßbahn", "Straßersbahn"], "c": 1, "explanation": "Соединительный -n-: Straßenbahn." },
+        { "type": "multiple_choice", "q": "Kind + Garten = ?", "opts": ["Kindgarten", "Kindengarten", "Kindergarten", "Kindergart"], "c": 2, "explanation": "Соединительный -er-: Kindergarten." },
+        { "type": "multiple_choice", "q": "Hund + Hütte = ?", "opts": ["Hundhütte", "Hundehütte", "Hundshütte", "Hundeshütte"], "c": 1, "explanation": "Соединительный -e-: Hundehütte." },
+        { "type": "multiple_choice", "q": "Liebe + Brief = ?", "opts": ["Liebbrief", "Liebesbrief", "Liebenbrief", "Liebeerbrief"], "c": 1, "explanation": "Соединительный -s-: Liebesbrief." },
+        { "type": "multiple_choice", "q": "Land + Karte = ?", "opts": ["Landkarte", "Länderkarte", "Landeskarte", "Lands karte"], "c": 0, "explanation": "Без соединительного элемента: Landkarte." },
+        { "type": "multiple_choice", "q": "Schule + Buch = ?", "opts": ["Schulbuch", "Schulebuch", "Schulensbuch", "Schulersbuch"], "c": 0, "explanation": "Schulbuch (без -e-)." },
+        { "type": "multiple_choice", "q": "Tag + Zeit = ?", "opts": ["Tagzeit", "Tageszeit", "Tagenzeit", "Tagszeit"], "c": 1, "explanation": "Соединительный -es-: Tageszeit." },
+        { "type": "multiple_choice", "q": "Sonne + Schein = ?", "opts": ["Sonnenschein", "Sonnenscheinen", "Sonnenschein", "Sonn schein"], "c": 0, "explanation": "Соединительный -en-: Sonnenschein." },
+        { "type": "multiple_choice", "q": "Herz + Problem = ?", "opts": ["Herzproblem", "Herzensproblem", "Herzproblem", "Herzenproblem"], "c": 1, "explanation": "Соединительный -ens-: Herzensproblem." }
+      ]
+    },
+    {
+      "title": "Блок 6. Konversion (смена части речи без суффикса)",
+      "theory": "<b>Konversion</b> — переход слова в другую часть речи <b>без аффикса</b>: <code>laufen → das Laufen</code>, <code>essen → das Essen</code>, <code>grün → das Grün</code>. Не путать с деривацией: <code>freundlich → Freundlichkeit</code> — это суффиксация.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Какое слово возникло путём Konversion?", "opts": ["Freundlichkeit", "das Laufen", "Leser", "sonnig"], "c": 1, "explanation": "laufen (глагол) → das Laufen (сущ.) без аффикса." },
+        { "type": "multiple_choice", "q": "Какое слово возникло путём Konversion?", "opts": ["das Essen", "die Möglichkeit", "der Lehrer", "arbeitslos"], "c": 0, "explanation": "essen → das Essen: субстантивация глагола." },
+        { "type": "multiple_choice", "q": "Какое слово возникло путём Konversion?", "opts": ["die Freundschaft", "das Grün", "sprachlich", "der Leser"], "c": 1, "explanation": "grün → das Grün: прилагательное стало существительным." },
+        { "type": "multiple_choice", "q": "Какое слово — деривация, а НЕ Konversion?", "opts": ["das Laufen", "das Essen", "die Freundlichkeit", "das Grün"], "c": 2, "explanation": "Freundlichkeit = freundlich + -keit." },
+        { "type": "multiple_choice", "q": "Какое слово — деривация, а НЕ Konversion?", "opts": ["der Leser", "das Essen", "das Laufen", "das Grün"], "c": 0, "explanation": "Leser = lesen + -er." },
+        { "type": "multiple_choice", "q": "Какое слово возникло путём Konversion?", "opts": ["die Schönheit", "das Schreiben", "der Arbeiter", "freundlich"], "c": 1, "explanation": "schreiben → das Schreiben." },
+        { "type": "multiple_choice", "q": "Какое слово возникло путём Konversion?", "opts": ["die Kälte", "das Rot", "der Bäcker", "kindisch"], "c": 1, "explanation": "rot → das Rot." },
+        { "type": "multiple_choice", "q": "Какое слово возникло путём Konversion?", "opts": ["die Dunkelheit", "das Wandern", "der Leser", "sprachlich"], "c": 1, "explanation": "wandern → das Wandern." },
+        { "type": "multiple_choice", "q": "Какое слово — деривация, а НЕ Konversion?", "opts": ["das Laufen", "das Grün", "die Freiheit", "das Essen"], "c": 2, "explanation": "Freiheit = frei + -heit." },
+        { "type": "multiple_choice", "q": "Какое слово — деривация, а НЕ Konversion?", "opts": ["das Schwimmen", "das Blau", "die Lehrerin", "das Gehen"], "c": 2, "explanation": "Lehrerin = Lehrer + -in." }
+      ]
+    },
+    {
+      "title": "Блок 7. Префиксы: un-, miss-, ver-, be-",
+      "theory": "Префиксы меняют значение: <code>un-</code> — отрицание (<b>unfreundlich</b>), <code>miss-</code> — ошибка/неудача (<b>Missverständnis</b>), <code>ver-</code> — часто изменение/ошибка (<b>verschlimmbessern</b>), <code>be-</code> — переходность.",
+      "questions": [
+        { "type": "multiple_choice", "q": "freundlich → ___ (недружелюбный)", "opts": ["unfreundlich", "missfreundlich", "verfreundlich", "befreundlich"], "c": 0, "explanation": "un- = отрицание." },
+        { "type": "multiple_choice", "q": "Was bedeutet 'misslingen'?", "opts": ["Удаваться", "Не удаваться, проваливаться", "Забывать", "Пробовать"], "c": 1, "explanation": "miss- указывает на неудачу: misslingen — не удаваться, проваливаться." },
+        { "type": "multiple_choice", "q": "Was bedeutet 'verschlimmbessern'?", "opts": ["Сделать лучше", "Улучшить так, что стало хуже", "Сломать", "Починить"], "c": 1, "explanation": "verschlimmern + verbessern." },
+        { "type": "multiple_choice", "q": "glücklich → ___ (несчастный)", "opts": ["missglücklich", "unglücklich", "verglücklich", "beglücklich"], "c": 1, "explanation": "un- + glücklich." },
+        { "type": "multiple_choice", "q": "verstehen → das ___ (взаимопонимание, согласие)", "opts": ["Missverständnis", "Einverständnis", "Unverständnis", "Verständlichkeit"], "c": 1, "explanation": "Einverständnis — согласие, взаимопонимание." },
+        { "type": "multiple_choice", "q": "möglich → ___ (невозможный)", "opts": ["unmöglich", "missmöglich", "vermöglich", "bemöglich"], "c": 0, "explanation": "unmöglich." },
+        { "type": "multiple_choice", "q": "Was bedeutet 'Misserfolg'?", "opts": ["Успех", "Неудача", "Повторение", "Удача"], "c": 1, "explanation": "miss- + Erfolg." },
+        { "type": "multiple_choice", "q": "sicher → ___ (неуверенный)", "opts": ["unsicher", "misssicher", "versicher", "besicher"], "c": 0, "explanation": "unsicher." },
+        { "type": "multiple_choice", "q": "Какое слово означает «ошибка, заблуждение»?", "opts": ["Missverständnis", "Verständnis", "Unverständnis", "Verstand"], "c": 0, "explanation": "Missverständnis." },
+        { "type": "multiple_choice", "q": "Was bedeutet 'Unkraut'?", "opts": ["Сорняк", "Лекарственное растение", "Овощ", "Цветок"], "c": 0, "explanation": "un- + Kraut (трава) = сорняк." }
+      ]
+    },
+    {
+      "title": "Блок 8. Смешанный блок: выбери правильный вариант",
+      "theory": "Проверь всё вместе: суффиксы, префиксы, словосложение и конверсию.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Какое слово означает «возможность»?", "opts": ["Möglichung", "Möglichheit", "Möglichkeit", "Möglichschaft"], "c": 2, "explanation": "-keit." },
+        { "type": "multiple_choice", "q": "Какое слово НЕ является сложным (Kompositum)?", "opts": ["Haustür", "Schlafzimmer", "Freundlichkeit", "Wasserflasche"], "c": 2, "explanation": "Freundlichkeit — деривация." },
+        { "type": "multiple_choice", "q": "Какое слово означает «безработный»?", "opts": ["arbeitsam", "arbeitslos", "arbeitslich", "arbeitsbar"], "c": 1, "explanation": "-los." },
+        { "type": "multiple_choice", "q": "Какое слово означает «дружба»?", "opts": ["Freundheit", "Freundschaft", "Freundung", "Freundkeit"], "c": 1, "explanation": "-schaft." },
+        { "type": "multiple_choice", "q": "Какое слово означает «солнечный»?", "opts": ["sonnlich", "sonnig", "sonnbar", "sonnsam"], "c": 1, "explanation": "-ig." },
+        { "type": "multiple_choice", "q": "Какое слово означает «писатель»?", "opts": ["Schreiber", "Schriftsteller", "Schreibung", "Schreibheit"], "c": 1, "explanation": "Schriftsteller (сложное слово)." },
+        { "type": "multiple_choice", "q": "Какое слово означает «читаемый»?", "opts": ["leslich", "lesbar", "lesig", "lessam"], "c": 1, "explanation": "-bar." },
+        { "type": "multiple_choice", "q": "Какое слово означает «недружелюбный»?", "opts": ["unfreundlich", "missfreundlich", "verfreundlich", "befreundlich"], "c": 0, "explanation": "un-." },
+        { "type": "multiple_choice", "q": "Какое слово означает «тоска по дому»?", "opts": ["Fernweh", "Heimweh", "Weltweh", "Kummerweh"], "c": 1, "explanation": "Heimweh." },
+        { "type": "multiple_choice", "q": "Какое слово означает «страх упустить важное»?", "opts": ["Torschlusspanik", "Fernweh", "Kummerspeck", "Ohrwurm"], "c": 0, "explanation": "Torschlusspanik." },
+        { "type": "multiple_choice", "q": "Какое слово означает «песня, застрявшая в голове»?", "opts": ["Ohrwurm", "Schnapsidee", "Dreikäsehoch", "Fremdschämen"], "c": 0, "explanation": "Ohrwurm." },
+        { "type": "multiple_choice", "q": "Образуй существительное от 'frei': die ___", "opts": ["Freiung", "Freiheit", "Freischaft", "Freier"], "c": 1, "explanation": "-heit." },
+        { "type": "multiple_choice", "q": "Как правильно соединить 'Liebe' и 'Brief'?", "opts": ["Liebbrief", "Liebesbrief", "Liebenbrief", "Liebeerbrief"], "c": 1, "explanation": "Здесь используется соединительный элемент -s-: Liebesbrief (любовное письмо)." },
+        { "type": "multiple_choice", "q": "Какое слово означает «жир от стресса»?", "opts": ["Kummerspeck", "Schadenfreude", "Weltschmerz", "Fremdschämen"], "c": 0, "explanation": "Kummerspeck." },
+        { "type": "multiple_choice", "q": "Какое слово означает «радость от чужого горя»?", "opts": ["Schadenfreude", "Kummerspeck", "Fernweh", "Ohrwurm"], "c": 0, "explanation": "Schadenfreude." }
+      ]
+    }
+  ]
+}

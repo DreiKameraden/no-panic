@@ -5,7 +5,7 @@
       "level": "A1",
       "unit": 1,
       "canDo": "",
-      "grammar": "",
+      "grammar": "Общие и частные вопросы",
       "vocabulary": "Базовые вопросы и ответы, приветствия, прощания",
       "product": "",
       "material": {
@@ -16,7 +16,7 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
@@ -34,10 +34,8 @@
       "id": "theme-a1.2",
       "level": "A1",
       "unit": 2,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "",
-      "product": "",
+      "grammar": "Спряжение глаголов (слабые/sein/haben)",
+      "vocabulary": "Профессия, семья, внешний вид и характер",
       "material": {
         "file": "materials/themes/a1/a1-2.md",
         "title": "Das Team und die Familie",
@@ -46,28 +44,19 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
       },
-      "groups": ["A1"],
-      "branches": [
-        {
-          "title": "",
-          "file": "",
-          "icon": "📘"
-        }
-      ]
+      "groups": ["A1"]
     },
     {
       "id": "theme-a1.3",
       "level": "A1",
       "unit": 3,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "Базовые вопросы и ответы, приветствия, прощания",
-      "product": "",
+      "grammar": "Спряжение сильных глаголов",
+      "vocabulary": "Еда и напитки",
       "material": {
         "file": "materials/themes/a1/a1-3.md",
         "title": "Essen und Einkaufen",
@@ -76,7 +65,7 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
@@ -87,9 +76,8 @@
       "id": "theme-a1.4",
       "level": "A1",
       "unit": 4,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "",
+      "grammar": "Артикли, предлоги места",
+      "vocabulary": "Комната и мебель",
       "product": "",
       "material": {
         "file": "materials/themes/a1/a1-4.md",
@@ -99,15 +87,15 @@
       },
       "test": {
         "file": "tests/prepositionen.json",
-        "title": "Тест по теме предлогов",
+        "title": "Предлоги и падежи",
         "description": "Проверка базовой грамматики",
-        "questions": 15,
-        "time": 10
+        "questions": 33,
+        "time": 15
       },
       "groups": ["A1"],
       "branches": [
         {
-          "title": "",
+          "title": "Предлоги и падежи",
           "file": "materials/themes/a1/a1-4(1).md",
           "icon": "📘"
         }
@@ -117,10 +105,8 @@
       "id": "theme-a1.5",
       "level": "A1",
       "unit": 5,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "",
-      "product": "",
+      "grammar": "Предлоги направления",
+      "vocabulary": "Расписание, направление движения",
       "material": {
         "file": "materials/themes/a1/a1-5.md",
         "title": "Mein Tag und meine Wege",
@@ -129,7 +115,7 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
@@ -140,10 +126,8 @@
       "id": "theme-a1.6",
       "level": "A1",
       "unit": 6,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "Базовые вопросы и ответы, приветствия, прощания",
-      "product": "",
+      "grammar": "Спряжение модальных глаголов, притяжательные местоимения",
+      "vocabulary": "Семья, профессия, хобби и т.д.",
       "material": {
         "file": "materials/themes/a1/a1-6.md",
         "title": "Können, müssen, wollen",
@@ -152,7 +136,7 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
@@ -163,10 +147,8 @@
       "id": "theme-a1.7",
       "level": "A1",
       "unit": 7,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "",
-      "product": "",
+      "grammar": "Повелительное наклонение",
+      "vocabulary": "Повтор пройденного",
       "material": {
         "file": "materials/themes/a1/a1-7.md",
         "title": "Ein Tag mit Leo",
@@ -175,7 +157,7 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
@@ -188,10 +170,8 @@
       "id": "theme-a2.1",
       "level": "A2",
       "unit": 1,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "",
-      "product": "",
+      "grammar": "Perfekt",
+      "vocabulary": "Здоровье, тело",
       "material": {
         "file": "materials/themes/a2/a2-1.md",
         "title": "Leo ist krank",
@@ -200,7 +180,7 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
@@ -211,10 +191,8 @@
       "id": "theme-a2.2",
       "level": "A2",
       "unit": 2,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "",
-      "product": "",
+      "grammar": "Придаточные предложения (weil, dass, wenn)",
+      "vocabulary": "Путешествие, отпуск",
       "material": {
         "file": "materials/themes/a2/a2-2.md",
         "title": "Leo auf Dienstreise",
@@ -223,7 +201,7 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
@@ -234,10 +212,8 @@
       "id": "theme-a2.3",
       "level": "A2",
       "unit": 3,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "",
-      "product": "",
+      "grammar": "Инфинитивные обороты um .. zu",
+      "vocabulary": "Соседи, ремонт",
       "material": {
         "file": "materials/themes/a2/a2-3.md",
         "title": "Leo kommt zurück",
@@ -246,7 +222,7 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
@@ -257,10 +233,8 @@
       "id": "theme-a2.4",
       "level": "A2",
       "unit": 4,
-      "canDo": "",
-      "grammar": "",
-      "vocabulary": "",
-      "product": "",
+      "grammar": "Склонение прилагательных",
+      "vocabulary": "Гости",
       "material": {
         "file": "materials/themes/a2/a2-4.md",
         "title": "Einweihungsparty bei Leo",
@@ -269,12 +243,131 @@
       },
       "test": {
         "file": "tests",
-        "title": "Тест по теме",
+        "title": "",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
       },
       "groups": ["A2"]
+    },
+    {
+      "id": "theme-a2.5",
+      "level": "A2",
+      "unit": 5,
+      "grammar": "Präteritum",
+      "vocabulary": "Биография, события, школа, семья",
+      "material": {
+        "file": "materials/themes/a2/a2-5.md",
+        "title": "Erinnerungen",
+        "description": "",
+        "type": "Тема"
+      },
+      "test": [{
+        "file": "tests",
+        "title": "",
+        "description": "Проверка базовой грамматики",
+        "questions": 15,
+        "time": 10
+      }
+    ],
+      "groups": ["A2"]
+    },
+    {
+      "id": "theme-a2.6",
+      "level": "A2",
+      "unit": 6,
+      "grammar": "",
+      "vocabulary": "",
+      "material": {
+        "file": "materials/themes/a2/a2-6.md",
+        "title": "Pläne und Träume",
+        "description": "",
+        "type": "Тема"
+      },
+      "test": [{
+        "file": "tests",
+        "title": "",
+        "description": "Проверка базовой грамматики",
+        "questions": 15,
+        "time": 10
+      }
+    ],
+      "groups": ["A2"]
+    },
+
+
+    {
+      "id": "theme-b1.1",
+      "level": "B1",
+      "unit": 1,
+      "grammar": "Пассивный залог",
+      "vocabulary": "Образование",
+      "material": {
+        "file": "materials/themes/a2/b1-1.md",
+        "title": "Bildung – Lernen für die Zukunft",
+        "description": "",
+        "type": "Тема"
+      },
+      "test": [{
+        "file": "tests",
+        "title": "Тест по теме",
+        "description": "Проверка базовой грамматики",
+        "questions": 15,
+        "time": 10
+      }
+    ],
+      "groups": ["B1"]
+    },
+    {
+      "id": "theme-b1.2",
+      "level": "B1",
+      "unit": 2,
+      "grammar": "Relativsätze",
+      "vocabulary": "Образовательная система",
+      "material": {
+        "file": "materials/themes/b1/b1-2.md",
+        "title": "Deutsch lernen und das deutsche Bildungssystem",
+        "description": "",
+        "type": "Тема"
+      },
+      "test": [{
+        "file": "tests",
+        "title": "",
+        "description": "Проверка базовой грамматики",
+        "questions": 15,
+        "time": 10
+      }
+    ],
+      "groups": ["B1"]
+    },
+    {
+      "id": "theme-b1.2",
+      "level": "B1",
+      "unit": 2,
+      "grammar": "",
+      "vocabulary": "",
+      "material": {
+        "file": "",
+        "title": "",
+        "description": "",
+        "type": "Тема"
+      },
+      "test": [{
+        "file": "tests",
+        "title": "",
+        "description": "Проверка базовой грамматики",
+        "questions": 15,
+        "time": 10
+      }
+    ],
+      "groups": ["B1"],
+      "branches": [
+        {
+          "title": "Словообразование",
+          "file": "materials/themes/b1/b1-1(1).json",
+          "icon": "📘"
+        }
+      ]
     },
 
 
@@ -285,7 +378,7 @@
       "hidden": true,
       "material": {
         "file": "materials/grammar/wortstellung.md",
-        "title": "Порядок слов"
+        "title": "Порядок слов в предложении"
       },
       "test": {
         "file": "tests/prepositionen.json",
@@ -302,7 +395,7 @@
       "hidden": true,
       "material": {
         "file": "materials/grammar/verben.md",
-        "title": "Спряжение глаголов"
+        "title": "Изменение глагола по лицам и временам"
       },
       "test": {
         "file": "tests/grammar/verben.json",
@@ -310,23 +403,6 @@
         "description": "Проверка грамматики",
         "questions": 10,
         "time": 10
-      },
-      "groups": ["grammatik"]
-    },
-    {
-      "id": "Grammatik-2.1",
-      "level": "A2+",
-      "hidden": true,
-      "material": {
-        "file": "materials/grammar/zeit.md",
-        "title": "Времена"
-      },
-      "test": {
-        "file": "tests/prepositionen.json",
-        "title": "Времена",
-        "description": "Проверка грамматики",
-        "questions": 13,
-        "time": 15
       },
       "groups": ["grammatik"]
     },
@@ -424,8 +500,42 @@
         "title": "Инфинитив + zu"
       },
       "test": {
-        "file": "tests/prepositionen.json",
+        "file": "tests/",
         "title": "Инфинитив + zu",
+        "description": "Проверка грамматики",
+        "questions": 13,
+        "time": 15
+      },
+      "groups": ["grammatik"]
+    },
+    {
+      "id": "Grammatik-9",
+      "level": "A2+",
+      "hidden": true,
+      "material": {
+        "file": "materials/grammar/verben2.md",
+        "title": "Пассивный залог"
+      },
+      "test": {
+        "file": "tests/",
+        "title": "Времена",
+        "description": "Проверка грамматики",
+        "questions": 13,
+        "time": 15
+      },
+      "groups": ["grammatik"]
+    },
+    {
+      "id": "Grammatik-10",
+      "level": "B1+",
+      "hidden": true,
+      "material": {
+        "file": "materials/grammar/wortbildung.md",
+        "title": "Словообразование"
+      },
+      "test": {
+        "file": "",
+        "title": "",
         "description": "Проверка грамматики",
         "questions": 13,
         "time": 15
