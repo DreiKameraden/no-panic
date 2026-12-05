@@ -46,6 +46,12 @@
   <!-- 1. СЛОВАРЬ -->
   <div id="dict" class="tab-content">
     <div class="card">
+      <!-- ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ -->
+      <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+        <button class="btn btn-show" id="btnBaseDict" onclick="switchDictMode('base')" style="flex:1; border: 2px solid var(--accent);">📚 Базовый словарь</button>
+        <button class="btn btn-show" id="btnMyDict" onclick="switchDictMode('my')" style="flex:1; border: 2px solid transparent;">👤 Мой словарь</button>
+      </div>
+
       <div class="dict-header">
         <input type="text" id="searchLib" class="input-field search-box" placeholder="🔍 Поиск по слову или переводу…">
         <select id="sectionFilter" class="input-field section-filter" onchange="renderLibrary()">
@@ -53,6 +59,7 @@
         </select>
         <button class="btn btn-speak" onclick="openAddModal()">➕ Добавить слово</button>
         <button class="btn btn-mode" onclick="openImportModal()">📊 Импорт</button>
+        <button class="btn btn-mode" onclick="clearMyDict()" id="btnClearMy" style="display:none; background: rgba(239,68,68,0.2); color: #fca5a5;">🗑 Очистить мой словарь</button>
       </div>
       <div class="word-list" id="wordList"></div>
     </div>
@@ -188,7 +195,7 @@
       Колонки: word, tr, sections (через |), subtheme, role, level, transcription, def, ex, conjugation, declension, syn, ant, hypo, deriv, rel.</p>
     <textarea id="csvPaste" class="input-field" placeholder="word,tr,sections,subtheme,role,level,transcription,def,ex,conjugation,declension,syn,ant,hypo,deriv,rel&#10;die Reise,путешествие,Путешествия|Отдых,Транспорт,core,A1,[ˈʁaɪ̯zə],Поездка куда-либо,Unsere Reise war schön.,,,die Fahrt,,,reisen,der Urlaub"></textarea>
     <div class="btn-group">
-      <button class="btn btn-next" onclick="importPasted()">📥 Импортировать</button>
+      <button class="btn btn-next" onclick="importPasted()">📥 Импортировать в "Мой словарь"</button>
       <button class="btn btn-show" onclick="document.getElementById('csvFile').click()">📂 Загрузить файл</button>
       <input type="file" id="csvFile" accept=".csv,.txt" style="display:none" onchange="importFile(event)">
       <button class="btn btn-mode" onclick="closeImportModal()">Закрыть</button>
@@ -196,7 +203,6 @@
   </div>
 </div>
 
-<script src="demo-data.js"></script>
 <script src="vocabulary.js"></script>
 </body>
 </html>
