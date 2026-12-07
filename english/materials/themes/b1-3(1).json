@@ -1,0 +1,186 @@
+{
+  "name": "Project Echo — Lesson 03: The Simulation Draft — Vocabulary Test",
+  "subtitle": "Education → Work transition · modals in context · 120 questions",
+  "blocks": [
+    {
+      "title": "Block 1. Choosing a Path — career & study choices",
+      "theory": "Vocabulary from Lesson 03: career choice, career guidance, vocational training, apprenticeship, internship, work placement, gap year, specialise in, branch out, change careers.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Which word means 'a period of time spent working for a company to learn a job'?", "opts": ["internship", "career guidance", "gap year", "clause"], "c": 0, "explanation": "An internship is a period of work experience, often for students or graduates." },
+        { "type": "multiple_choice", "q": "Kai says every citizen has to complete a 400-hour simulation. This is a form of…", "opts": ["career guidance", "work placement", "gap year", "branch out"], "c": 1, "explanation": "A work placement is a period of practical work as part of training — the Draft is Kai's placement." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to start doing a new type of work'?", "opts": ["specialise in", "branch out", "drop out", "opt out"], "c": 1, "explanation": "Branch out = to expand into a new area of activity." },
+        { "type": "multiple_choice", "q": "In Germany, teenagers can do an ________ at a company — part work, part school.", "opts": ["apprenticeship", "internship", "application", "exception"], "c": 0, "explanation": "An apprenticeship combines practical work with vocational school." },
+        { "type": "multiple_choice", "q": "Which word means 'a year taken off between school and university'?", "opts": ["gap year", "work placement", "probation period", "career choice"], "c": 0, "explanation": "A gap year is a break taken before starting university or work." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to focus on one subject or area'?", "opts": ["branch out", "specialise in", "change careers", "opt out of"], "c": 1, "explanation": "Specialise in = to concentrate on one particular subject or skill." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to move from one profession to another'?", "opts": ["change careers", "take a gap year", "sign up for", "carry on"], "c": 0, "explanation": "Change careers = to start a different profession." },
+        { "type": "multiple_choice", "q": "Which word means 'advice about what job to do'?", "opts": ["career choice", "career guidance", "vocational training", "regulation"], "c": 1, "explanation": "Career guidance = professional advice about career options." },
+        { "type": "multiple_choice", "q": "Which phrase means 'training for a specific job, not academic study'?", "opts": ["vocational training", "career guidance", "gap year", "social rating"], "c": 0, "explanation": "Vocational training prepares you for a particular trade or profession." },
+        { "type": "multiple_choice", "q": "Kai says people in 2026 could change their profession at thirty, forty, fifty. Which phrase describes this?", "opts": ["specialise in", "change careers", "drop out of", "sign up for"], "c": 1, "explanation": "Changing careers at different ages = change careers." },
+        { "type": "multiple_choice", "q": "Which word means 'a choice about what profession to do'?", "opts": ["career choice", "career guidance", "apprenticeship", "requirement"], "c": 0, "explanation": "Career choice = the decision about which profession to follow." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to register for a course or programme'?", "opts": ["opt out of", "sign up for", "back out of", "put off"], "c": 1, "explanation": "Sign up for = to register for something." }
+      ]
+    },
+    {
+      "title": "Block 2. Rules & Obligations — must, have to, approval",
+      "theory": "Vocabulary of rules: obligation, requirement, compulsory, optional, permission, approval, prohibition, clause, regulation, exception. These words often appear with modal verbs (must, have to, can, mustn't).",
+      "questions": [
+        { "type": "multiple_choice", "q": "Which word means 'something you must do'?", "opts": ["exception", "obligation", "alternative", "permission"], "c": 1, "explanation": "An obligation is something you are required to do." },
+        { "type": "multiple_choice", "q": "Which adjective means 'required by a rule or law'?", "opts": ["optional", "compulsory", "uncertain", "likely"], "c": 1, "explanation": "Compulsory = required; you must do it." },
+        { "type": "multiple_choice", "q": "Which word means 'a condition that must be met'?", "opts": ["requirement", "permission", "doubt", "risk"], "c": 0, "explanation": "A requirement is something necessary or demanded." },
+        { "type": "multiple_choice", "q": "Kai needs parental ________ to use Clause 47.", "opts": ["prohibition", "approval", "exception", "regulation"], "c": 1, "explanation": "Approval = official agreement or permission." },
+        { "type": "multiple_choice", "q": "Which word means 'a rule or official instruction'?", "opts": ["clause", "regulation", "alternative", "consequence"], "c": 1, "explanation": "A regulation is an official rule." },
+        { "type": "multiple_choice", "q": "Clause 47 is a ________ of the regulation that allows a cognitive evaluation.", "opts": ["requirement", "clause", "prohibition", "risk"], "c": 1, "explanation": "A clause is a section or item in a legal document." },
+        { "type": "multiple_choice", "q": "Which word means 'not required; you can choose'?", "opts": ["compulsory", "optional", "obligation", "approval"], "c": 1, "explanation": "Optional = not compulsory; you can choose." },
+        { "type": "multiple_choice", "q": "Which word means 'the act of forbidding something'?", "opts": ["permission", "prohibition", "exception", "alternative"], "c": 1, "explanation": "A prohibition is a ban; something is forbidden." },
+        { "type": "multiple_choice", "q": "Which word means 'the right to do something'?", "opts": ["permission", "requirement", "obligation", "doubt"], "c": 0, "explanation": "Permission = the right or ability to do something." },
+        { "type": "multiple_choice", "q": "Which word means 'a case where a rule does not apply'?", "opts": ["regulation", "exception", "clause", "obligation"], "c": 1, "explanation": "An exception is a case that does not follow the general rule." },
+        { "type": "multiple_choice", "q": "You ________ send the message twice — it is forbidden.", "opts": ["don't have to", "mustn't", "might", "should"], "c": 1, "explanation": "Mustn't = prohibition (it is forbidden)." },
+        { "type": "multiple_choice", "q": "Which sentence expresses an obligation from an external rule?", "opts": ["I must tell you something.", "Every citizen has to complete the Draft.", "You might be flagged.", "You should accept it."], "c": 1, "explanation": "Have to = external obligation (the System requires it)." }
+      ]
+    },
+    {
+      "title": "Block 3. Possibility & Uncertainty — may, might, likely",
+      "theory": "Vocabulary of possibility: be likely to, be unlikely to, there is a chance that, it depends on, uncertain, hesitation, doubt, risk, consequence, alternative.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Which phrase means 'probably will happen'?", "opts": ["be unlikely to", "be likely to", "it depends on", "there is a chance that"], "c": 1, "explanation": "Be likely to = probable; it will probably happen." },
+        { "type": "multiple_choice", "q": "Which word means 'not sure; not certain'?", "opts": ["uncertain", "compulsory", "optional", "likely"], "c": 0, "explanation": "Uncertain = not sure." },
+        { "type": "multiple_choice", "q": "Kai has ________ about the Draft — he doesn't know what to do.", "opts": ["permission", "doubts", "regulations", "apprenticeships"], "c": 1, "explanation": "Have doubts = feel unsure about something." },
+        { "type": "multiple_choice", "q": "Which phrase means 'the result may change depending on the situation'?", "opts": ["be likely to", "it depends on", "there is a chance that", "be unlikely to"], "c": 1, "explanation": "It depends on = the result is conditional on something." },
+        { "type": "multiple_choice", "q": "Which word means 'a possible danger or bad result'?", "opts": ["risk", "approval", "clause", "permission"], "c": 0, "explanation": "A risk is a possibility of danger or a bad outcome." },
+        { "type": "multiple_choice", "q": "Which word means 'the result of an action'?", "opts": ["consequence", "alternative", "hesitation", "regulation"], "c": 0, "explanation": "A consequence is a result or effect of an action." },
+        { "type": "multiple_choice", "q": "Kai showed ________ before sending the message — he wasn't sure.", "opts": ["hesitation", "approval", "obligation", "exception"], "c": 0, "explanation": "Hesitation = a pause because you are not sure." },
+        { "type": "multiple_choice", "q": "Which word means 'another option or choice'?", "opts": ["alternative", "consequence", "requirement", "prohibition"], "c": 0, "explanation": "An alternative is another possibility or choice." },
+        { "type": "multiple_choice", "q": "Which phrase means 'it is probable that he will agree'?", "opts": ["he is unlikely to agree", "there is a chance that he will agree", "he mustn't agree", "he doesn't have to agree"], "c": 1, "explanation": "There is a chance that = it is possible." },
+        { "type": "multiple_choice", "q": "Which sentence uses 'might' correctly to express possibility?", "opts": ["I might be able to delay the Draft.", "I might to delay the Draft.", "I might delayed the Draft.", "I might delaying the Draft."], "c": 0, "explanation": "Might + bare infinitive (V1)." },
+        { "type": "multiple_choice", "q": "Which phrase means 'probably will NOT happen'?", "opts": ["be likely to", "be unlikely to", "there is a chance that", "it depends on"], "c": 1, "explanation": "Be unlikely to = probably will not happen." },
+        { "type": "multiple_choice", "q": "Kai says: 'I ________ be able to delay the Draft, but I'm not sure.' Which modal fits best?", "opts": ["must", "might", "should", "can't"], "c": 1, "explanation": "Might = possibility (he is not sure)." }
+      ]
+    },
+    {
+      "title": "Block 4. Advice & Persuasion — should, ought to",
+      "theory": "Vocabulary of advice: advise sb to do, recommend, persuade sb to do, discourage sb from, encourage sb to do, warn sb against, point out, take sb's advice, ignore advice, think twice.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Which verb means 'to tell someone what you think they should do'?", "opts": ["advise", "persuade", "warn", "discourage"], "c": 0, "explanation": "Advise sb to do = give advice." },
+        { "type": "multiple_choice", "q": "Which verb means 'to make someone agree to do something by talking to them'?", "opts": ["advise", "persuade", "discourage", "recommend"], "c": 1, "explanation": "Persuade sb to do = convince someone to do something." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to tell someone NOT to do something'?", "opts": ["encourage sb to do", "persuade sb to do", "discourage sb from", "advise sb to do"], "c": 2, "explanation": "Discourage sb from = try to stop someone doing something." },
+        { "type": "multiple_choice", "q": "Kai's mentor says he ________ trust the algorithm. Which modal expresses advice?", "opts": ["must", "ought to", "can't", "might"], "c": 1, "explanation": "Ought to = advice (formal)." },
+        { "type": "multiple_choice", "q": "Which verb means 'to suggest something is good'?", "opts": ["recommend", "discourage", "warn", "ignore"], "c": 0, "explanation": "Recommend = suggest something as good or suitable." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to warn someone not to do something'?", "opts": ["warn sb against", "encourage sb to do", "point out", "take sb's advice"], "c": 0, "explanation": "Warn sb against = warn someone not to do something." },
+        { "type": "multiple_choice", "q": "Kai's friends say he ________ just accept the Draft. Which modal gives advice?", "opts": ["mustn't", "should", "can't", "might"], "c": 1, "explanation": "Should = advice." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to draw attention to a fact or problem'?", "opts": ["point out", "take advice", "ignore advice", "think twice"], "c": 0, "explanation": "Point out = draw attention to something." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to think carefully before deciding'?", "opts": ["think twice", "take sb's advice", "ignore advice", "encourage sb to do"], "c": 0, "explanation": "Think twice = think carefully before acting." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to follow someone's suggestion'?", "opts": ["ignore advice", "take sb's advice", "discourage sb from", "warn sb against"], "c": 1, "explanation": "Take sb's advice = follow their suggestion." },
+        { "type": "multiple_choice", "q": "Which sentence uses 'should' correctly for advice?", "opts": ["You should to talk to your parents.", "You should talk to your parents.", "You should talking to your parents.", "You should talked to your parents."], "c": 1, "explanation": "Should + bare infinitive (V1)." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to encourage someone to try something'?", "opts": ["discourage sb from", "encourage sb to do", "warn sb against", "ignore advice"], "c": 1, "explanation": "Encourage sb to do = give someone confidence to do something." }
+      ]
+    },
+    {
+      "title": "Block 5. Must / Have to / Mustn't / Don't have to — meaning check",
+      "theory": "Modal verbs in context: must (personal obligation), have to (external rule), mustn't (prohibition), don't have to (no necessity). Vocabulary words like obligation, requirement, prohibition, permission are key here.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Which sentence means 'you are not allowed to do it'?", "opts": ["You don't have to do it.", "You mustn't do it.", "You might do it.", "You should do it."], "c": 1, "explanation": "Mustn't = prohibition; it is forbidden." },
+        { "type": "multiple_choice", "q": "Which sentence means 'it is not necessary to do it'?", "opts": ["You mustn't do it.", "You don't have to do it.", "You must do it.", "You can't do it."], "c": 1, "explanation": "Don't have to = no necessity; it is optional." },
+        { "type": "multiple_choice", "q": "Kai says 'I ________ tell you before the System recalibrates.' This is a personal obligation.", "opts": ["have to", "must", "might", "can"], "c": 1, "explanation": "Must = strong personal obligation." },
+        { "type": "multiple_choice", "q": "Every citizen ________ complete a 400-hour simulation. This is an external rule.", "opts": ["must", "has to", "should", "might"], "c": 1, "explanation": "Has to = external obligation (the System requires it)." },
+        { "type": "multiple_choice", "q": "Which word describes the meaning of 'mustn't'?", "opts": ["obligation", "prohibition", "permission", "possibility"], "c": 1, "explanation": "Mustn't expresses prohibition." },
+        { "type": "multiple_choice", "q": "Which word describes the meaning of 'don't have to'?", "opts": ["prohibition", "absence of obligation", "strong obligation", "permission"], "c": 1, "explanation": "Don't have to = no obligation; it is not necessary." },
+        { "type": "multiple_choice", "q": "Which sentence is correct?", "opts": ["You must to follow the System.", "You must follow the System.", "You must following the System.", "You must followed the System."], "c": 1, "explanation": "Must + bare infinitive (V1)." },
+        { "type": "multiple_choice", "q": "Which sentence is correct?", "opts": ["I don't have to decide today — I can think.", "I mustn't decide today — I can think.", "I must decide today — I can think.", "I can't decide today — I can think."], "c": 0, "explanation": "Don't have to = no necessity; you can think about it." },
+        { "type": "multiple_choice", "q": "You ________ tell anyone about Clause 47. It is a secret.", "opts": ["don't have to", "mustn't", "might", "should"], "c": 1, "explanation": "Mustn't = prohibition (it is secret)." },
+        { "type": "multiple_choice", "q": "Which phrase means 'something you are required to do'?", "opts": ["permission", "obligation", "alternative", "doubt"], "c": 1, "explanation": "Obligation = something you must do." },
+        { "type": "multiple_choice", "q": "In 2126, you ________ follow your assigned role. It is the law.", "opts": ["might", "have to", "should", "can't"], "c": 1, "explanation": "Have to = external obligation." },
+        { "type": "multiple_choice", "q": "Which sentence expresses a prohibition?", "opts": ["You don't have to send it.", "You mustn't send it.", "You might send it.", "You should send it."], "c": 1, "explanation": "Mustn't = prohibition." }
+      ]
+    },
+    {
+      "title": "Block 6. Ability & Deduction — can, could, can't, must have",
+      "theory": "Modals of ability (can, could, be able to) and deduction (must, can't, might). Vocabulary: capability, cognitive evaluation, be able to, alternative.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Which sentence means 'it is impossible that the System made a mistake'?", "opts": ["The System must have made a mistake.", "The System can't have made a mistake.", "The System might have made a mistake.", "The System should have made a mistake."], "c": 1, "explanation": "Can't have + V3 = certain that something did NOT happen." },
+        { "type": "multiple_choice", "q": "Kai asked: 'Were you able to choose?' What does 'be able to' mean?", "opts": ["have permission", "have the ability", "be obliged", "be forbidden"], "c": 1, "explanation": "Be able to = have the ability to do something." },
+        { "type": "multiple_choice", "q": "Which word means 'the ability to do something'?", "opts": ["capability", "obligation", "prohibition", "approval"], "c": 0, "explanation": "Capability = ability." },
+        { "type": "multiple_choice", "q": "Kai says the System ________ explain the archive photo. It is impossible.", "opts": ["must", "can't", "might", "should"], "c": 1, "explanation": "Can't = impossibility / certain that it is not true." },
+        { "type": "multiple_choice", "q": "In 2026, people ________ change their profession at any age. (past ability)", "opts": ["can", "could", "must", "should"], "c": 1, "explanation": "Could = past ability." },
+        { "type": "multiple_choice", "q": "Which sentence uses 'must have + V3' correctly?", "opts": ["The System must have detected the pattern.", "The System must detected the pattern.", "The System must have detect the pattern.", "The System must detecting the pattern."], "c": 0, "explanation": "Must have + past participle (V3)." },
+        { "type": "multiple_choice", "q": "A 'cognitive evaluation' is a test of your…", "opts": ["physical strength", "mental abilities", "social rating", "work experience"], "c": 1, "explanation": "Cognitive = related to thinking and mental abilities." },
+        { "type": "multiple_choice", "q": "Which sentence means 'it is possible that he found the archive by accident'?", "opts": ["He must have found it.", "He might have found it.", "He can't have found it.", "He should have found it."], "c": 1, "explanation": "Might have + V3 = possibility in the past." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to be capable of doing something'?", "opts": ["be able to", "have to", "mustn't", "ought to"], "c": 0, "explanation": "Be able to = be capable of." },
+        { "type": "multiple_choice", "q": "Kai ________ be able to delay the Draft — he is not sure yet.", "opts": ["must", "might", "can't", "should"], "c": 1, "explanation": "Might = possibility (not sure)." },
+        { "type": "multiple_choice", "q": "Which sentence expresses a confident deduction about the present?", "opts": ["He must be tired.", "He must be tiring.", "He must tired.", "He must to be tired."], "c": 0, "explanation": "Must + be = confident deduction about the present." },
+        { "type": "multiple_choice", "q": "Which word means 'a choice between two possibilities'?", "opts": ["alternative", "capability", "obligation", "approval"], "c": 0, "explanation": "An alternative is one of two or more possibilities." }
+      ]
+    },
+    {
+      "title": "Block 7. B2 Collocations — exam gold",
+      "theory": "B2 collocations from Lesson 03: weigh the pros and cons, make an informed decision, keep your options open, follow in sb's footsteps, go against the grain, play it safe, take a leap of faith, have second thoughts, be torn between, at a crossroads.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Which phrase means 'to consider the advantages and disadvantages'?", "opts": ["weigh the pros and cons", "keep your options open", "play it safe", "take a leap of faith"], "c": 0, "explanation": "Weigh the pros and cons = consider advantages and disadvantages." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to decide after thinking carefully and getting information'?", "opts": ["make an informed decision", "take a leap of faith", "go against the grain", "have second thoughts"], "c": 0, "explanation": "Make an informed decision = decide based on full information." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to keep several possibilities available'?", "opts": ["keep your options open", "play it safe", "be torn between", "at a crossroads"], "c": 0, "explanation": "Keep your options open = do not limit your choices yet." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to do the same job as your parent'?", "opts": ["follow in sb's footsteps", "go against the grain", "take a leap of faith", "play it safe"], "c": 0, "explanation": "Follow in sb's footsteps = do what someone else (e.g. a parent) did." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to do something different from what is normal'?", "opts": ["follow in sb's footsteps", "go against the grain", "play it safe", "keep your options open"], "c": 1, "explanation": "Go against the grain = do the opposite of what is usual." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to choose the safe, low-risk option'?", "opts": ["take a leap of faith", "play it safe", "go against the grain", "weigh the pros and cons"], "c": 1, "explanation": "Play it safe = choose the low-risk option." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to do something risky because you believe in it'?", "opts": ["play it safe", "take a leap of faith", "keep your options open", "make an informed decision"], "c": 1, "explanation": "Take a leap of faith = do something risky based on belief." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to start doubting a decision you made'?", "opts": ["have second thoughts", "make an informed decision", "weigh the pros and cons", "follow in sb's footsteps"], "c": 0, "explanation": "Have second thoughts = start to doubt a decision." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to be unable to choose between two things'?", "opts": ["be torn between", "be at a crossroads", "play it safe", "go against the grain"], "c": 0, "explanation": "Be torn between = be unable to decide between two options." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to be at a point where you must make an important decision'?", "opts": ["be torn between", "be at a crossroads", "take a leap of faith", "keep your options open"], "c": 1, "explanation": "At a crossroads = at a point of important decision." },
+        { "type": "multiple_choice", "q": "Kai is ________ duty and desire — he doesn't know what to do.", "opts": ["torn between", "at a crossroads", "playing it safe", "following in footsteps"], "c": 0, "explanation": "Be torn between = be unable to choose between two things." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to make a decision based on full information'?", "opts": ["make an informed decision", "take a leap of faith", "have second thoughts", "go against the grain"], "c": 0, "explanation": "Make an informed decision = decide with full information." }
+      ]
+    },
+    {
+      "title": "Block 8. Phrasal Verbs — sign up, drop out, opt out, carry on",
+      "theory": "Phrasal verbs from Lesson 03: sign up for, drop out of, opt out of, carry on, put off, go through with, back out of, stand up for.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Which phrasal verb means 'to register for something'?", "opts": ["sign up for", "drop out of", "opt out of", "back out of"], "c": 0, "explanation": "Sign up for = register for." },
+        { "type": "multiple_choice", "q": "Which phrasal verb means 'to leave a course or school before finishing'?", "opts": ["sign up for", "drop out of", "carry on", "put off"], "c": 1, "explanation": "Drop out of = leave before finishing." },
+        { "type": "multiple_choice", "q": "Which phrasal verb means 'to choose not to take part'?", "opts": ["sign up for", "opt out of", "go through with", "stand up for"], "c": 1, "explanation": "Opt out of = choose not to participate." },
+        { "type": "multiple_choice", "q": "Which phrasal verb means 'to continue'?", "opts": ["carry on", "put off", "back out of", "drop out of"], "c": 0, "explanation": "Carry on = continue." },
+        { "type": "multiple_choice", "q": "Which phrasal verb means 'to postpone'?", "opts": ["carry on", "put off", "go through with", "stand up for"], "c": 1, "explanation": "Put off = postpone." },
+        { "type": "multiple_choice", "q": "Which phrasal verb means 'to complete something you planned'?", "opts": ["back out of", "go through with", "drop out of", "opt out of"], "c": 1, "explanation": "Go through with = complete something planned." },
+        { "type": "multiple_choice", "q": "Which phrasal verb means 'to decide not to do something at the last moment'?", "opts": ["back out of", "sign up for", "carry on", "stand up for"], "c": 0, "explanation": "Back out of = decide not to do something at the last moment." },
+        { "type": "multiple_choice", "q": "Which phrasal verb means 'to defend or support something'?", "opts": ["stand up for", "put off", "drop out of", "opt out of"], "c": 0, "explanation": "Stand up for = defend or support." },
+        { "type": "multiple_choice", "q": "Kai wants to ________ Clause 47 — he wants to use it.", "opts": ["go through with", "back out of", "drop out of", "put off"], "c": 0, "explanation": "Go through with = complete something planned." },
+        { "type": "multiple_choice", "q": "Kai might ________ the Draft if he can — he might choose not to take part.", "opts": ["sign up for", "opt out of", "carry on", "stand up for"], "c": 1, "explanation": "Opt out of = choose not to participate." },
+        { "type": "multiple_choice", "q": "Which sentence uses 'put off' correctly?", "opts": ["He put off the decision.", "He put the decision off.", "Both A and B are correct.", "He put off to decide."], "c": 2, "explanation": "Put off is separable: put off the decision / put the decision off." },
+        { "type": "multiple_choice", "q": "Which phrasal verb means 'to defend your choice'?", "opts": ["stand up for your choice", "drop out of your choice", "put off your choice", "opt out of your choice"], "c": 0, "explanation": "Stand up for = defend." }
+      ]
+    },
+    {
+      "title": "Block 9. Future-of-Work Lexis — system, rating, autonomy",
+      "theory": "Future-of-work vocabulary from Lesson 03: algorithmic governance, cognitive evaluation, social credit / rating, system recalibration, flag (v.), override (v.), autonomy.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Which phrase means 'decisions made by algorithms'?", "opts": ["algorithmic governance", "cognitive evaluation", "social rating", "system recalibration"], "c": 0, "explanation": "Algorithmic governance = governance by algorithms." },
+        { "type": "multiple_choice", "q": "Which phrase means 'a test of your mental abilities'?", "opts": ["cognitive evaluation", "social rating", "system recalibration", "algorithmic governance"], "c": 0, "explanation": "Cognitive evaluation = a test of mental abilities." },
+        { "type": "multiple_choice", "q": "Which phrase means 'a score that shows your social status'?", "opts": ["social credit / rating", "cognitive evaluation", "autonomy", "system recalibration"], "c": 0, "explanation": "Social credit / rating = a score of social status." },
+        { "type": "multiple_choice", "q": "Which phrase means 'a reset of the system'?", "opts": ["system recalibration", "algorithmic governance", "cognitive evaluation", "autonomy"], "c": 0, "explanation": "System recalibration = a reset or adjustment of the system." },
+        { "type": "multiple_choice", "q": "Which verb means 'to mark something as a problem in a system'?", "opts": ["flag", "override", "evaluate", "recalibrate"], "c": 0, "explanation": "Flag = mark something (e.g. a message) as a problem." },
+        { "type": "multiple_choice", "q": "Which verb means 'to cancel or change a decision made by a system'?", "opts": ["flag", "override", "evaluate", "recalibrate"], "c": 1, "explanation": "Override = cancel or change a decision." },
+        { "type": "multiple_choice", "q": "Which word means 'the ability to make your own decisions'?", "opts": ["autonomy", "obligation", "prohibition", "approval"], "c": 0, "explanation": "Autonomy = the ability to decide for yourself." },
+        { "type": "multiple_choice", "q": "Kai's message ________ be flagged if he sends it twice. (possibility)", "opts": ["must", "may", "can't", "should"], "c": 1, "explanation": "May = possibility." },
+        { "type": "multiple_choice", "q": "Which phrase means 'a 4-hour sleep cycle used instead of dealing with burnout'?", "opts": ["system recalibration", "cognitive evaluation", "social rating", "algorithmic governance"], "c": 0, "explanation": "The System calls it 'system recalibration' (a 4-hour sleep cycle)." },
+        { "type": "multiple_choice", "q": "Which word means 'a rule or official instruction'?", "opts": ["regulation", "autonomy", "rating", "evaluation"], "c": 0, "explanation": "Regulation = rule or official instruction." },
+        { "type": "multiple_choice", "q": "Which sentence uses 'override' correctly?", "opts": ["The System can override the decision.", "The System can override to the decision.", "The System can override the decisioning.", "The System can overrides the decision."], "c": 0, "explanation": "Override + object (no preposition)." },
+        { "type": "multiple_choice", "q": "Which phrase means 'personal independence from system control'?", "opts": ["personal autonomy", "social rating", "cognitive evaluation", "system recalibration"], "c": 0, "explanation": "Personal autonomy = independence from control." }
+      ]
+    },
+    {
+      "title": "Block 10. Mixed Vocabulary — education → work transition",
+      "theory": "Mixed vocabulary from Lesson 03: career choice, obligation, possibility, advice, future-of-work lexis. Choose the correct word for each context.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Kai faces a ________ in the road — he must choose between the Draft and Clause 47.", "opts": ["fork", "clause", "rating", "regulation"], "c": 0, "explanation": "A fork in the road = a point where you must choose." },
+        { "type": "multiple_choice", "q": "Which word means 'the path of least resistance'?", "opts": ["the easiest option", "the hardest option", "the most risky option", "the most expensive option"], "c": 0, "explanation": "The path of least resistance = the easiest option." },
+        { "type": "multiple_choice", "q": "Kai must ________ his own mind — he must decide what he really wants.", "opts": ["know", "flag", "override", "recalibrate"], "c": 0, "explanation": "Know your own mind = know what you really want." },
+        { "type": "multiple_choice", "q": "Kai decides to ________ his guns and ask for Clause 47.", "opts": ["stick to", "drop out of", "opt out of", "put off"], "c": 0, "explanation": "Stick to your guns = refuse to change your opinion." },
+        { "type": "multiple_choice", "q": "The Draft is a ________ into the unknown for Kai.", "opts": ["leap", "clause", "rating", "regulation"], "c": 0, "explanation": "A leap into the unknown = a risky step into something unknown." },
+        { "type": "multiple_choice", "q": "Which word means 'a duty or something you must do'?", "opts": ["obligation", "alternative", "doubt", "risk"], "c": 0, "explanation": "Obligation = duty." },
+        { "type": "multiple_choice", "q": "Which word means 'a possible choice'?", "opts": ["alternative", "obligation", "prohibition", "approval"], "c": 0, "explanation": "Alternative = a possible choice." },
+        { "type": "multiple_choice", "q": "Which word means 'a feeling of not being sure'?", "opts": ["doubt", "approval", "permission", "regulation"], "c": 0, "explanation": "Doubt = feeling of not being sure." },
+        { "type": "multiple_choice", "q": "Kai's mentor says he ________ not confuse curiosity with capability.", "opts": ["must", "might", "can", "should"], "c": 0, "explanation": "Must not = prohibition (strong)." },
+        { "type": "multiple_choice", "q": "Kai asks: '________ I request a different role?' Which modal asks for advice?", "opts": ["Should", "Must", "Can't", "Might"], "c": 0, "explanation": "Should = asks for advice." },
+        { "type": "multiple_choice", "q": "Which sentence uses 'be supposed to' correctly?", "opts": ["I was supposed to start next month.", "I was supposed start next month.", "I was supposed to starting next month.", "I supposed to start next month."], "c": 0, "explanation": "Be supposed to + V1 = expected to." },
+        { "type": "multiple_choice", "q": "Which phrase means 'to confuse one thing with another'?", "opts": ["confuse A with B", "confuse A for B", "confuse A to B", "confuse A on B"], "c": 0, "explanation": "Confuse A with B = mix up two things." }
+      ]
+    }
+  ]
+}

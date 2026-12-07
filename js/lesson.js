@@ -22,12 +22,13 @@ if (!filePath || !section) {
       
       for (const item of manifest.items || []) {
         if (item.material?.file === relPath) {
-          found = { material: item.material };
+          found = { material: item.material, audio: item.audio || null };
           break;
         }
         const branch = (item.branches || []).find(b => b.file === relPath);
         if (branch) {
           found = {
+            audio: branch.audio || item.audio || null,
             material: {
               title: branch.title,
               description: item.material?.title || '',
@@ -44,10 +45,10 @@ if (!filePath || !section) {
 
       return fetch(filePath).then(res => {
         if (!res.ok) throw new Error(`Файл урока не найден: ${filePath}`);
-        return res.text().then(text => ({ material, text }));
+        return res.text().then(text => ({ material, text, audio: found.audio }));
       });
     })
-    .then(({ material, text }) => {
+    .then(({ material, text, audio }) => {
       document.getElementById('lessonTitle').textContent = material.title || 'Урок';
       document.getElementById('lessonSubtitle').textContent = material.description || '';
       document.title = (material.title || 'Урок');
@@ -78,6 +79,10 @@ if (!filePath || !section) {
       // Строим оглавление!
       buildTocTree();
 
+      // 🎵 Аудио-док
+      renderAudioDock(audio);
+
+      
       // Инициализируем интерактивный квиз!
       initInteractiveQuiz();
 
@@ -215,3 +220,46 @@ function initInteractiveQuiz() {
 // Найдите в вашем коде место после: document.getElementById('lessonContent').innerHTML = marked.parse(cleanText);
 // И добавьте туда вызов:
 // initInteractiveQuiz();
+
+/* ===== АУДИО-ДОК ===== */
+function renderAudioDock(audioMeta) {
+  const dock = document.getElementById('audioDock');
+  const player = document.getElementById('audioDockPlayer');
+  const titleEl = document.getElementById('audioDockTitle');
+  const artistEl = document.getElementById('audioDockArtist');
+  const closeBtn = document.getElementById('audioDockClose');
+
+  if (!dock || !player) return;
+
+  if (!audioMeta || !audioMeta.src) {
+    dock.hidden = true;
+    document.body.classList.remove('audio-dock-open');
+    return;
+  }
+
+  const finalSrc = audioMeta.src;
+  const finalType = audioMeta.type || 'audio/mpeg';
+
+  titleEl.textContent = audioMeta.title || 'Аудио';
+  artistEl.textContent = audioMeta.artist || '';
+
+  player.innerHTML = '';
+  const source = document.createElement('source');
+  source.src = finalSrc;
+  source.type = finalType;
+  player.appendChild(source);
+  player.appendChild(document.createTextNode('Твой браузер не поддерживает аудио.'));
+
+  dock.hidden = false;
+  document.body.classList.add('audio-dock-open');
+  player.load();
+
+  if (closeBtn && !closeBtn.dataset.bound) {
+    closeBtn.dataset.bound = '1';
+    closeBtn.addEventListener('click', () => {
+      player.pause();
+      dock.hidden = true;
+      document.body.classList.remove('audio-dock-open');
+    });
+  }
+}

@@ -4,13 +4,11 @@
       "id": "theme-b1-1",
       "level": "B1",
       "unit": 1,
-      "canDo": "",
       "grammar": "",
       "vocabulary": "",
-      "product": "",
       "material": {
-        "file": "materials/themes/b1_1.md",
-        "title": "Lesson 1. New email",
+        "file": "materials/themes/b1-1.md",
+        "title": "New email",
         "description": "",
         "type": ""
       },
@@ -27,25 +25,18 @@
           "title": "Passive",
           "file": "materials/grammar/passive.md",
           "icon": ""
-        },
-        {
-          "title": "",
-          "file": "",
-          "icon": ""
         }
       ]
     },    
     {
       "id": "theme-b1-2",
       "level": "B1",
-      "unit": 1,
-      "canDo": "",
+      "unit": 2,
       "grammar": "",
       "vocabulary": "",
-      "product": "",
       "material": {
-        "file": "materials/themes/b1_2.md",
-        "title": "Lesson 2. Reply to email",
+        "file": "materials/themes/b1-2.md",
+        "title": "Reply to email",
         "description": "",
         "type": ""
       },
@@ -56,16 +47,32 @@
         "questions": 40,
         "time": 30
       },
+      "groups": ["B1-B2"]
+    },
+    {
+      "id": "theme-b1-3",
+      "level": "B1",
+      "unit": 3,
+      "grammar": "",
+      "vocabulary": "",
+      "material": {
+        "file": "materials/themes/b1-3.md",
+        "title": "The Simulation Draft",
+        "description": "",
+        "type": ""
+      },
+      "test": {
+        "file": "tests/",
+        "title": "Тест по теме",
+        "description": "Проверка базовой грамматики",
+        "questions": 40,
+        "time": 30
+      },
       "groups": ["B1-B2"],
       "branches": [
         {
-          "title": "Passive",
-          "file": "materials/grammar/passive.md",
-          "icon": ""
-        },
-        {
           "title": "",
-          "file": "",
+          "file": "materials/themes/b1-3(1).json",
           "icon": ""
         }
       ]
@@ -76,9 +83,9 @@
     {
       "id": "grammar-1",
       "material": {
-        "file": "materials/grammar/presence.html",
-        "title": "Настоящее время",
-        "description": "Правила, схемы и примеры использования настоящего простого времени",
+        "file": "materials/grammar/times.html",
+        "title": "Времена",
+        "description": "",
         "type": "",
         "time": 5
       },
@@ -90,7 +97,80 @@
         "time": 10
       },
       "groups": ["gr"]
+    },
+    {
+      "id": "grammar-2",
+      "material": {
+        "file": "materials/grammar/passive.html",
+        "title": "Пассивный залог",
+        "description": "",
+        "type": "",
+        "time": 5
+      },
+      "test": {
+        "file": "tests/grammar/times.json",
+        "title": "Test 1",
+        "description": "",
+        "questions": 10,
+        "time": 10
+      },
+      "groups": ["gr"]
+    },
+    {
+      "id": "grammar-3",
+      "material": {
+        "file": "materials/grammar/conditions.html",
+        "title": "Условия",
+        "description": "",
+        "type": "",
+        "time": 5
+      },
+      "test": {
+        "file": "tests/grammar/times.json",
+        "title": "Test 1",
+        "description": "",
+        "questions": 10,
+        "time": 10
+      },
+      "groups": ["gr"]
+    },
+    {
+      "id": "grammar-4",
+      "material": {
+        "file": "materials/grammar/word_formation.html",
+        "title": "Словообразование",
+        "description": "",
+        "type": "",
+        "time": 5
+      },
+      "test": {
+        "file": "tests/grammar/times.json",
+        "title": "Test 1",
+        "description": "",
+        "questions": 10,
+        "time": 10
+      },
+      "groups": ["gr"]
+    },
+
+  {
+    "id": "prof-1",
+    "level": "B1",
+    "hidden": true,
+    "material": {
+      "file": "materials/prof/pr-1.md",
+      "title": "Prof_1"
+    },
+    "test": {
+      "file": "",
+      "title": "",
+      "description": "",
+      "questions": 0,
+      "time": 0
+    },
+    "groups": ["MK"]
     }
+
 
 
 
