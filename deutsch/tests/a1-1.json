@@ -1,0 +1,537 @@
+{
+  "name": "Lektion 1b–1c: Neue Leute im Zentrum & Willkommen im Team",
+  "subtitle": "знакомство, профессии, sein/haben, слабые глаголы, вопросы",
+  "timeLimit": 1800,
+  "questions": [
+    {
+      "nummer": 1,
+      "type": "multiple_choice",
+      "q": "Wie ___ du? — Ich ___ Lena.",
+      "opts": ["heiße / heißt", "heißt / heiße", "heißt / heißt", "heiße / heiße"],
+      "c": 1
+    },
+    {
+      "nummer": 2,
+      "type": "multiple_choice",
+      "q": "Woher ___ du? — Ich ___ aus Russland.",
+      "opts": ["komme / kommst", "kommst / komme", "kommt / komme", "kommst / kommt"],
+      "c": 1
+    },
+    {
+      "nummer": 3,
+      "type": "multiple_choice",
+      "q": "Was ___ du? — Ich ___ Lehrerin.",
+      "opts": ["machst / bin", "bist / mache", "bist / bin", "machst / mache"],
+      "c": 2
+    },
+    {
+      "nummer": 4,
+      "type": "multiple_choice",
+      "q": "Wo ___ du? — Ich ___ in Berlin.",
+      "opts": ["wohne / wohnst", "wohnst / wohne", "wohnt / wohne", "wohnst / wohnt"],
+      "c": 1
+    },
+    {
+      "nummer": 5,
+      "type": "multiple_choice",
+      "q": "Wie alt ___ du? — Ich ___ 25 Jahre alt.",
+      "opts": ["bin / bist", "bist / bin", "ist / bin", "bist / ist"],
+      "c": 1
+    },
+    {
+      "nummer": 6,
+      "type": "multiple_choice",
+      "q": "Das ___ Herr Müller. Er ___ Lehrer.",
+      "opts": ["sind / ist", "ist / sind", "ist / ist", "bin / ist"],
+      "c": 2
+    },
+    {
+      "nummer": 7,
+      "type": "multiple_choice",
+      "q": "Wir ___ aus Deutschland. Ihr ___ aus Österreich.",
+      "opts": ["kommt / kommen", "kommen / kommt", "komme / kommt", "kommen / komme"],
+      "c": 1
+    },
+    {
+      "nummer": 8,
+      "type": "multiple_choice",
+      "q": "___ ihr Deutsch? — Ja, wir ___ Deutsch.",
+      "opts": ["Lernen / lernt", "Lernt / lernt", "Lernt / lernen", "Lerne / lernen"],
+      "c": 2
+    },
+    {
+      "nummer": 9,
+      "type": "multiple_choice",
+      "q": "___ Sie Frau Schmidt? — Ja, das ___ ich.",
+      "opts": ["Bist / bin", "Sind / bin", "Ist / bin", "Sind / ist"],
+      "c": 1
+    },
+    {
+      "nummer": 10,
+      "type": "multiple_choice",
+      "q": "Ich ___ einen Bruder und eine Schwester.",
+      "opts": ["hat", "habe", "haben", "habt"],
+      "c": 1
+    },
+    {
+      "nummer": 11,
+      "type": "multiple_choice",
+      "q": "___ du Geschwister? — Ja, ich ___ zwei Brüder.",
+      "opts": ["Habe / hast", "Hast / habe", "Hat / habe", "Hast / hat"],
+      "c": 1
+    },
+    {
+      "nummer": 12,
+      "type": "multiple_choice",
+      "q": "Er ___ eine Schwester. Sie ___ acht Jahre alt.",
+      "opts": ["ist / hat", "hat / hat", "hat / ist", "ist / ist"],
+      "c": 2
+    },
+    {
+      "nummer": 13,
+      "type": "multiple_choice",
+      "q": "Wir ___ heute keine Zeit.",
+      "opts": ["habt", "hat", "haben", "habe"],
+      "c": 2
+    },
+    {
+      "nummer": 14,
+      "type": "multiple_choice",
+      "q": "Wie ___ Ihr Name? — Mein Name ___ Anna Weber.",
+      "opts": ["heißt / ist", "ist / ist", "ist / heißt", "heißt / heißt"],
+      "c": 0
+    },
+    {
+      "nummer": 15,
+      "type": "multiple_choice",
+      "q": "___ kommt das? — Das ist mein Bruder.",
+      "opts": ["Was", "Wer", "Wo", "Wie"],
+      "c": 1
+    },
+    {
+      "nummer": 16,
+      "type": "multiple_choice",
+      "q": "___ wohnst du? — In Hamburg.",
+      "opts": ["Woher", "Wohin", "Wo", "Wer"],
+      "c": 2
+    },
+    {
+      "nummer": 17,
+      "type": "multiple_choice",
+      "q": "___ kommst du? — Aus Russland.",
+      "opts": ["Wo", "Woher", "Wohin", "Wie"],
+      "c": 1
+    },
+    {
+      "nummer": 18,
+      "type": "multiple_choice",
+      "q": "___ machst du? — Ich bin Student.",
+      "opts": ["Wer", "Wie", "Was", "Wo"],
+      "c": 2
+    },
+    {
+      "nummer": 19,
+      "type": "multiple_choice",
+      "q": "___ alt ist deine Schwester? — Sie ist acht.",
+      "opts": ["Was", "Wer", "Wie", "Wo"],
+      "c": 2
+    },
+    {
+      "nummer": 20,
+      "type": "multiple_choice",
+      "q": "___ Sprachen sprichst du? — Deutsch und Englisch.",
+      "opts": ["Wie", "Welche", "Was", "Wer"],
+      "c": 1
+    },
+    {
+      "nummer": 21,
+      "type": "multiple_choice",
+      "q": "Ich ___ gern Musik.",
+      "opts": ["hörst", "hört", "höre", "hören"],
+      "c": 2
+    },
+    {
+      "nummer": 22,
+      "type": "multiple_choice",
+      "q": "Du ___ sehr gut Deutsch.",
+      "opts": ["spreche", "sprichst", "spricht", "sprechen"],
+      "c": 1
+    },
+    {
+      "nummer": 23,
+      "type": "multiple_choice",
+      "q": "Er ___ in München.",
+      "opts": ["arbeite", "arbeitest", "arbeitet", "arbeiten"],
+      "c": 2
+    },
+    {
+      "nummer": 24,
+      "type": "multiple_choice",
+      "q": "Wir ___ am Montag.",
+      "opts": ["kommt", "komme", "kommen", "kommst"],
+      "c": 2
+    },
+    {
+      "nummer": 25,
+      "type": "multiple_choice",
+      "q": "Ihr ___ zu viel.",
+      "opts": ["arbeiten", "arbeitet", "arbeite", "arbeitest"],
+      "c": 1
+    },
+    {
+      "nummer": 26,
+      "type": "multiple_choice",
+      "q": "Sie (они) ___ gern Bücher.",
+      "opts": ["liest", "lest", "lese", "lesen"],
+      "c": 3
+    },
+    {
+      "nummer": 27,
+      "type": "multiple_choice",
+      "q": "Meine Mutter ___ Ärztin.",
+      "opts": ["sind", "bist", "ist", "bin"],
+      "c": 2
+    },
+    {
+      "nummer": 28,
+      "type": "multiple_choice",
+      "q": "Meine Eltern ___ in Polen.",
+      "opts": ["wohnt", "wohne", "wohnen", "wohnst"],
+      "c": 2
+    },
+    {
+      "nummer": 29,
+      "type": "multiple_choice",
+      "q": "Das ___ meine Schwester. Sie ___ 16.",
+      "opts": ["sind / ist", "ist / sind", "ist / ist", "hat / ist"],
+      "c": 2
+    },
+    {
+      "nummer": 30,
+      "type": "multiple_choice",
+      "q": "Ich ___ einen Hund und zwei Katzen.",
+      "opts": ["hat", "habe", "haben", "habt"],
+      "c": 1
+    },
+    {
+      "nummer": 31,
+      "type": "multiple_choice",
+      "q": "___ Sie aus Spanien? — Nein, ich ___ aus Italien.",
+      "opts": ["Kommt / komme", "Kommst / komme", "Kommen / komme", "Komme / komme"],
+      "c": 2
+    },
+    {
+      "nummer": 32,
+      "type": "multiple_choice",
+      "q": "Woher ___ ihr? — Wir ___ aus der Türkei.",
+      "opts": ["kommen / kommt", "kommt / kommen", "komme / kommt", "kommt / komme"],
+      "c": 1
+    },
+    {
+      "nummer": 33,
+      "type": "multiple_choice",
+      "q": "Wie ___ Sie? — Ich ___ Petra Klein.",
+      "opts": ["heißt / heiße", "heiße / heißen", "heißen / heiße", "heißen / heißt"],
+      "c": 2
+    },
+    {
+      "nummer": 34,
+      "type": "multiple_choice",
+      "q": "___ ist das? — Das ist Frau Weber.",
+      "opts": ["Was", "Wo", "Wer", "Wie"],
+      "c": 2
+    },
+    {
+      "nummer": 35,
+      "type": "multiple_choice",
+      "q": "___ ist das? — Das ist ein Buch.",
+      "opts": ["Wer", "Was", "Wo", "Wie"],
+      "c": 1
+    },
+    {
+      "nummer": 36,
+      "type": "multiple_choice",
+      "q": "___ kommen Sie? — Aus Deutschland.",
+      "opts": ["Wo", "Wohin", "Woher", "Wer"],
+      "c": 2
+    },
+    {
+      "nummer": 37,
+      "type": "multiple_choice",
+      "q": "___ wohnen Sie? — In Wien.",
+      "opts": ["Wo", "Woher", "Wohin", "Wer"],
+      "c": 0
+    },
+    {
+      "nummer": 38,
+      "type": "multiple_choice",
+      "q": "___ heißen Sie? — Ich heiße Olga.",
+      "opts": ["Wer", "Was", "Wie", "Wo"],
+      "c": 2
+    },
+    {
+      "nummer": 39,
+      "type": "multiple_choice",
+      "q": "Ich ___ Lehrer von Beruf.",
+      "opts": ["bist", "bin", "ist", "sind"],
+      "c": 1
+    },
+    {
+      "nummer": 40,
+      "type": "multiple_choice",
+      "q": "Sie (она) ___ Studentin.",
+      "opts": ["sind", "bist", "ist", "bin"],
+      "c": 2
+    },
+    {
+      "nummer": 41,
+      "type": "multiple_choice",
+      "q": "Das ___ meine Eltern.",
+      "opts": ["ist", "sind", "bist", "bin"],
+      "c": 1
+    },
+    {
+      "nummer": 42,
+      "type": "multiple_choice",
+      "q": "___ ihr müde? — Ja, wir ___ müde.",
+      "opts": ["Sind / seid", "Seid / seid", "Seid / sind", "Sind / sind"],
+      "c": 2
+    },
+    {
+      "nummer": 43,
+      "type": "multiple_choice",
+      "q": "Er ___ 30 Jahre alt.",
+      "opts": ["hat", "sind", "ist", "bist"],
+      "c": 2
+    },
+    {
+      "nummer": 44,
+      "type": "multiple_choice",
+      "q": "Ich ___ Hunger.",
+      "opts": ["bin", "habe", "hat", "haben"],
+      "c": 1
+    },
+    {
+      "nummer": 45,
+      "type": "multiple_choice",
+      "q": "___ du Durst? — Ja, ich ___ Durst.",
+      "opts": ["Habe / hast", "Hast / habe", "Hat / habe", "Hast / hat"],
+      "c": 1
+    },
+    {
+      "nummer": 46,
+      "type": "multiple_choice",
+      "q": "Wir ___ eine große Familie.",
+      "opts": ["habt", "hat", "haben", "habe"],
+      "c": 2
+    },
+    {
+      "nummer": 47,
+      "type": "multiple_choice",
+      "q": "Mein Bruder ___ 20 Jahre alt und ___ Student.",
+      "opts": ["hat / ist", "ist / hat", "ist / ist", "hat / hat"],
+      "c": 2
+    },
+    {
+      "nummer": 48,
+      "type": "multiple_choice",
+      "q": "Wie viele Geschwister ___ du?",
+      "opts": ["habe", "hat", "haben", "hast"],
+      "c": 3
+    },
+    {
+      "nummer": 49,
+      "type": "multiple_choice",
+      "q": "___ kommt ihr? — Wir kommen aus Kasachstan.",
+      "opts": ["Wo", "Woher", "Wohin", "Wer"],
+      "c": 1
+    },
+    {
+      "nummer": 50,
+      "type": "multiple_choice",
+      "q": "___ alt sind deine Eltern? — Sie sind 50 und 52.",
+      "opts": ["Was", "Wie", "Wer", "Wo"],
+      "c": 1
+    },
+    {
+      "nummer": 51,
+      "type": "fill_blank",
+      "q": "Ich ___ (sein) Student.",
+      "answer": "bin"
+    },
+    {
+      "nummer": 52,
+      "type": "fill_blank",
+      "q": "Du ___ (sein) sehr freundlich.",
+      "answer": "bist"
+    },
+    {
+      "nummer": 53,
+      "type": "fill_blank",
+      "q": "Er ___ (sein) mein Bruder.",
+      "answer": "ist"
+    },
+    {
+      "nummer": 54,
+      "type": "fill_blank",
+      "q": "Wir ___ (sein) aus Deutschland.",
+      "answer": "sind"
+    },
+    {
+      "nummer": 55,
+      "type": "fill_blank",
+      "q": "Ihr ___ (sein) Schüler.",
+      "answer": "seid"
+    },
+    {
+      "nummer": 56,
+      "type": "fill_blank",
+      "q": "Sie (они) ___ (sein) Lehrer.",
+      "answer": "sind"
+    },
+    {
+      "nummer": 57,
+      "type": "fill_blank",
+      "q": "Ich ___ (haben) einen Bruder.",
+      "answer": "habe"
+    },
+    {
+      "nummer": 58,
+      "type": "fill_blank",
+      "q": "Du ___ (haben) eine Schwester.",
+      "answer": "hast"
+    },
+    {
+      "nummer": 59,
+      "type": "fill_blank",
+      "q": "Er ___ (haben) eine große Familie.",
+      "answer": "hat"
+    },
+    {
+      "nummer": 60,
+      "type": "fill_blank",
+      "q": "Wir ___ (haben) heute Unterricht.",
+      "answer": "haben"
+    },
+    {
+      "nummer": 61,
+      "type": "fill_blank",
+      "q": "Ihr ___ (haben) keine Zeit.",
+      "answer": "habt"
+    },
+    {
+      "nummer": 62,
+      "type": "fill_blank",
+      "q": "Sie (они) ___ (haben) zwei Kinder.",
+      "answer": "haben"
+    },
+    {
+      "nummer": 63,
+      "type": "fill_blank",
+      "q": "Ich ___ (wohnen) in Berlin.",
+      "answer": "wohne"
+    },
+    {
+      "nummer": 64,
+      "type": "fill_blank",
+      "q": "Du ___ (wohnen) in Hamburg.",
+      "answer": "wohnst"
+    },
+    {
+      "nummer": 65,
+      "type": "fill_blank",
+      "q": "Er ___ (wohnen) in Wien.",
+      "answer": "wohnt"
+    },
+    {
+      "nummer": 66,
+      "type": "fill_blank",
+      "q": "Wir ___ (wohnen) in München.",
+      "answer": "wohnen"
+    },
+    {
+      "nummer": 67,
+      "type": "fill_blank",
+      "q": "Ich ___ (kommen) aus Russland.",
+      "answer": "komme"
+    },
+    {
+      "nummer": 68,
+      "type": "fill_blank",
+      "q": "Du ___ (kommen) aus der Ukraine.",
+      "answer": "kommst"
+    },
+    {
+      "nummer": 69,
+      "type": "fill_blank",
+      "q": "Er ___ (kommen) aus Polen.",
+      "answer": "kommt"
+    },
+    {
+      "nummer": 70,
+      "type": "fill_blank",
+      "q": "Wir ___ (kommen) aus Spanien.",
+      "answer": "kommen"
+    },
+    {
+      "nummer": 71,
+      "type": "fill_blank",
+      "q": "Ihr ___ (kommen) aus Italien.",
+      "answer": "kommt"
+    },
+    {
+      "nummer": 72,
+      "type": "fill_blank",
+      "q": "Sie (они) ___ (kommen) aus Frankreich.",
+      "answer": "kommen"
+    },
+    {
+      "nummer": 73,
+      "type": "fill_blank",
+      "q": "Ich ___ (heißen) Alex.",
+      "answer": "heiße"
+    },
+    {
+      "nummer": 74,
+      "type": "fill_blank",
+      "q": "Du ___ (heißen) Maria.",
+      "answer": "heißt"
+    },
+    {
+      "nummer": 75,
+      "type": "fill_blank",
+      "q": "Er ___ (heißen) Peter.",
+      "answer": "heißt"
+    },
+    {
+      "nummer": 76,
+      "type": "fill_blank",
+      "q": "Wir ___ (heißen) Schmidt.",
+      "answer": "heißen"
+    },
+    {
+      "nummer": 77,
+      "type": "fill_blank",
+      "q": "Ich ___ (arbeiten) in einer Firma.",
+      "answer": "arbeite"
+    },
+    {
+      "nummer": 78,
+      "type": "fill_blank",
+      "q": "Du ___ (arbeiten) viel.",
+      "answer": "arbeitest"
+    },
+    {
+      "nummer": 79,
+      "type": "fill_blank",
+      "q": "Er ___ (arbeiten) bei Siemens.",
+      "answer": "arbeitet"
+    },
+    {
+      "nummer": 80,
+      "type": "fill_blank",
+      "q": "Wir ___ (arbeiten) zusammen.",
+      "answer": "arbeiten"
+    }
+  ]
+}

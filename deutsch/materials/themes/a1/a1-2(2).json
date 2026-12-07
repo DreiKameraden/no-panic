@@ -1,0 +1,182 @@
+{
+  "name": "Leo und Mia: Wiederholungstraining A1",
+  "subtitle": "Teste dein Wissen aus Lektion 1 und 2 · Wortschatz, Grammatik, Lesen",
+  "blocks": [
+    {
+      "title": "Блок 1. Wer ist das? (Кто это?) — лексика знакомства",
+      "theory": "Вспомни слова из Урока 1: имя, возраст, страна, язык, профессия, приветствия. Лео и Миа знакомятся с новыми людьми в центре «Horizon».",
+      "questions": [
+        { "type": "multiple_choice", "q": "Ты хочешь спросить у нового знакомого, откуда он. Какой вопрос правильный?", "opts": ["Woher kommen Sie?", "Wohin kommen Sie?", "Wo kommen Sie her?", "Woher Sie kommen?"], "c": 0, "explanation": "W-Frage: вопросительное слово Woher + глагол kommen + подлежащее Sie." },
+        { "type": "multiple_choice", "q": "Лео говорит: «Ich komme aus Russland». Что он сообщает?", "opts": ["Он живёт в России", "Он родом из России", "Он едет в Россию", "Он говорит по-русски"], "c": 1, "explanation": "kommen aus = быть родом из." },
+        { "type": "multiple_choice", "q": "Как вежливо спросить «Как Вас зовут?»", "opts": ["Wie heißt du?", "Wie heißen Sie?", "Wer sind Sie?", "Was ist Ihr Name?"], "c": 1, "explanation": "Вежливая форма с Sie: Wie heißen Sie?" },
+        { "type": "multiple_choice", "q": "Миа говорит: «Ich bin 26 Jahre alt». Какой вопрос подходит к этому ответу?", "opts": ["Wie alt bist du?", "Wie alt sind Sie?", "Wie viel bist du?", "Wie Jahre alt bist du?"], "c": 0, "explanation": "Миа на «ты» с Лео, поэтому Wie alt bist du?" },
+        { "type": "multiple_choice", "q": "Какое слово НЕ является профессией?", "opts": ["der Programmierer", "der Lehrer", "der Bruder", "der Arzt"], "c": 2, "explanation": "der Bruder — брат, это член семьи." },
+        { "type": "multiple_choice", "q": "Лео говорит: «Ich spreche Russisch, Englisch und ein bisschen Deutsch». Что означает «ein bisschen»?", "opts": ["свободно", "немного", "плохо", "совсем не"], "c": 1, "explanation": "ein bisschen = немного." },
+        { "type": "multiple_choice", "q": "Какой вопрос НЕ является общим (Ja/Nein-Frage)?", "opts": ["Sind Sie neu hier?", "Sprechen Sie Deutsch?", "Woher kommen Sie?", "Ist er Programmierer?"], "c": 2, "explanation": "Woher kommen Sie? — частный вопрос (W-Frage)." },
+        { "type": "multiple_choice", "q": "Как ответить на вопрос «Sind Sie neu hier?» отрицательно?", "opts": ["Nein, ich bin nicht neu hier.", "Nein, ich bin kein neu hier.", "Nein, ich nicht bin neu hier.", "Nein, ich bin neu nicht hier."], "c": 0, "explanation": "nicht отрицает прилагательное/наречие: nicht neu." },
+        { "type": "multiple_choice", "q": "Миа представляет коллегу: «Das ist Frau Schmidt. ___ ist Lehrerin.»", "opts": ["Er", "Sie", "Es", "Du"], "c": 1, "explanation": "Frau → sie (она)." },
+        { "type": "multiple_choice", "q": "Какое приветствие уместно утром?", "opts": ["Guten Abend!", "Guten Morgen!", "Gute Nacht!", "Tschüss!"], "c": 1, "explanation": "Guten Morgen — доброе утро." },
+        { "type": "multiple_choice", "q": "Лео спрашивает: «Welche Sprachen sprechen Sie?» Что он хочет узнать?", "opts": ["Сколько языков собеседник знает", "На какиз языках собеседник говорит", "Где он учил язык", "Почему он учит язык"], "c": 1, "explanation": "Welche Sprachen = какие языки." },
+        { "type": "multiple_choice", "q": "Как сказать «Приятно познакомиться!»", "opts": ["Freut mich!", "Wie geht's?", "Bis bald!", "Alles gut!"], "c": 0, "explanation": "Freut mich! — приятно познакомиться." }
+      ]
+    },
+    {
+      "title": "Блок 2. Familie und Freunde (Семья и друзья) — лексика Урока 2",
+      "theory": "Вспомни слова из Урока 2: семья, внешность, характер, семейное положение. Лео показывает Мие фотографии.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Лео говорит: «Das ist mein Bruder». Кто это?", "opts": ["отец", "брат", "сын", "дядя"], "c": 1, "explanation": "der Bruder = брат." },
+        { "type": "multiple_choice", "q": "Миа говорит: «Meine Eltern wohnen in Wien». Кто такие Eltern?", "opts": ["бабушка и дедушка", "родители", "братья и сёстры", "дети"], "c": 1, "explanation": "die Eltern = родители." },
+        { "type": "multiple_choice", "q": "Какое слово означает «единственный ребёнок в семье»?", "opts": ["das Einzelkind", "das Einzelzimmer", "der Einzelne", "die Einzelheit"], "c": 0, "explanation": "das Einzelkind = единственный ребёнок." },
+        { "type": "multiple_choice", "q": "Лео говорит: «Mein Opa ist verwitwet». Что это значит?", "opts": ["Он женат", "Он разведён", "Он вдовец", "Он холост"], "c": 2, "explanation": "verwitwet = овдовевший." },
+        { "type": "multiple_choice", "q": "Какое прилагательное описывает человека, который всегда помогает?", "opts": ["hilfsbereit", "schüchtern", "faul", "streng"], "c": 0, "explanation": "hilfsbereit = готовый помочь." },
+        { "type": "multiple_choice", "q": "Миа говорит: «Meine Schwester hat blonde Haare». Какого цвета у неё волосы?", "opts": ["чёрные", "рыжие", "светлые", "каштановые"], "c": 2, "explanation": "blond = светлый (о волосах)." },
+        { "type": "multiple_choice", "q": "Какое слово НЕ описывает характер?", "opts": ["freundlich", "lustig", "schlank", "ruhig"], "c": 2, "explanation": "schlank = стройный — это внешность, не характер." },
+        { "type": "multiple_choice", "q": "Лео говорит: «Ich habe keine Geschwister». Что это значит?", "opts": ["У него нет братьев и сестёр", "У него нет родителей", "У него нет детей", "У него нет друзей"], "c": 0, "explanation": "die Geschwister = братья и сёстры." },
+        { "type": "multiple_choice", "q": "Миа говорит: «Mein Vater ist Arzt, meine Mutter ist Lehrerin». Кто они по профессии?", "opts": ["врач и учительница", "учитель и врач", "инженер и врач", "врач и медсестра"], "c": 0, "explanation": "der Arzt = врач, die Lehrerin = учительница." },
+        { "type": "multiple_choice", "q": "Какое слово означает «сходство, быть похожим»?", "opts": ["die Ähnlichkeit", "die Möglichkeit", "die Freundlichkeit", "die Höflichkeit"], "c": 0, "explanation": "die Ähnlichkeit = сходство." },
+        { "type": "multiple_choice", "q": "Лео говорит: «Meine Schwester ist jünger als ich». Что это значит?", "opts": ["Сестра старше его", "Сестра младше его", "Сестра его возраста", "Сестра выше его"], "c": 1, "explanation": "jünger als = младше, чем." },
+        { "type": "multiple_choice", "q": "Какое слово означает «домохозяйка»?", "opts": ["die Hausfrau", "die Hausaufgabe", "die Hausnummer", "die Hausarbeit"], "c": 0, "explanation": "die Hausfrau = домохозяйка." }
+      ]
+    },
+    {
+      "title": "Блок 3. Sein oder haben? (Быть или иметь?) — спряжение",
+      "theory": "В Уроке 2 ты выучил(а) sein (bin, bist, ist, sind, seid, sind) и haben (habe, hast, hat, haben, habt, haben). Проверь себя в живых фразах Лео и Мии.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Лео: «Ich ___ 25 Jahre alt.»", "opts": ["bin", "bist", "ist", "habe"], "c": 0, "explanation": "sein: ich bin." },
+        { "type": "multiple_choice", "q": "Миа: «___ du Geschwister?»", "opts": ["Bist", "Hast", "Habt", "Seid"], "c": 1, "explanation": "haben: du hast." },
+        { "type": "multiple_choice", "q": "Лео: «Meine Eltern ___ in Moskau.»", "opts": ["ist", "sind", "haben", "seid"], "c": 1, "explanation": "sein: sie (Pl.) sind." },
+        { "type": "multiple_choice", "q": "Миа: «Mein Bruder ___ einen Hund.»", "opts": ["ist", "hat", "habe", "hast"], "c": 1, "explanation": "haben: er hat." },
+        { "type": "multiple_choice", "q": "Лео и Миа: «Wir ___ ein gutes Team.»", "opts": ["sind", "seid", "haben", "ist"], "c": 0, "explanation": "sein: wir sind." },
+        { "type": "multiple_choice", "q": "Миа: «Ihr ___ sehr freundlich.»", "opts": ["sind", "seid", "habt", "ist"], "c": 1, "explanation": "sein: ihr seid." },
+        { "type": "multiple_choice", "q": "Лео: «___ Sie Herr Weber?»", "opts": ["Sind", "Seid", "Haben", "Ist"], "c": 0, "explanation": "sein: Sie sind → вопрос Sind Sie...?" },
+        { "type": "multiple_choice", "q": "Миа: «Ich ___ keine Geschwister.»", "opts": ["bin", "habe", "hat", "sind"], "c": 1, "explanation": "haben: ich habe." },
+        { "type": "multiple_choice", "q": "Лео: «Das ___ meine Familie.»", "opts": ["ist", "sind", "haben", "hat"], "c": 1, "explanation": "Das sind meine Familie — но здесь Familie в ед.ч., поэтому ist. Внимание: правильно «Das ist meine Familie»." },
+        { "type": "multiple_choice", "q": "Миа: «Meine Oma ___ 80 Jahre alt.»", "opts": ["hat", "ist", "sind", "habe"], "c": 1, "explanation": "sein: sie ist." },
+        { "type": "multiple_choice", "q": "Лео: «___ du ein Auto?»", "opts": ["Bist", "Hast", "Hat", "Habt"], "c": 1, "explanation": "haben: du hast → вопрос Hast du...?" },
+        { "type": "multiple_choice", "q": "Миа: «Meine Eltern ___ ein Haus in Wien.»", "opts": ["sind", "haben", "hat", "seid"], "c": 1, "explanation": "haben: sie (Pl.) haben." }
+      ]
+    },
+    {
+      "title": "Блок 4. Schwache Verben (Слабые глаголы) — wohnen, arbeiten, lernen, studieren",
+      "theory": "Слабые глаголы: основа + окончания -e, -st, -t, -en, -t, -en. У arbeiten появляется -e-: du arbeitest, er arbeitet.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Лео: «Ich ___ in Berlin.» (wohnen)", "opts": ["wohne", "wohnst", "wohnt", "wohnen"], "c": 0, "explanation": "ich wohne." },
+        { "type": "multiple_choice", "q": "Миа: «Wo ___ du?» (wohnen)", "opts": ["wohne", "wohnst", "wohnt", "wohnen"], "c": 1, "explanation": "du wohnst." },
+        { "type": "multiple_choice", "q": "Лео: «Mein Vater ___ viel.» (arbeiten)", "opts": ["arbeite", "arbeitest", "arbeitet", "arbeiten"], "c": 2, "explanation": "er arbeitet (с -e-)." },
+        { "type": "multiple_choice", "q": "Миа: «Du ___ jeden Tag Deutsch.» (lernen)", "opts": ["lerne", "lernst", "lernt", "lernen"], "c": 1, "explanation": "du lernst." },
+        { "type": "multiple_choice", "q": "Лео: «Vera ___ Medizin.» (studieren)", "opts": ["studiere", "studierst", "studiert", "studieren"], "c": 2, "explanation": "sie studiert." },
+        { "type": "multiple_choice", "q": "Миа: «Wir ___ zusammen.» (arbeiten)", "opts": ["arbeite", "arbeitet", "arbeiten", "arbeitest"], "c": 2, "explanation": "wir arbeiten." },
+        { "type": "multiple_choice", "q": "Лео: «Ihr ___ viel.» (lernen)", "opts": ["lerne", "lernst", "lernt", "lernen"], "c": 2, "explanation": "ihr lernt." },
+        { "type": "multiple_choice", "q": "Миа: «Meine Schwester ___ in Wien.» (wohnen)", "opts": ["wohne", "wohnst", "wohnt", "wohnen"], "c": 2, "explanation": "sie wohnt." },
+        { "type": "multiple_choice", "q": "Лео: «Ich ___ als Programmierer.» (arbeiten)", "opts": ["arbeite", "arbeitest", "arbeitet", "arbeiten"], "c": 0, "explanation": "ich arbeite." },
+        { "type": "multiple_choice", "q": "Миа: «___ du auch hier?» (arbeiten)", "opts": ["Arbeite", "Arbeitest", "Arbeitet", "Arbeiten"], "c": 1, "explanation": "du arbeitest → вопрос Arbeitest du...?" },
+        { "type": "multiple_choice", "q": "Лео: «Die Kinder ___ in der Schule.» (lernen)", "opts": ["lerne", "lernst", "lernt", "lernen"], "c": 3, "explanation": "sie (Pl.) lernen." },
+        { "type": "multiple_choice", "q": "Миа: «Mein Bruder ___ Informatik.» (studieren)", "opts": ["studiere", "studierst", "studiert", "studieren"], "c": 2, "explanation": "er studiert." }
+      ]
+    },
+    {
+      "title": "Блок 5. Wortstellung (Порядок слов) — вопросы и ответы",
+      "theory": "Общий вопрос: глагол на 1-м месте. Частный вопрос: W-Wort + глагол + подлежащее. Ответ: подлежащее + глагол.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Какое предложение построено правильно?", "opts": ["Woher du kommst?", "Woher kommst du?", "Woher du kommen?", "Kommst woher du?"], "c": 1, "explanation": "W-Wort + глагол + подлежащее." },
+        { "type": "multiple_choice", "q": "Какое предложение — общий вопрос?", "opts": ["Wo wohnst du?", "Wohnst du in Berlin?", "Wie heißt du?", "Woher kommst du?"], "c": 1, "explanation": "Общий вопрос: глагол на первом месте." },
+        { "type": "multiple_choice", "q": "Расставь слова: «ist / das / Wer / ?»", "opts": ["Wer das ist?", "Wer ist das?", "Das wer ist?", "Ist wer das?"], "c": 1, "explanation": "Wer ist das?" },
+        { "type": "multiple_choice", "q": "Расставь слова: «Sie / Wie / heißen / ?»", "opts": ["Wie Sie heißen?", "Wie heißen Sie?", "Sie heißen wie?", "Heißen Sie wie?"], "c": 1, "explanation": "Wie heißen Sie?" },
+        { "type": "multiple_choice", "q": "Какое предложение — правильный ответ?", "opts": ["Ich bin 25 Jahre alt.", "Bin ich 25 Jahre alt.", "25 Jahre ich bin alt.", "Alt ich bin 25 Jahre."], "c": 0, "explanation": "Ответ: подлежащее + глагол." },
+        { "type": "multiple_choice", "q": "Расставь слова: «kommt / Woher / Mia / ?»", "opts": ["Woher Mia kommt?", "Woher kommt Mia?", "Mia woher kommt?", "Kommt Mia woher?"], "c": 1, "explanation": "Woher kommt Mia?" },
+        { "type": "multiple_choice", "q": "Какое предложение — частный вопрос?", "opts": ["Sind Sie neu hier?", "Sprechen Sie Deutsch?", "Was sind Sie von Beruf?", "Kommt Mia aus Österreich?"], "c": 2, "explanation": "Was — вопросительное слово." },
+        { "type": "multiple_choice", "q": "Расставь слова: «ein Auto / Hast / du / ?»", "opts": ["Hast du ein Auto?", "Du hast ein Auto?", "Ein Auto hast du?", "Hast ein Auto du?"], "c": 0, "explanation": "Hast du ein Auto?" },
+        { "type": "multiple_choice", "q": "Как ответить на «Ist er Lehrer?» отрицательно?", "opts": ["Nein, er ist nicht Lehrer.", "Nein, er ist kein Lehrer.", "Nein, er nicht ist Lehrer.", "Nein, er ist Lehrer nicht."], "c": 1, "explanation": "Существительное с ein → kein: kein Lehrer." },
+        { "type": "multiple_choice", "q": "Расставь слова: «alt / ist / Wie / er / ?»", "opts": ["Wie alt er ist?", "Wie alt ist er?", "Er ist wie alt?", "Alt wie ist er?"], "c": 1, "explanation": "Wie alt ist er?" },
+        { "type": "multiple_choice", "q": "Какое предложение построено правильно?", "opts": ["Ich komme aus Russland.", "Ich aus Russland komme.", "Komme ich aus Russland.", "Aus Russland ich komme."], "c": 0, "explanation": "Ответ: подлежащее + глагол + ..." },
+        { "type": "multiple_choice", "q": "Расставь слова: «von Beruf / Was / sind / Sie / ?»", "opts": ["Was sind Sie von Beruf?", "Was Sie sind von Beruf?", "Von Beruf was sind Sie?", "Sind Sie was von Beruf?"], "c": 0, "explanation": "Was sind Sie von Beruf?" }
+      ]
+    },
+    {
+      "title": "Блок 6. Nicht oder kein? (Отрицание)",
+      "theory": "kein/keine отрицает существительное с неопределённым артиклем или без артикля. nicht отрицает всё остальное: глагол, прилагательное, имя.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Лео: «Ich bin ___ Student. Ich bin Programmierer.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 1, "explanation": "Student (м.р., ein Student) → kein Student." },
+        { "type": "multiple_choice", "q": "Миа: «Das ist ___ Mia. Das ist Nina.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 0, "explanation": "Имя собственное → nicht." },
+        { "type": "multiple_choice", "q": "Лео: «Vera ist ___ Programmiererin. Sie ist Studentin.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 2, "explanation": "Programmiererin (ж.р.) → keine." },
+        { "type": "multiple_choice", "q": "Миа: «Ich komme ___ aus Polen. Ich komme aus Österreich.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 0, "explanation": "Отрицаем nicht aus Polen — nicht." },
+        { "type": "multiple_choice", "q": "Лео: «Das sind ___ Studenten. Das sind Lehrer.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 2, "explanation": "Множественное число → keine." },
+        { "type": "multiple_choice", "q": "Миа: «Mein Bruder ist ___ Lehrer. Er ist Student.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 1, "explanation": "Lehrer (м.р.) → kein Lehrer." },
+        { "type": "multiple_choice", "q": "Лео: «Ich spreche ___ Spanisch. Ich spreche Englisch.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 0, "explanation": "Язык без артикля → nicht." },
+        { "type": "multiple_choice", "q": "Миа: «Das ist ___ mein Bruder. Das ist mein Freund.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 0, "explanation": "С притяжательным местоимением → nicht." },
+        { "type": "multiple_choice", "q": "Лео: «Ich habe ___ Hund.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 3, "explanation": "Hund (м.р., Akkusativ) → keinen Hund." },
+        { "type": "multiple_choice", "q": "Миа: «Meine Schwester ist ___ verheiratet.»", "opts": ["nicht", "kein", "keine", "keinen"], "c": 0, "explanation": "Прилагательное → nicht." }
+      ]
+    },
+    {
+      "title": "Блок 7. Lesen: Leos erster Tag (Чтение: первый день Лео)",
+      "theory": "Прочитай короткий текст и ответь на вопросы. Здесь соединены темы Урока 1 (знакомство) и Урока 2 (семья, характер, внешность).",
+      "questions": [
+        { "type": "multiple_choice", "q": "Текст: «Leo ist 25 Jahre alt und kommt aus Russland. Er ist Programmierer. Er hat eine Schwester. Sie heißt Vera und ist 19 Jahre alt. Vera studiert Medizin. Sie hat rote Haare und grüne Augen. Leo hat keine Brüder.» — Сколько лет Вере?", "opts": ["25", "19", "20", "26"], "c": 1, "explanation": "Vera ist 19 Jahre alt." },
+        { "type": "multiple_choice", "q": "По тексту: кто такой Лео по профессии?", "opts": ["Lehrer", "Student", "Programmierer", "Arzt"], "c": 2, "explanation": "Er ist Programmierer." },
+        { "type": "multiple_choice", "q": "По тексту: какие волосы у Веры?", "opts": ["blonde", "schwarze", "rote", "braune"], "c": 2, "explanation": "Sie hat rote Haare." },
+        { "type": "multiple_choice", "q": "По тексту: есть ли у Лео братья?", "opts": ["Ja, einen Bruder.", "Nein, er hat keine Brüder.", "Ja, zwei Brüder.", "Das steht nicht im Text."], "c": 1, "explanation": "Leo hat keine Brüder." },
+        { "type": "multiple_choice", "q": "Текст: «Mia ist 26 Jahre alt und kommt aus Österreich. Sie ist Ingenieurin. Sie wohnt in der Stadt und hat einen Hund. Sie ist sehr freundlich und ein bisschen lustig.» — Откуда Миа?", "opts": ["aus Deutschland", "aus Österreich", "aus der Schweiz", "aus Russland"], "c": 1, "explanation": "Sie kommt aus Österreich." },
+        { "type": "multiple_choice", "q": "По тексту: что у Мии есть?", "opts": ["eine Katze", "einen Hund", "ein Auto", "einen Bruder"], "c": 1, "explanation": "Sie hat einen Hund." },
+        { "type": "multiple_choice", "q": "По тексту: какая Миа по характеру?", "opts": ["streng und ruhig", "freundlich und lustig", "schüchtern und faul", "hilfsbereit und traurig"], "c": 1, "explanation": "Sie ist sehr freundlich und ein bisschen lustig." },
+        { "type": "multiple_choice", "q": "Текст: «Leos Vater ist 58 Jahre alt und Rentner. Seine Mutter ist Lehrerin. Sein Opa ist 82 und wohnt bei der Familie. Leo hat einen Onkel in Kanada.» — Сколько лет отцу Лео?", "opts": ["82", "58", "55", "45"], "c": 1, "explanation": "Sein Vater ist 58 Jahre alt." },
+        { "type": "multiple_choice", "q": "По тексту: кто живёт с семьёй Лео?", "opts": ["der Onkel", "der Opa", "die Tante", "der Cousin"], "c": 1, "explanation": "Sein Opa wohnt bei der Familie." },
+        { "type": "multiple_choice", "q": "По тексту: где живёт дядя Лео?", "opts": ["in Russland", "in Deutschland", "in Kanada", "in Österreich"], "c": 2, "explanation": "Leo hat einen Onkel in Kanada." }
+      ]
+    },
+    {
+      "title": "Блок 8. Wortschatz-Mix (Смешанный словарь) — выбери правильное слово",
+      "theory": "Проверь всё вместе: знакомство, семья, характер, внешность, профессии, страны. Слова из Уроков 1 и 2.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Какое слово означает «родители»?", "opts": ["die Geschwister", "die Eltern", "die Großeltern", "die Verwandten"], "c": 1, "explanation": "die Eltern = родители." },
+        { "type": "multiple_choice", "q": "Какое слово означает «разведённый»?", "opts": ["ledig", "verheiratet", "geschieden", "verwitwet"], "c": 2, "explanation": "geschieden = разведённый." },
+        { "type": "multiple_choice", "q": "Какое слово НЕ является страной?", "opts": ["Österreich", "die Schweiz", "Russisch", "Polen"], "c": 2, "explanation": "Russisch — язык, не страна." },
+        { "type": "multiple_choice", "q": "Какое слово означает «племянник»?", "opts": ["der Neffe", "der Nichte", "der Cousin", "der Onkel"], "c": 0, "explanation": "der Neffe = племянник." },
+        { "type": "multiple_choice", "q": "Какое слово означает «прилежный, трудолюбивый»?", "opts": ["faul", "fleißig", "ruhig", "streng"], "c": 1, "explanation": "fleißig = прилежный." },
+        { "type": "multiple_choice", "q": "Какое слово означает «носить очки»?", "opts": ["eine Brille tragen", "eine Brille haben", "eine Brille sein", "eine Brille machen"], "c": 0, "explanation": "eine Brille tragen = носить очки." },
+        { "type": "multiple_choice", "q": "Какое слово означает «свадьба»?", "opts": ["die Hochzeit", "die Freizeit", "die Arbeitszeit", "die Zeitung"], "c": 0, "explanation": "die Hochzeit = свадьба." },
+        { "type": "multiple_choice", "q": "Какое слово означает «внучка»?", "opts": ["die Enkelin", "die Nichte", "die Cousine", "die Tochter"], "c": 0, "explanation": "die Enkelin = внучка." },
+        { "type": "multiple_choice", "q": "Какое слово означает «щедрый»?", "opts": ["sparsam", "großzügig", "geduldig", "ehrgeizig"], "c": 1, "explanation": "großzügig = щедрый." },
+        { "type": "multiple_choice", "q": "Какое слово означает «жить вместе»?", "opts": ["zusammenleben", "aufwachsen", "heiraten", "telefonieren"], "c": 0, "explanation": "zusammenleben = жить вместе." },
+        { "type": "multiple_choice", "q": "Какое слово означает «пенсионер»?", "opts": ["der Rentner", "der Lehrer", "der Techniker", "der Beamte"], "c": 0, "explanation": "der Rentner = пенсионер." },
+        { "type": "multiple_choice", "q": "Какое слово означает «быть похожим»?", "opts": ["sich ähnlich sein", "sich verstehen", "sich vorstellen", "sich interessieren"], "c": 0, "explanation": "sich ähnlich sein = быть похожим." }
+      ]
+    },
+    {
+      "title": "Блок 9. Dialog ergänzen (Дополни диалог) — Лео и Миа",
+      "theory": "Выбери правильную реплику, чтобы диалог звучал естественно. Здесь и знакомство, и семья, и грамматика.",
+      "questions": [
+        { "type": "multiple_choice", "q": "Миа: «Hallo Leo! ___?» — Лео: «Ich heiße Leo Müller.»", "opts": ["Wie heißt du?", "Woher kommst du?", "Wie alt bist du?", "Was bist du von Beruf?"], "c": 0, "explanation": "Ответ с именем → Wie heißt du?" },
+        { "type": "multiple_choice", "q": "Миа: «___?» — Лео: «Ich komme aus Russland.»", "opts": ["Wo wohnst du?", "Woher kommst du?", "Wie geht's?", "Wer bist du?"], "c": 1, "explanation": "Ответ с kommen aus → Woher kommst du?" },
+        { "type": "multiple_choice", "q": "Миа: «___?» — Лео: «Ich bin 25 Jahre alt.»", "opts": ["Wie alt bist du?", "Wie groß bist du?", "Wie heißt du?", "Was machst du?"], "c": 0, "explanation": "Ответ с возрастом → Wie alt bist du?" },
+        { "type": "multiple_choice", "q": "Миа: «___?» — Лео: «Ich bin Programmierer.»", "opts": ["Was bist du von Beruf?", "Woher kommst du?", "Hast du Geschwister?", "Wie ist dein Name?"], "c": 0, "explanation": "Ответ с профессией → Was bist du von Beruf?" },
+        { "type": "multiple_choice", "q": "Миа: «Hast du Geschwister?» — Лео: «___»", "opts": ["Ja, ich habe eine Schwester.", "Ja, ich bin eine Schwester.", "Ja, ich habe einen Bruder.", "Nein, ich habe eine Schwester."], "c": 0, "explanation": "У Лео есть сестра Вера." },
+        { "type": "multiple_choice", "q": "Лео: «___?» — Миа: «Sie ist 19 Jahre alt.»", "opts": ["Wie alt ist deine Schwester?", "Wo ist deine Schwester?", "Was macht deine Schwester?", "Wie heißt deine Schwester?"], "c": 0, "explanation": "Ответ с возрастом → Wie alt ist deine Schwester?" },
+        { "type": "multiple_choice", "q": "Лео: «___?» — Миа: «Sie studiert Medizin.»", "opts": ["Was macht deine Schwester?", "Wie alt ist deine Schwester?", "Wo wohnt deine Schwester?", "Ist deine Schwester Studentin?"], "c": 0, "explanation": "Ответ с действием → Was macht deine Schwester?" },
+        { "type": "multiple_choice", "q": "Лео: «Ist dein Bruder Lehrer?» — Миа: «___»", "opts": ["Nein, er ist kein Lehrer. Er ist Student.", "Nein, er ist nicht Lehrer. Er ist Student.", "Nein, er ist kein Lehrer. Er ist ein Student.", "Nein, er ist nicht ein Lehrer."], "c": 0, "explanation": "kein Lehrer — правильно." },
+        { "type": "multiple_choice", "q": "Миа: «___?» — Лео: «Ja, ich habe einen Hund.»", "opts": ["Hast du einen Hund?", "Hast du ein Hund?", "Hast du einen Hund gehabt?", "Habt ihr einen Hund?"], "c": 0, "explanation": "Hast du einen Hund?" },
+        { "type": "multiple_choice", "q": "Лео: «Wie ist deine Schwester?» — Миа: «___»", "opts": ["Sie ist freundlich und lustig.", "Sie ist 19 Jahre alt.", "Sie kommt aus Österreich.", "Sie studiert Medizin."], "c": 0, "explanation": "Wie ist...? → о характере." },
+        { "type": "multiple_choice", "q": "Миа: «___?» — Лео: «Mein Vater ist 58 Jahre alt.»", "opts": ["Wie alt ist dein Vater?", "Wie ist dein Vater?", "Was ist dein Vater?", "Wo ist dein Vater?"], "c": 0, "explanation": "Возраст → Wie alt ist dein Vater?" },
+        { "type": "multiple_choice", "q": "Лео: «___?» — Миа: «Meine Mutter ist Lehrerin.»", "opts": ["Was ist deine Mutter von Beruf?", "Wie alt ist deine Mutter?", "Wo ist deine Mutter?", "Wie ist deine Mutter?"], "c": 0, "explanation": "Профессия → Was ist deine Mutter von Beruf?" }
+      ]
+    },
+    {
+      "title": "Блок 10. Knifflige Fragen (Хитрые вопросы) — на внимательность",
+      "theory": "Здесь есть ловушки: похожие слова, порядок слов, неожиданные значения. Думай, прежде чем выбрать!",
+      "questions": [
+        { "type": "multiple_choice", "q": "Какое слово означает «тоска по дому», а не «тоска по далёким странам»?", "opts": ["Fernweh", "Heimweh", "Weltweh", "Kummerspeck"], "c": 1, "explanation": "Heimweh = тоска по дому. Fernweh = тоска по далёким странам." },
+        { "type": "multiple_choice", "q": "В каком предложении порядок слов НЕПРАВИЛЬНЫЙ?", "opts": ["Woher kommst du?", "Ich komme aus Russland.", "Wie alt du bist?", "Bist du Student?"], "c": 2, "explanation": "Правильно: Wie alt bist du?" },
+        { "type": "multiple_choice", "q": "Какое слово означает «неудача», а не «согласие»?", "opts": ["Einverständnis", "Missverständnis", "Verständnis", "Unverständnis"], "c": 1, "explanation": "Missverständnis = недоразумение/ошибка. Einverständnis = согласие." },
+        { "type": "multiple_choice", "q": "«Sie ist Lehrerin» и «Sie sind Lehrerin» — в чём разница?", "opts": ["Никакой разницы", "В первом — она, во втором — Вы (вежл.)", "В первом — Вы, во втором — она", "В первом — они, во втором — она"], "c": 1, "explanation": "sie ist = она; Sie sind = Вы (вежливо)." },
+        { "type": "multiple_choice", "q": "Какое слово означает «жир, набранный от стресса»?", "opts": ["Kummerspeck", "Schadenfreude", "Ohrwurm", "Fernweh"], "c": 0, "explanation": "Kummerspeck = жир от горя." },
+        { "type": "multiple_choice", "q": "В каком предложении правильно употреблено отрицание?", "opts": ["Ich bin nicht Student.", "Ich bin kein Student.", "Ich bin keine Student.", "Ich bin nicht ein Student."], "c": 1, "explanation": "kein Student — правильно." },
+        { "type": "multiple_choice", "q": "Какое слово означает «песня, застрявшая в голове»?", "opts": ["Ohrwurm", "Schnapsidee", "Dreikäsehoch", "Fremdschämen"], "c": 0, "explanation": "Ohrwurm = навязчивая мелодия." },
+        { "type": "multiple_choice", "q": "«Ich habe eine Schwester» и «Ich bin eine Schwester» — в чём разница?", "opts": ["Никакой", "Первое — у меня есть сестра, второе — я сестра (для кого-то)", "Первое — я сестра, второе — у меня есть сестра", "Оба неправильные"], "c": 1, "explanation": "haben = иметь; sein = быть." },
+        { "type": "multiple_choice", "q": "Какое слово означает «радость от чужого горя»?", "opts": ["Schadenfreude", "Kummerspeck", "Weltschmerz", "Fremdschämen"], "c": 0, "explanation": "Schadenfreude = злорадство." },
+        { "type": "multiple_choice", "q": "В каком предложении глагол стоит на ПЕРВОМ месте?", "opts": ["Ich bin Leo.", "Bin ich Leo?", "Wo bin ich?", "Leo bin ich."], "c": 1, "explanation": "Общий вопрос: Bin ich Leo?" },
+        { "type": "multiple_choice", "q": "Какое слово означает «стыдиться за другого человека»?", "opts": ["Fremdschämen", "Schadenfreude", "Heimweh", "Weltschmerz"], "c": 0, "explanation": "Fremdschämen = испытывать стыд за другого." },
+        { "type": "multiple_choice", "q": "«Wie heißt du?» и «Wie heißen Sie?» — в чём разница?", "opts": ["Никакой", "Первое — на «ты», второе — вежливо на «Вы»", "Первое — вежливо, второе — на «ты»", "Первое — о нём, второе — о вас"], "c": 1, "explanation": "du = ты; Sie = Вы (вежливо)." }
+      ]
+    }
+  ]
+}

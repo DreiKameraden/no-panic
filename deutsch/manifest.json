@@ -15,17 +15,22 @@
         "type": "Тема"
       },
       "test": {
-        "file": "tests",
-        "title": "",
+        "file": "tests/a1-1.json",
+        "title": "Промежуточный тест",
         "description": "Проверка базовой грамматики",
-        "questions": 15,
-        "time": 10
+        "questions": 80,
+        "time": 20
       },
       "groups": ["A1"],
       "branches": [
         {
-          "title": "",
-          "file": "",
+          "title": "Neue Leute im Zentrum",
+          "file": "materials/themes/a1/a1-1(1).md",
+          "icon": "📘"
+        },
+        {
+          "title": "Willkommen im Team!",
+          "file": "materials/themes/a1/a1-1(2).md",
           "icon": "📘"
         }
       ]
@@ -44,12 +49,34 @@
       },
       "test": {
         "file": "tests",
-        "title": "",
+        "title": "tests/a1-2.json",
         "description": "Проверка базовой грамматики",
         "questions": 15,
         "time": 10
       },
-      "groups": ["A1"]
+      "groups": ["A1"],
+      "branches": [
+        {
+          "title": "Familienalbum und Lebensgeschichten",
+          "file": "materials/themes/a1/a1-2(1).md",
+          "icon": "📘"
+        },
+        {
+          "title": "Das ist meine Familie",
+          "file": "materials/themes/a1/a1-2(2).md",
+          "icon": "📘",
+          "audio": {
+            "src": "deutsch/audio/meine_Familie.mp3",
+            "title": "Das Familienlied",
+            "artist": "A1 · Hören"
+          }
+        },
+        {
+          "title": "Leo und Mia: Wiederholungstraining",
+          "file": "materials/themes/a1/a1-2(2).json",
+          "icon": "📘"
+        }
+      ]
     },
     {
       "id": "theme-a1.3",
@@ -70,7 +97,14 @@
         "questions": 15,
         "time": 10
       },
-      "groups": ["A1"]
+      "groups": ["A1"],
+      "branches": [
+        {
+          "title": "Предлоги и падежи",
+          "file": "materials/themes/a1/a1-4(1).md",
+          "icon": "📘"
+        }
+      ]
     },
     {
       "id": "theme-a1.4",
@@ -542,6 +576,23 @@
       },
       "groups": ["grammatik"]
     },
+    {
+      "id": "Grammatik-11",
+      "level": "B1+",
+      "hidden": true,
+      "material": {
+        "file": "materials/grammar/nebensatz.md",
+        "title": "Придаточные предложения"
+      },
+      "test": {
+        "file": "",
+        "title": "",
+        "description": "Проверка грамматики",
+        "questions": 13,
+        "time": 15
+      },
+      "groups": ["grammatik"]
+    },
 
 
 
@@ -596,6 +647,25 @@
         "time": 0
       },
       "groups": ["MK"]
+    },
+
+
+    {
+      "id": "FR-1",
+      "level": "B1",
+      "hidden": true,
+      "material": {
+        "file": "materials/series/Freunde/S1/s1e5.md",
+        "title": "Freunde Episod 5"
+      },
+      "test": {
+        "file": "",
+        "title": "",
+        "description": "",
+        "questions": 0,
+        "time": 0
+      },
+      "groups": ["FR"]
     }
 
   ],

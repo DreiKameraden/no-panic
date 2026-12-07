@@ -4,182 +4,214 @@
   "timeLimit": 900,
   "questions": [
     {
+      "nummer": 1,
       "type": "multiple_choice",
       "q": "(Wo?). Die Katze schläft ___ Sofa.",
       "opts": ["an der", "auf dem", "in dem", "auf den"],
       "c": 1
     },
     {
+      "nummer": 2,
       "type": "multiple_choice",
       "q": "(Wohin?). Wir fahren morgen ___ Meer.",
       "opts": ["an das", "auf dem", "bei dem", "in das"],
       "c": 0
     },
     {
+      "nummer": 3,
       "type": "multiple_choice",
       "q": "Ich fahre immer ___ Bus zur Arbeit.",
       "opts": ["durch den", "mit den", "mit dem", "für den"],
       "c": 2
     },
     {
+      "nummer": 4,
       "type": "multiple_choice",
       "q": "Dieses Geschenk ist ___ Schwester.",
       "opts": ["von meiner", "bei meiner", "für meine", "für meiner"],
       "c": 2
     },
     {
+      "nummer": 5,
       "type": "multiple_choice",
       "q": "Das Bild hängt ___ Wand. (Wo?)",
       "opts": ["auf der", "an die", "an der", "in der"],
       "c": 2
     },
     {
+      "nummer": 6,
       "type": "multiple_choice",
       "q": "Der Junge stellt die Flasche ___ Tisch. (Wohin?)",
       "opts": ["auf den", "auf dem", "an dem", "unter dem"],
       "c": 0
     },
     {
+      "nummer": 7,
       "type": "multiple_choice",
       "q": "Die Bibliothek liegt ___ Rathaus. (напротив)",
       "opts": ["gegen dem", "neben dem", "gegenüber das", "gegenüber dem"],
       "c": 3
     },
     {
+      "nummer": 8,
       "type": "multiple_choice",
       "q": "Wir gehen ___ Park spazieren. (через)",
       "opts": ["um den", "durch dem", "durch den", "gegen den"],
       "c": 2
     },
     {
+      "nummer": 9,
       "type": "multiple_choice",
       "q": "Er kommt ___ Arzt. (от врача)",
       "opts": ["aus dem", "von den", "von dem", "bei dem"],
       "c": 2
     },
     {
+      "nummer": 10,
       "type": "multiple_choice",
       "q": "Ich fahre ___ Berlin. (в город)",
       "opts": ["zu", "nach", "in", "bei"],
       "c": 1
     },
     {
+      "nummer": 11,
       "type": "multiple_choice",
       "q": " ___ Montag habe ich frei.",
       "opts": ["Im", "Um", "Am", "An"],
       "c": 2
     },
     {
+      "nummer": 12,
       "type": "multiple_choice",
       "q": " ___ Winter ist es hier sehr kalt.",
       "opts": ["Am", "Im", "Um", "An"],
       "c": 1
     },
     {
+      "nummer": 13,
       "type": "multiple_choice",
       "q": " Der Kurs beginnt ___ 9 Uhr.",
       "opts": ["am", "um", "im", "bis"],
       "c": 1
     },
-    {
+    {"nummer": 14,
       "type": "multiple_choice",
       "q": " Ich wohne ___ einem Jahr in Deutschland. (с)",
       "opts": ["vor", "nach", "seit", "für"],
       "c": 2
     },
     {
+      "nummer": 15,
       "type": "multiple_choice",
       "q": " Wir treffen uns ___ der Arbeit. (после)",
       "opts": ["seit", "nach", "vor", "bei"],
       "c": 1
     },
     {
+      "nummer": 16,
       "type": "multiple_choice",
       "q": " Das ist ___ zwei Jahren passiert. (тому назад)",
       "opts": ["seit", "nach", "vor", "für"],
       "c": 2
     },
     {
+      "nummer": 17,
       "type": "fill_blank",
       "q": "Раскройте скобки (используйте слияние артикля, если возможно). Er geht ___ (in / das) Kino.",
       "answer": "ins"
     },
     {
+      "nummer": 18,
       "type": "fill_blank",
       "q": " ___ (an / der) Wochenende fahre ich zu meinen Großeltern.",
       "answer": "Am"
     },
     {
+      "nummer": 19,
       "type": "fill_blank",
       "q": "Wir warten schon ___ (seit / zwei) Stunden auf den Bus.",
       "answer": "seit zwei"
     },
     {
+      "nummer": 20,
       "type": "fill_blank",
       "q": "Ich komme gerade ___ (aus / das) Büro.",
       "answer": "aus dem"
     },
     {
+      "nummer": 21,
       "type": "fill_blank",
       "q": "Der Wanderer geht ___ (gegen / der) Wind.",
       "answer": "gegen den"
     },
     {
+      "nummer": 22,
       "type": "fill_blank",
       "q": "Wir gehen ___ (ohne / der) Regenschirm spazieren, obwohl es regnet.",
       "answer": "ohne den"
     },
     {
+      "nummer": 23,
       "type": "fill_blank",
       "q": " Ich habe ___ (kein) Zeit, ich muss ___ (zu / die) Arbeit gehen.",
       "answer": "keine, zur"
     },
     {
+      "nummer": 24,
       "type": "fill_blank",
       "q": "Die Kinder spielen ___ (auf / der) Hof.",
       "answer": "auf dem"
     },
     {
+      "nummer": 25,
       "type": "fill_blank",
       "q": "Sie hängt das Poster ___ (an / die) Wand.",
       "answer": "an die"
     },
     {
+      "nummer": 26,
       "type": "fill_blank",
       "q": "Das Café ist ___ (neben / der) Kino.",
       "answer": "neben dem"
     },
     {
+      "nummer": 27,
       "type": "fill_blank",
       "q": "Wir laufen ___ (um / das) Haus herum.",
       "answer": "um das"
     },
     {
+      "nummer": 28,
       "type": "fill_blank",
       "q": "Er wohnt ___ (bei / sein) Onkel.",
       "answer": "bei seinem"
     },
     {
+      "nummer": 29,
       "type": "fill_blank",
       "q": "Ich fahre ___ (zu / der) Ärztin.",
       "answer": "zur"
     },
     {
+      "nummer": 30,
       "type": "fill_blank",
       "q": "Wir bleiben ___ (bis / Montag) hier.",
       "answer": "bis Montag"
     },
     {
+      "nummer": 31,
       "type": "fill_blank",
       "q": "Das Geschenk ist ___ (für / du).",
       "answer": "für dich"
     },
     {
+      "nummer": 32,
       "type": "fill_blank",
       "q": "Er kommt ___ (aus / die) Schweiz.",
       "answer": "aus der"
     },
     {
+      "nummer": 33,
       "type": "fill_blank",
       "q": " ___ (in / das) Jahr 1918 endete der Krieg? (со словом Jahr)",
       "answer": "Im"

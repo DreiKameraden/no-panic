@@ -19,6 +19,7 @@
     <div id="top-bar">
         <div id="title">◢ ZEITSCHLEIFE ◣<span class="day-tag" id="day-tag">// TAG 1</span></div>
         <div id="timer-box">
+            <button id="reload-day-btn-header" class="header-btn" title="Перезагрузить день" onclick="reloadDay()">Reload</button>
             <div class="timer-item">
                 <div class="timer-label">ВРЕМЯ</div>
                 <div class="timer-value" id="timer">60:00</div>
@@ -106,6 +107,7 @@
     
     <div id="lock-reason" class="lock-reason" style="display:none;"></div>
     <a id="next-btn" class="locked">▶ ПЕРЕХОД</a>
+    <button id="reload-day-btn" class="reload-day-btn">🔄 ПЕРЕЗАГРУЗИТЬ ДЕНЬ</button>
     <button id="restart-btn" onclick="resetProgress(); location.href='tags.html'">↻ ПЕРЕЗАГРУЗИТЬ СИСТЕМУ</button>
 </div>
 </div>

@@ -3,7 +3,7 @@
    ========================================================= */
 
 .lesson-container { max-width: 900px; margin: 0 auto; padding: 100px 20px 60px; }
-.lesson-header { margin-top: 5%; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid var(--border); }
+.lesson-header { margin-top: 15%; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid var(--border); }
 .lesson-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
 .meta-tag { padding: 4px 12px; background: var(--accent-soft); color: var(--accent); border-radius: 20px; font-size: 13px; font-weight: 600; }
 
