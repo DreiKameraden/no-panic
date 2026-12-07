@@ -127,5 +127,21 @@
   });
 </script>
 
+<!-- 🎵 АУДИО-ДОК -->
+<div id="audioDock" class="audio-dock" hidden>
+  <div class="audio-dock-inner">
+    <div class="audio-dock-info">
+      <span class="audio-dock-icon">🎵</span>
+      <div class="audio-dock-meta">
+        <div class="audio-dock-title" id="audioDockTitle"></div>
+        <div class="audio-dock-artist" id="audioDockArtist"></div>
+      </div>
+      <button type="button" class="audio-dock-close" id="audioDockClose" aria-label="Свернуть">×</button>
+    </div>
+    <audio id="audioDockPlayer" controls preload="metadata"></audio>
+  </div>
+</div>
+
+
 </body>
 </html>

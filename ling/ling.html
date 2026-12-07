@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Библиотека · Drei Kameraden</title>
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/hub.css">
+<link rel="stylesheet" href="../css/library.css">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<script>
+  document.addEventListener('DOMContentLoaded', initThemeToggle);
+</script>
+
+<body>
+
+<nav class="nav-top">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>Библиотека</span>
+  </div>
+  <div class="nav-links">
+    <a href="../index.html">← На главную</a>
+    <button id="themeToggle" class="theme-btn" aria-label="Переключить тему">🌙</button>
+  </div>
+</nav>
+
+<div class="hub-container">
+  <div class="hub-header">
+    <h1>Библиотека</h1>
+    <p class="section-lead">Личный каталог работ по лингвистике и не только</p>
+  </div>
+
+  <!-- ПАНЕЛЬ ФИЛЬТРОВ -->
+  <div class="lib-controls">
+    <input type="text" id="searchInput" placeholder="Поиск по автору или названию...">
+    
+    <select id="themeFilter">
+      <option value="all">Все темы</option>
+      <!-- Опции добавятся автоматически через JS -->
+    </select>
+
+    <select id="statusFilter">
+      <option value="all">Все статусы</option>
+      <option value="Прочитано">Прочитано</option>
+      <option value="Читаю">Читаю</option>
+      <option value="В планах">В планах</option>
+    </select>
+  </div>
+
+  <!-- ТАБЛИЦА -->
+  <div class="lib-table-wrapper">
+    <table class="lib-table" id="libTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">Автор ↕</th>
+          <th onclick="sortTable(1)">Название ↕</th>
+          <th onclick="sortTable(2)">Оценка ↕</th>
+          <th onclick="sortTable(3)">Статус ↕</th>
+          <th>Дата</th>
+        </tr>
+      </thead>
+      <tbody id="libTbody">
+        <tr><td colspan="5" class="loading-state">Загрузка данных из Google Таблиц...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ЗАМЕТОК -->
+<div id="noteModal" class="note-modal">
+  <div class="note-modal-content">
+    <span class="note-close" onclick="closeNote()">&times;</span>
+    <div id="noteContent" class="lesson-content">
+      <!-- Сюда будет загружаться Markdown -->
+      <div class="loading-state">Загрузка заметки...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// ⚠️ ВАША ССЫЛКА НА GOOGLE APPS SCRIPT (JSON)
+// ==========================================
+const JSON_URL = 'https://script.google.com/macros/s/AKfycbw5lK_v69EmAwPMFgh66jiJO_R94Z51RZCXVzkZvGnOw4MhNcfSDy_VFST-r51dLUTN/exec';
+
+let globalData = []; 
+
+async function loadData() {
+  try {
+    const response = await fetch(JSON_URL);
+    if (!response.ok) throw new Error('Ошибка сети при загрузке таблицы');
+    const data = await response.json();
+
+    if (Array.isArray(data)) {
+      globalData = data;
+    } else if (data.feed && data.feed.entry) {
+      globalData = data.feed.entry.map(entry => {
+        const obj = {};
+        for (let key in entry) {
+          if (key.startsWith('gsx$')) obj[key.replace('gsx$', '')] = entry[key].$t;
+        }
+        return obj;
+      });
+    }
+
+    // Приводим ключи к нижнему регистру для надежности
+    globalData = globalData.map(row => {
+      const newRow = {};
+      for (let key in row) {
+        newRow[key.toLowerCase().trim()] = row[key];
+      }
+      return newRow;
+    });
+
+    if (globalData.length === 0) {
+      document.getElementById('libTbody').innerHTML = '<tr><td colspan="5" class="loading-state">Таблица пуста</td></tr>';
+      return;
+    }
+
+    // Автоматически собираем уникальные темы для фильтра
+    const themes = new Set();
+    globalData.forEach(row => {
+      const themeStr = row['тема'] || row['темы'] || row['теги'] || row['tags'] || '';
+      if (themeStr) {
+        themeStr.split(',').forEach(t => {
+          if (t.trim()) themes.add(t.trim());
+        });
+      }
+    });
+
+    const themeFilter = document.getElementById('themeFilter');
+    // Очищаем старые опции, оставляя "Все темы"
+    themeFilter.innerHTML = '<option value="all">Все темы</option>';
+    
+    Array.from(themes).sort().forEach(theme => {
+      const option = document.createElement('option');
+      option.value = theme;
+      option.textContent = theme;
+      themeFilter.appendChild(option);
+    });
+
+    renderTable(globalData);
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById('libTbody').innerHTML = `
+      <tr><td colspan="5">
+        <div class="error-state">
+          <strong>Ошибка загрузки данных.</strong><br>
+          Проверьте, что скрипт Google развернут с доступом "Все" и ссылка верна.<br>
+          <small>${error.message}</small>
+        </div>
+      </td></tr>
+    `;
+  }
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('libTbody');
+  tbody.innerHTML = '';
+
+  if (data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 20px;">Ничего не найдено</td></tr>';
+    return;
+  }
+
+  data.forEach(row => {
+    // Умный поиск ключа для биографии
+    let authorLink = '';
+    const possibleKeys = Object.keys(row);
+    for (let k of possibleKeys) {
+      const lowerK = k.toLowerCase();
+      if (lowerK.includes('автор_ссыл') || lowerK.includes('ссылка_автор') || lowerK === 'биография' || lowerK === 'author_link') {
+        authorLink = row[k];
+        break;
+      }
+    }
+
+    const author = row['автор'] || row['author'] || '—';
+    const title = row['название'] || row['title'] || '—';
+    const rating = row['оценка'] || row['rating'] || '';
+    const status = row['статус'] || row['status'] || '';
+    const date = row['дата'] || row['date'] || '';
+    const link = row['ссылка'] || row['link'] || '';
+    const noteFile = row['заметка'] || row['note'] || ''; 
+    const themeStr = row['тема'] || row['темы'] || row['теги'] || row['tags'] || '';
+
+    let statusClass = 'status-plan';
+    if (status.toLowerCase().includes('прочит')) statusClass = 'status-read';
+    else if (status.toLowerCase().includes('чита')) statusClass = 'status-reading';
+
+    // 1. Формируем ссылку для АВТОРА
+    let authorHtml = author;
+    if (authorLink) {
+      if (authorLink.endsWith('.md')) {
+        authorHtml = `<a href="#" onclick="openNote('${authorLink}', '${author.replace(/'/g, "\\'")}'); return false;" style="border-bottom: 1px dashed var(--accent); padding-bottom: 2px;">${author}</a>`;
+      } else {
+        authorHtml = `<a href="${authorLink}" target="_blank" style="border-bottom: 1px dashed var(--accent); padding-bottom: 2px;">${author}</a>`;
+      }
+    }
+
+    // 2. Формируем ссылку для НАЗВАНИЯ
+    const titleHtml = noteFile
+      ? `<a href="#" onclick="openNote('${noteFile}', '${title.replace(/'/g, "\\'")}'); return false;">${title}</a>` 
+      : (link ? `<a href="${link}" target="_blank">${title}</a>` : title);
+
+    // 3. Иконка внешней ссылки
+    const externalIcon = link 
+      ? `<a href="${link}" target="_blank" style="margin-left: 8px; opacity: 0.5; text-decoration: none; font-size: 14px;" title="Открыть оригинал">↗</a>` 
+      : '';
+
+    // 4. Бейджи тем
+    let themesHtml = '';
+    if (themeStr) {
+      themesHtml = '<div style="margin-top: 8px; display: flex; gap: 5px; flex-wrap: wrap;">';
+      themeStr.split(',').forEach(t => {
+        if (t.trim()) {
+          themesHtml += `<span style="font-size: 11px; background: var(--bg-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 10px; color: var(--muted);">${t.trim()}</span>`;
+        }
+      });
+      themesHtml += '</div>';
+    }
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${authorHtml}</td>
+      <td>
+        ${titleHtml}${externalIcon}
+        ${themesHtml}
+      </td>
+      <td>${rating}</td>
+      <td><span class="status-badge ${statusClass}">${status || '—'}</span></td>
+      <td>${date}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ФУНКЦИЯ ОТКРЫТИЯ ЗАМЕТКИ В МОДАЛКЕ
+async function openNote(filename, titleText) {
+  const modal = document.getElementById('noteModal');
+  const content = document.getElementById('noteContent');
+  
+  modal.style.display = 'flex'; 
+  document.body.style.overflow = 'hidden'; 
+  content.innerHTML = '<div class="loading-state">Загрузка заметки...</div>';
+
+  try {
+    // Если путь уже содержит папку (например, sources/saussure.md), используем его как есть.
+    // Если нет — подставляем базовую папку (на случай, если в таблице только имя файла).
+    const fetchPath = filename.includes('/') ? `../linguistic/${filename}` : `sources/${filename}`;
+    
+    // Внимание: путь зависит от того, где лежит ling.html и папка sources. 
+    // Если ling.html в корне, а sources в linguistic/sources, путь будет таким.
+    // Если ling.html лежит в linguistic/, то путь просто filename.
+    const finalUrl = filename.includes('/') ? filename : `sources/${filename}`;
+
+    const response = await fetch(finalUrl);
+    if (!response.ok) throw new Error('Файл заметки не найден по пути: ' + finalUrl);
+    const mdText = await response.text();
+
+    content.innerHTML = `<h1 style="margin-top:0; margin-bottom: 30px; color: var(--accent);">${titleText}</h1>` + marked.parse(mdText);
+
+    // Умная обработка ссылок внутри заметки
+    const links = content.querySelectorAll('a');
+    links.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href && href.endsWith('.md')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          openNote(href, link.textContent);
+        });
+      } else {
+        link.setAttribute('target', '_blank');
+      }
+    });
+
+  } catch (error) {
+    content.innerHTML = `<div class="error-state">Ошибка загрузки заметки: ${error.message}</div>`;
+  }
+}
+
+function closeNote() {
+  document.getElementById('noteModal').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+window.onclick = function(event) {
+  const modal = document.getElementById('noteModal');
+  if (event.target == modal) {
+    closeNote();
+  }
+}
+
+function filterData() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const statusFilter = document.getElementById('statusFilter').value;
+  const themeFilter = document.getElementById('themeFilter').value;
+
+  const filtered = globalData.filter(row => {
+    const author = (row['автор'] || row['author'] || '').toLowerCase();
+    const title = (row['название'] || row['title'] || '').toLowerCase();
+    const status = row['статус'] || row['status'] || '';
+    const themeStr = row['тема'] || row['темы'] || row['теги'] || row['tags'] || '';
+
+    const matchesQuery = author.includes(query) || title.includes(query);
+    const matchesStatus = statusFilter === 'all' || status === statusFilter;
+    
+    let matchesTheme = true;
+    if (themeFilter !== 'all') {
+      matchesTheme = themeStr.split(',').map(t => t.trim()).includes(themeFilter);
+    }
+
+    return matchesQuery && matchesStatus && matchesTheme;
+  });
+
+  renderTable(filtered);
+}
+
+let sortAsc = true;
+function sortTable(columnIndex) {
+  const keys = ['автор', 'название', 'оценка', 'статус', 'дата'];
+  const key = keys[columnIndex];
+
+  globalData.sort((a, b) => {
+    let valA = (a[key] || a[Object.keys(a)[columnIndex]] || '').toString().toLowerCase();
+    let valB = (b[key] || b[Object.keys(b)[columnIndex]] || '').toString().toLowerCase();
+    
+    if (valA < valB) return sortAsc ? -1 : 1;
+    if (valA > valB) return sortAsc ? 1 : -1;
+    return 0;
+  });
+
+  sortAsc = !sortAsc;
+  filterData();
+}
+
+document.getElementById('searchInput').addEventListener('input', filterData);
+document.getElementById('statusFilter').addEventListener('change', filterData);
+document.getElementById('themeFilter').addEventListener('change', filterData);
+
+loadData();
+</script>
+
+</body>
+</html>
