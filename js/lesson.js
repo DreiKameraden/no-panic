@@ -71,7 +71,9 @@ if (!filePath || !section) {
         }
       } else {
         // Markdown — как раньше
-        const cleanText = text.replace(/^---[\s\S]*?---\n/, '');
+        const cleanText = text
+          .replace(/^---[\s\S]*?---\n/, '')  // frontmatter
+          .replace(/^#\s+.+\n?/, '');        // первый H1 — дубль шапки
         document.getElementById('lessonContent').innerHTML = marked.parse(cleanText);
         buildTocTree();
         initInteractiveQuiz();
