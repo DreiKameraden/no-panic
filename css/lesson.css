@@ -3,7 +3,7 @@
    ========================================================= */
 
 .lesson-container { max-width: 900px; margin: 0 auto; padding: 100px 20px 60px; }
-.lesson-header { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid var(--border); }
+.lesson-header { margin-top: 5%; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid var(--border); }
 .lesson-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
 .meta-tag { padding: 4px 12px; background: var(--accent-soft); color: var(--accent); border-radius: 20px; font-size: 13px; font-weight: 600; }
 
@@ -255,3 +255,85 @@
 }
 .quiz-stats .ok { color: #4ade80; }
 .quiz-stats .err { color: #fca5a5; }
+
+
+/* ===== AUDIO DOCK ===== */
+.audio-dock {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  width: 20%;
+  max-width: calc(100vw - 48px);
+  background: rgba(20, 20, 28, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  animation: audioDockIn 0.25s ease-out;
+}
+
+@keyframes audioDockIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.audio-dock-inner { display: flex; flex-direction: column; gap: 10px; }
+
+.audio-dock-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.audio-dock-icon { font-size: 20px; line-height: 1; }
+
+.audio-dock-meta { flex: 1; min-width: 0; }
+
+.audio-dock-title {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-dock-artist {
+  font-size: 12px;
+  opacity: 0.65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-dock-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  opacity: 0.6;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: 6px;
+}
+.audio-dock-close:hover { opacity: 1; background: rgba(255,255,255,0.1); }
+
+.audio-dock audio { width: 100%; height: 36px; }
+
+/* Чтобы панель не перекрывала контент */
+body.audio-dock-open .lesson-main-content {
+  padding-bottom: 140px;
+}
+
+@media (max-width: 600px) {
+  .audio-dock {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+    max-width: none;
+  }
+}
