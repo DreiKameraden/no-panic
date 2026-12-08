@@ -651,12 +651,29 @@
 
 
     {
-      "id": "FR-1",
+      "id": "FR-5",
       "level": "B1",
       "hidden": true,
       "material": {
         "file": "materials/series/Freunde/S1/s1e5.md",
         "title": "Freunde Episod 5"
+      },
+      "test": {
+        "file": "",
+        "title": "",
+        "description": "",
+        "questions": 0,
+        "time": 0
+      },
+      "groups": ["FR"]
+    },
+        {
+      "id": "FR-6",
+      "level": "B1",
+      "hidden": true,
+      "material": {
+        "file": "materials/series/Freunde/S1/s1e6.md",
+        "title": "Freunde Episod 6"
       },
       "test": {
         "file": "",
