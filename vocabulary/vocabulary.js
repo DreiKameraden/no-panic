@@ -1,5 +1,6 @@
 /* ============ ДАННЫЕ И СОСТОЯНИЕ ============ */
 const KEY = 'uni_dict_v3';
+const PROXY_URL = 'https://script.google.com/macros/s/AKfycby19XCG30_0ZkU_xo6ISdr-Qp_KMj3antXYI-W3H6yV9ugNHAuHyhsnwbmVXhlaCPU8/exec';
 const GOOGLE_SHEETS_URLS = {
   de: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRdwhWe31KOf5NUhhaJLqBYXkySEHLgkDNocyvDrx9BXTo39AQxOFzk4lmsh4j-4cMXVSL74Xib9OB/pub?gid=2113924220&single=true&output=csv", 
   en: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRdwhWe31KOf5NUhhaJLqBYXkySEHLgkDNocyvDrx9BXTo39AQxOFzk4lmsh4j-4cMXVSL74Xib9OB/pub?gid=2023051033&single=true&output=csv", // если есть
@@ -767,39 +768,26 @@ function updateStats() {
 
 async function loadLanguageCSV(lang) {
   try {
-    const url = GOOGLE_SHEETS_URLS[lang];
-    if (!url) {
-      console.warn(`Нет ссылки для языка: ${lang}`);
-      baseDicts[lang] = [];
-      return;
-    }
-
-    // Добавляем метку времени, чтобы Google отдавал свежую версию
-    const finalUrl = url.includes('?') ? url : `${url}?v=${Date.now()}`;
-    console.log(`Загружаю: ${finalUrl}`);
-    
-    const res = await fetch(finalUrl); 
-    if (!res.ok) throw new Error(`HTTP ошибка: ${res.status}`);
-    
+    const url = PROXY_URL + '?lang=' + lang + '&v=' + Date.now();
+    console.log('Загружаю через прокси:', url);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ошибка: ' + res.status);
     const text = await res.text();
-    if (!text || text.trim() === '') throw new Error("Пустой ответ от Google");
-    
+    if (!text || text.trim() === '') throw new Error('Пустой ответ');
     const rows = parseTable(text);
-    console.log(`Строк получено: ${rows.length}`);
-    if (rows.length === 0) throw new Error("Не удалось распарсить строки (проверь заголовки)");
+    console.log('Строк получено:', rows.length);
+    if (rows.length === 0) throw new Error('Не удалось распарсить строки');
 
-    // Временный объект, чтобы importRows не менял myDicts
     const tempDict = { [lang]: [] };
     const prevLang = currentLang;
-    currentLang = lang; 
-    importRows(rows, tempDict); 
+    currentLang = lang;
+    importRows(rows, tempDict);
     currentLang = prevLang;
-    
+
     baseDicts[lang] = tempDict[lang];
-    console.log(`✅ Базовый словарь ${lang} загружен. Слов: ${baseDicts[lang].length}`);
+    console.log('✅ Словарь ' + lang + ' загружен. Слов: ' + baseDicts[lang].length);
   } catch (err) {
-    console.error(`❌ Ошибка загрузки словаря для ${lang}:`, err.message);
-    // Если Google не работает, ставим пустой массив, чтобы не было ошибок дальше
+    console.error('❌ Ошибка загрузки ' + lang + ':', err.message);
     if (!baseDicts[lang]) baseDicts[lang] = [];
   }
 }
