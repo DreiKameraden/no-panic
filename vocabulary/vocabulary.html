@@ -57,6 +57,10 @@
         <select id="sectionFilter" class="input-field section-filter" onchange="renderLibrary()">
           <option value="">Все темы</option>
         </select>
+        <!-- ТЕГИ: фильтр по тегам -->
+        <select id="tagFilter" class="input-field section-filter" onchange="renderLibrary()">
+          <option value="">🏷️ Все теги</option>
+        </select>
         <button class="btn btn-speak" onclick="openAddModal()">➕ Добавить слово</button>
         <button class="btn btn-mode" onclick="openImportModal()">📊 Импорт</button>
         <button class="btn btn-mode" onclick="clearMyDict()" id="btnClearMy" style="display:none; background: rgba(239,68,68,0.2); color: #fca5a5;">🗑 Очистить мой словарь</button>
@@ -156,6 +160,9 @@
       <div><label>Темы (через запятую)</label><input id="f_sections" class="input-field" placeholder="Путешествия, Работа"></div>
       <div><label>Подтема</label><input id="f_subtheme" class="input-field" placeholder="Транспорт"></div>
 
+      <!-- ТЕГИ: поле ввода тегов -->
+      <div class="full"><label>🏷️ Теги (через запятую)</label><input id="f_tags" class="input-field" placeholder="1 курс, 2 курс, экзамен, разговорное"></div>
+
       <div><label>Роль в теме</label>
         <select id="f_role" class="input-field">
           <option value="core">⭐ Ядро</option>
@@ -178,7 +185,7 @@
       <div class="full"><label>Словообразование (однокоренные)</label><input id="f_deriv" class="input-field" placeholder="reisen, der Reisende"></div>
       <div class="full"><label>Связанные (через запятую)</label><input id="f_rel" class="input-field" placeholder="der Urlaub, buchen"></div>
     </div>
-    <div class="hint">💡 Темы можно перечислять через запятую. Если слово есть в другой теме, оно появится в обеих.</div>
+    <div class="hint">💡 Темы и теги можно перечислять через запятую. Если слово есть в другой теме, оно появится в обеих.</div>
     <div class="btn-group">
       <button class="btn btn-speak" onclick="speakField('f_word')">🔊 Прослушать</button>
       <button class="btn btn-next" onclick="saveNewWord()">💾 Сохранить</button>
@@ -192,8 +199,8 @@
   <div class="modal-content">
     <h2>📊 Импорт из Google Таблиц / CSV</h2>
     <p class="hint">Выделите диапазон в Google Таблицах (включая заголовки) → Ctrl+C → вставьте сюда ↓.
-      Колонки: word, tr, sections (через |), subtheme, role, level, transcription, def, ex, conjugation, declension, syn, ant, hypo, deriv, rel.</p>
-    <textarea id="csvPaste" class="input-field" placeholder="word,tr,sections,subtheme,role,level,transcription,def,ex,conjugation,declension,syn,ant,hypo,deriv,rel&#10;die Reise,путешествие,Путешествия|Отдых,Транспорт,core,A1,[ˈʁaɪ̯zə],Поездка куда-либо,Unsere Reise war schön.,,,die Fahrt,,,reisen,der Urlaub"></textarea>
+      Колонки: word, tr, sections (через |), tags (через |), subtheme, role, level, transcription, def, ex, conjugation, declension, syn, ant, hypo, deriv, rel.</p>
+    <textarea id="csvPaste" class="input-field" placeholder="word,tr,sections,tags,subtheme,role,level,transcription,def,ex,conjugation,declension,syn,ant,hypo,deriv,rel&#10;die Reise,путешествие,Путешествия|Отдых,1 курс|2 курс,Транспорт,core,A1,[ˈʁaɪ̯zə],Поездка куда-либо,Unsere Reise war schön.,,,die Fahrt,,,reisen,der Urlaub"></textarea>
     <div class="btn-group">
       <button class="btn btn-next" onclick="importPasted()">📥 Импортировать в "Мой словарь"</button>
       <button class="btn btn-show" onclick="document.getElementById('csvFile').click()">📂 Загрузить файл</button>

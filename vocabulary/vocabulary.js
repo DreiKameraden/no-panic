@@ -1,18 +1,20 @@
 /* ============ ДАННЫЕ И СОСТОЯНИЕ ============ */
 const KEY = 'uni_dict_v3';
-const PROXY_URL = 'https://script.google.com/macros/s/AKfycby19XCG30_0ZkU_xo6ISdr-Qp_KMj3antXYI-W3H6yV9ugNHAuHyhsnwbmVXhlaCPU8/exec';
 const GOOGLE_SHEETS_URLS = {
   de: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRdwhWe31KOf5NUhhaJLqBYXkySEHLgkDNocyvDrx9BXTo39AQxOFzk4lmsh4j-4cMXVSL74Xib9OB/pub?gid=2113924220&single=true&output=csv", 
-  en: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRdwhWe31KOf5NUhhaJLqBYXkySEHLgkDNocyvDrx9BXTo39AQxOFzk4lmsh4j-4cMXVSL74Xib9OB/pub?gid=2023051033&single=true&output=csv", // если есть
-  // и так далее
+  en: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRdwhWe31KOf5NUhhaJLqBYXkySEHLgkDNocyvDrx9BXTo39AQxOFzk4lmsh4j-4cMXVSL74Xib9OB/pub?gid=2023051033&single=true&output=csv",
 };
-let currentLang = localStorage.getItem('ud_lang') || 'de';
-let dictMode = localStorage.getItem('ud_mode') || 'base'; // 'base' или 'my'
 
-// "Мой словарь" (только то, что добавил пользователь)
+/* ===== ПРОКСИ (вставь свою ссылку из Apps Script) ===== */
+const PROXY_URL = 'https://script.google.com/macros/s/AKfycby19XCG30_0ZkU_xo6ISdr-Qp_KMj3antXYI-W3H6yV9ugNHAuHyhsnwbmVXhlaCPU8/exec';
+
+let currentLang = localStorage.getItem('ud_lang') || 'de';
+let dictMode = localStorage.getItem('ud_mode') || 'base';
+
+// "Мой словарь"
 let myDicts = JSON.parse(localStorage.getItem(KEY)) || { de: [], en: [], it: [], fr: [], es: [], ru: [] };
 
-// "Базовый словарь" (загружается из CSV в память)
+// "Базовый словарь"
 let baseDicts = { de: [], en: [], it: [], fr: [], es: [], ru: [] };
 
 let learned = JSON.parse(localStorage.getItem('ud_learned') || '[]');
@@ -52,6 +54,7 @@ function makeWord(o) {
     id: o.id || slugify(o.word) || 'w' + Date.now(),
     word: o.word || '', tr: o.tr || '',
     sections: secs.length ? secs : ['Без темы'], subtheme: o.subtheme || '',
+    tags: arr(o.tags),
     role: o.role || 'periphery', level: o.level || '',
     transcription: o.transcription || '', def: o.def || '', ex: o.ex || '',
     conjugation: o.conjugation || '', declension: o.declension || '',
@@ -61,6 +64,7 @@ function makeWord(o) {
 
 function refreshAll() {
   renderSectionFilter();
+  renderTagFilter();
   renderFieldSectionSelect();
   renderLibrary();
   updateStats();
@@ -134,6 +138,7 @@ function fillAddForm(w) {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
   set('f_word', w ? w.word : ''); set('f_tr', w ? w.tr : '');
   set('f_sections', w ? (w.sections || []).join(', ') : '');
+  set('f_tags', w ? (w.tags || []).join(', ') : '');
   set('f_subtheme', w ? (w.subtheme || '') : '');
   set('f_role', w ? (w.role || 'periphery') : 'periphery');
   set('f_level', w ? w.level : ''); set('f_transcription', w ? (w.transcription || '') : '');
@@ -171,6 +176,7 @@ function saveNewWord() {
   const list = v => v.split(',').map(s => s.trim()).filter(Boolean);
   const data = {
     word, tr, sections: list(document.getElementById('f_sections').value),
+    tags: list(document.getElementById('f_tags').value),
     subtheme: document.getElementById('f_subtheme').value.trim(),
     role: document.getElementById('f_role').value,
     level: document.getElementById('f_level').value.trim(),
@@ -197,7 +203,7 @@ function saveNewWord() {
   }
   saveMyDict();
   closeAddModal();
-  if (dictMode === 'base') switchDictMode('my'); // Автоматически переключаем на "Мой словарь"
+  if (dictMode === 'base') switchDictMode('my');
 }
 
 function delWord(id) {
@@ -217,6 +223,8 @@ function clearMyDict() {
 function renderLibrary() {
   const q = (document.getElementById('searchLib').value || '').toLowerCase();
   const section = document.getElementById('sectionFilter').value;
+  const tagEl = document.getElementById('tagFilter');
+  const tag = tagEl ? tagEl.value : '';
   const list = document.getElementById('wordList');
   list.innerHTML = '';
   const words = getWords();
@@ -229,7 +237,8 @@ function renderLibrary() {
   const filtered = words.filter(w => {
     const matchQ = !q || w.word.toLowerCase().includes(q) || w.tr.toLowerCase().includes(q);
     const matchS = !section || (w.sections || []).includes(section);
-    return matchQ && matchS;
+    const matchT = !tag || (w.tags || []).includes(tag);
+    return matchQ && matchS && matchT;
   });
 
   if (filtered.length === 0) {
@@ -242,11 +251,12 @@ function renderLibrary() {
     const d = document.createElement('div');
     d.className = 'word-item';
     const secsStr = (w.sections || []).join(' / ');
+    const tagsStr = (w.tags || []).length ? ' 🏷️ ' + w.tags.join(', ') : '';
     d.innerHTML = `
       <div>
         <span class="word-main">${w.word}</span>
         <span class="word-tr">— ${w.tr}</span>
-        <span class="word-meta">[${secsStr}${w.subtheme ? ' / ' + w.subtheme : ''}] ${w.level}</span>
+        <span class="word-meta">[${secsStr}${w.subtheme ? ' / ' + w.subtheme : ''}] ${w.level}${tagsStr}</span>
       </div>
       <div>
         <button class="mini-btn" onclick="speak('${w.word.replace(/'/g, "\\'")}')">🔊</button>
@@ -267,6 +277,19 @@ function renderSectionFilter() {
   sel.innerHTML = '<option value="">📂 Все темы (' + words.length + ')</option>' +
     sections.map(s => `<option value="${s.replace(/"/g, '&quot;')}">${s} (${counts[s]})</option>`).join('');
   if (current && sections.includes(current)) sel.value = current;
+}
+
+function renderTagFilter() {
+  const sel = document.getElementById('tagFilter');
+  if (!sel) return;
+  const words = getWords();
+  const counts = {};
+  words.forEach(w => (w.tags || []).forEach(t => counts[t] = (counts[t] || 0) + 1));
+  const tags = Object.keys(counts).sort();
+  const current = sel.value;
+  sel.innerHTML = '<option value="">🏷️ Все теги (' + words.length + ')</option>' +
+    tags.map(t => `<option value="${t.replace(/"/g, '&quot;')}">${t} (${counts[t]})</option>`).join('');
+  if (current && tags.includes(current)) sel.value = current;
 }
 
 function renderFieldSectionSelect() {
@@ -293,6 +316,7 @@ function nextCard() {
   const badges = document.getElementById('cardBadges');
   const parts = [];
   (curCard.sections || []).forEach(s => parts.push(`<span class="badge">📂 ${s}</span>`));
+  (curCard.tags || []).forEach(t => parts.push(`<span class="badge">🏷️ ${t}</span>`));
   if (curCard.subtheme) parts.push(`<span class="badge">${curCard.subtheme}</span>`);
   if (curCard.role === 'core') parts.push(`<span class="badge">⭐ Ядро</span>`);
   if (curCard.level) parts.push(`<span class="badge">${curCard.level}</span>`);
@@ -446,6 +470,7 @@ function importRows(rows, targetDicts) {
   const aliases = {
     word: ['word', 'слово', 'term', 'термин'], tr: ['tr', 'translation', 'перевод', 'значение'],
     sections: ['sections', 'темы', 'тема', 'раздел', 'topic'], subtheme: ['subtheme', 'подтема', 'под темой', 'под-тема', 'subtopic'],
+    tags: ['tags', 'теги', 'тег', 'метки', 'labels'],
     role: ['role', 'роль', 'роль в теме'], level: ['level', 'уровень', 'тег', 'tag', 'тег (уровень)'],
     transcription: ['transcription', 'транскрипция', 'ipa'], def: ['def', 'definition', 'толкование', 'определение', 'описание'],
     ex: ['ex', 'example', 'пример', 'примеры'], conjugation: ['conjugation', 'спряжение'],
@@ -469,6 +494,7 @@ function importRows(rows, targetDicts) {
     if (!r[map.word]) return;
     const w = makeWord({
       word: r[map.word], tr: r[map.tr], sections: list(r[map.sections]),
+      tags: list(r[map.tags]),
       subtheme: r[map.subtheme] || '', role: r[map.role] || 'periphery', level: r[map.level] || '',
       transcription: r[map.transcription] || '', def: r[map.def] || '', ex: r[map.ex] || '',
       conjugation: r[map.conjugation] || '', declension: r[map.declension] || '',
@@ -509,9 +535,9 @@ function importFile(e) {
 function exportCSV() {
   const words = getWords();
   if (!words.length) { alert('Словарь пуст'); return; }
-  const head = 'word,tr,sections,subtheme,role,level,transcription,def,ex,conjugation,declension,syn,ant,hypo,deriv,rel';
+  const head = 'word,tr,sections,tags,subtheme,role,level,transcription,def,ex,conjugation,declension,syn,ant,hypo,deriv,rel';
   const rows = words.map(w => [
-    w.word, w.tr, (w.sections||[]).join('|'), w.subtheme || '', w.role || '', w.level || '',
+    w.word, w.tr, (w.sections||[]).join('|'), (w.tags||[]).join('|'), w.subtheme || '', w.role || '', w.level || '',
     w.transcription || '', w.def || '', w.ex || '', w.conjugation || '', w.declension || '',
     (w.syn||[]).join(', '), (w.ant||[]).join(', '), (w.hypo||[]).join(', '), (w.deriv||[]).join(', '), (w.rel||[]).join(', ')
   ].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(','));
@@ -737,6 +763,7 @@ function showGraphCard(id) {
     ${w.transcription ? `<div style="opacity:.7;font-family:monospace">[${w.transcription}]</div>` : ''}
     ${w.def ? `<p style="margin:6px 0">💡 ${w.def}</p>` : ''}
     ${(w.sections || []).map(s => `<span class="badge">📂 ${s}</span>`).join(' ')}
+    ${(w.tags || []).map(t => `<span class="badge">🏷️ ${t}</span>`).join(' ')}
     ${w.subtheme ? `<span class="badge">${w.subtheme}</span>` : ''}
     <span class="badge">${w.role === 'core' ? '⭐ ядро' : (w.role === 'periphery' ? '🔹 периферия' : '—')}</span>
     <span class="badge">${w.level || '—'}</span>
@@ -798,6 +825,11 @@ async function initApp() {
   document.getElementById('searchLib').oninput = renderLibrary;
   document.getElementById('gameInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkGameInput(); });
 
+  const tagSel = document.getElementById('tagFilter');
+  if (tagSel) tagSel.onchange = renderLibrary;
+  const secSel = document.getElementById('sectionFilter');
+  if (secSel) secSel.onchange = renderLibrary;
+
   document.querySelectorAll('.modal').forEach(m => {
     m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
   });
@@ -807,10 +839,7 @@ async function initApp() {
 
   if ('speechSynthesis' in window) { loadVoices(); if (!voicesCache.length) speechSynthesis.onvoiceschanged = loadVoices; }
   
-  // Инициализируем кнопки режимов
   switchDictMode(dictMode);
-
-  // Загружаем CSV для текущего языка
   await loadLanguageCSV(currentLang);
   
   refreshAll();
