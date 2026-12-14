@@ -1,0 +1,299 @@
+{
+  "name": "Комплексный грамматический тест",
+  "subtitle": "Времена, Reported Speech, артикли и исчисляемые/неисчисляемые существительные",
+  "timeLimit": 1800,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "q": "Maya usually ___ her tasks at 9 a.m.",
+      "opts": ["checks", "is checking", "check", "checked"],
+      "c": 0
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Look! She ___ the presentation now.",
+      "opts": ["prepares", "is preparing", "prepare", "prepared"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "She ___ already ___ the prototype.",
+      "opts": ["has / finished", "did / finish", "is / finishing", "was / finishing"],
+      "c": 0
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Yesterday she ___ the first version of the report.",
+      "opts": ["has finished", "finishes", "finished", "was finishing"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "At 6 p.m. yesterday, Maya ___ on the slides.",
+      "opts": ["worked", "was working", "has worked", "works"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Tomorrow she ___ the project to the client.",
+      "opts": ["presented", "presents", "will present", "is presenting"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "I ___ (check) the design when the client sent a message.",
+      "opts": ["checked", "was checking", "have checked", "check"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "We ___ three versions of the app so far.",
+      "opts": ["created", "have created", "are creating", "create"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "We ___ the first version last Friday.",
+      "opts": ["have created", "created", "are creating", "create"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "At 4 p.m. we ___ the issue with the server.",
+      "opts": ["discussed", "were discussing", "have discussed", "discuss"],
+      "c": 1
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя Present Simple (3-е лицо ед.ч.). She ___ (work) as a junior designer.",
+      "answer": "works"
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя Past Simple. Yesterday I ___ (send) the file to the client.",
+      "answer": "sent"
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя Present Perfect. I ___ already ___ (finish) the task.",
+      "answer": "have finished"
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя Present Continuous. Right now, we ___ (discuss) the new feature.",
+      "answer": "are discussing"
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя Past Continuous. At 7 p.m. I ___ (work) on the project.",
+      "answer": "was working"
+    },
+    {
+      "type": "fill_blank",
+      "q": "Раскройте скобки, используя Future Simple. Tomorrow she ___ (meet) the client.",
+      "answer": "will meet"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'I work in IT.' Reported: She said she ___ in IT.",
+      "opts": ["works", "worked", "has worked", "is working"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'I will confirm tomorrow.' Reported: He said he ___ confirm the next day.",
+      "opts": ["will", "would", "can", "shall"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'We are organising Career Week.' Reported: The curator said that they ___ Career Week.",
+      "opts": ["are organising", "organise", "were organising", "organised"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'I have sent the invitation.' Reported: He said that he ___ the invitation.",
+      "opts": ["has sent", "sent", "had sent", "was sending"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'I can help you.' Reported: He told me he ___ help me.",
+      "opts": ["can", "could", "will", "may"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'I must go now.' Reported: He said he ___ go then.",
+      "opts": ["must", "had to", "has to", "should"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Do you like Europe?' Reported: He asked me ___ I liked Europe.",
+      "opts": ["that", "if", "what", "did"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Where do you study?' Reported: She asked me where ___.",
+      "opts": ["do I study", "I studied", "did I study", "I study"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'What are you doing now?' Reported: He asked what ___.",
+      "opts": ["am I doing now", "I am doing now", "I was doing then", "was I doing then"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Have you finished the task?' Reported: She asked me ___ I ___ the task.",
+      "opts": ["whether / had finished", "if / have finished", "what / finished", "that / finished"],
+      "c": 0
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Why did you miss the class?' Reported: The teacher asked why ___.",
+      "opts": ["did I miss the class", "I had missed the class", "I missed the class", "had I missed the class"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Is this your laptop?' Reported: She asked if ___.",
+      "opts": ["is this my laptop", "this was my laptop", "that was my laptop", "was this my laptop"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Please, send me the code.' Reported: He asked me ___ him the code.",
+      "opts": ["send", "sending", "to send", "sent"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Don't forget your homework.' Reported: She told us ___ our homework.",
+      "opts": ["don't forget", "to not forget", "not to forget", "forget"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Open your textbooks.' Reported: The teacher told us ___ our textbooks.",
+      "opts": ["to open", "open", "opening", "opened"],
+      "c": 0
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Don't use AI for this task.' Reported: The teacher told us ___ AI for that task.",
+      "opts": ["to not use", "not to use", "don't use", "not use"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'I am a programmer.' Reported: He said ___.",
+      "opts": ["he is a programmer", "he was a programmer", "that he a programmer", "he has been a programmer"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Are you busy?' Reported: She asked me ___.",
+      "opts": ["are I busy", "why I was busy", "if I was busy", "am I busy"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Close the door.' Reported: He told me ___.",
+      "opts": ["to close the door", "close the door", "closing the door", "closed the door"],
+      "c": 0
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'What time does the class start?' Reported: She asked ___.",
+      "opts": ["what time does the class start", "what time the class started", "if the class started", "what time did the class start"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'Don't touch the keyboard.' Reported: The teacher told us ___.",
+      "opts": ["don't touch the keyboard", "to not touch the keyboard", "not to touch the keyboard", "not touch the keyboard"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Direct: 'We will launch the app next week.' Reported: They said they ___ launch the app ___.",
+      "opts": ["would / the following week", "will / next week", "would / next week", "will / the following week"],
+      "c": 0
+    },
+    {
+      "type": "fill_blank",
+      "q": "Переведите в косвенную речь, изменив маркер времени. Direct: 'I am busy now.' Reported: He said he was busy ___.",
+      "answer": "then"
+    },
+    {
+      "type": "fill_blank",
+      "q": "Переведите в косвенную речь. Direct: 'I will email you tonight.' Reported: The curator said she ___ email me ___ night.",
+      "answer": "would that"
+    },
+    {
+      "type": "multiple_choice",
+      "q": "We need ___ information about the users.",
+      "opts": ["an", "some", "a", "many"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "We have ___ developers in the team.",
+      "opts": ["some", "much", "a", "an"],
+      "c": 0
+    },
+    {
+      "type": "multiple_choice",
+      "q": "We don't have ___ time, so we need to make a plan.",
+      "opts": ["many", "a few", "much", "a"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the uncountable noun:",
+      "opts": ["A sandwich", "Milk", "A bottle", "An apple"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Which noun is ALWAYS plural in English?",
+      "opts": ["shirt", "shoe", "trousers", "hat"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "We have ___ new project. ___ project is about online education.",
+      "opts": ["a / A", "a / The", "the / The", "∅ / The"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "He is ___ honest person.",
+      "opts": ["a", "an", "the", "∅ (Zero)"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Choose the correct article: I love ___ music. (в общем смысле)",
+      "opts": ["a", "the", "∅ (Zero)", "an"],
+      "c": 2
+    },
+    {
+      "type": "multiple_choice",
+      "q": "What is the correct plural form of 'analysis' (Greek origin)?",
+      "opts": ["analysises", "analyses", "analysis", "analyseses"],
+      "c": 1
+    },
+    {
+      "type": "multiple_choice",
+      "q": "Which word has the same form for singular and plural (invariant)?",
+      "opts": ["dog", "cat", "sheep", "box"],
+      "c": 2
+    }
+  ]
+}

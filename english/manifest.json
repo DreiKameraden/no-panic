@@ -169,9 +169,25 @@
       "time": 0
     },
     "groups": ["MK"]
+    },
+
+    {
+    "id": "prof-1",
+    "level": "B1",
+    "hidden": true,
+    "material": {
+      "file": "materials/prof/pr-1.md",
+      "title": "11 класс тест"
+    },
+    "test": {
+      "file": "tests/final11.json",
+      "title": "Тест",
+      "description": "",
+      "questions": 0,
+      "time": 0
+    },
+    "groups": ["MK"]
     }
-
-
 
 
   ],
