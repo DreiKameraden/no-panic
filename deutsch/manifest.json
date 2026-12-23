@@ -345,14 +345,17 @@
         "time": 10
       }
     ],
-      "groups": ["B1"],
-      "branches": [
+      "groups": ["B1"]
+    },
+
         {
-          "title": "Словообразование",
-          "file": "materials/themes/b1/b1-1(1).json",
-          "icon": "📘"
-        }
-      ]
+      "id": "themen",
+      "level": "B1",
+      "material": {
+        "file": "materials/themes/other/plan.md",
+        "title": "Future"
+      },
+      "groups": ["themen"]
     },
 
 
