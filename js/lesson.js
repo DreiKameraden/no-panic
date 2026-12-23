@@ -1,5 +1,5 @@
 /* =========================================
-   lesson.js — Метаданные + Нативное оглавление
+   lesson.js — Метаданные + Вкладки по H1 + Оглавление
    ========================================= */
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -19,23 +19,10 @@ if (!filePath || !section) {
     .then(manifest => {
       const relPath = filePath.replace(`${section}/`, '');
       let found = null;
-      
+
       for (const item of manifest.items || []) {
         if (item.material?.file === relPath) {
           found = { material: item.material, audio: item.audio || null };
-          break;
-        }
-        const branch = (item.branches || []).find(b => b.file === relPath);
-        if (branch) {
-          found = {
-            audio: branch.audio || item.audio || null,
-            material: {
-              title: branch.title,
-              description: item.material?.title || '',
-              type: 'Ветка',
-              time: item.material?.time
-            }
-          };
           break;
         }
       }
@@ -60,33 +47,56 @@ if (!filePath || !section) {
 
       const isJson = filePath.toLowerCase().endsWith('.json');
       if (isJson) {
-        // JSON-урок — рендерим через lesson-renderer.js
+        // JSON-урок — рендерим через lesson-render.js
         try {
           const data = JSON.parse(text);
           window.renderJsonLesson(data, document.getElementById('lessonContent'));
-          buildTocTree(); // TOC построится по h2 из рендерера
+          buildTocTree();
         } catch (e) {
           document.getElementById('lessonContent').innerHTML =
             `<div class="error-box">❌ Ошибка в JSON: ${e.message}</div>`;
         }
       } else {
-        // Markdown — как раньше
-        const cleanText = text
-          .replace(/^---[\s\S]*?---\n/, '')  // frontmatter
-          .replace(/^#\s+.+\n?/, '');        // первый H1 — дубль шапки
-        document.getElementById('lessonContent').innerHTML = marked.parse(cleanText);
-        buildTocTree();
-        initInteractiveQuiz();
+        // Markdown — с поддержкой вкладок по H1
+        const cleanText = text.replace(/^---[\s\S]*?---\n/, '');
+        const sections = splitMarkdownByH1(cleanText);
+        const tabsEl = document.getElementById('lessonTabs');
+
+        const renderSection = (sec) => {
+          document.getElementById('lessonContent').innerHTML = marked.parse(sec.content || '');
+          buildTocTree();
+          initInteractiveQuiz();
+        };
+
+        if (sections.length > 1) {
+          tabsEl.hidden = false;
+          tabsEl.innerHTML = '';
+          sections.forEach((sec, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'lesson-tab' + (i === 0 ? ' active' : '');
+            btn.textContent = sec.title || `Часть ${i + 1}`;
+            btn.addEventListener('click', () => {
+              tabsEl.querySelectorAll('.lesson-tab').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              renderSection(sec);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            tabsEl.appendChild(btn);
+          });
+          renderSection(sections[0]);
+        } else {
+          tabsEl.hidden = true;
+          const textNoH1 = sections.length === 1
+            ? sections[0].content
+            : cleanText.replace(/^#\s+.+\n?/, '');
+          document.getElementById('lessonContent').innerHTML = marked.parse(textNoH1);
+          buildTocTree();
+          initInteractiveQuiz();
+        }
       }
-      // Строим оглавление!
-      buildTocTree();
 
       // 🎵 Аудио-док
       renderAudioDock(audio);
-
-      
-      // Инициализируем интерактивный квиз!
-      initInteractiveQuiz();
 
       const backLink = document.getElementById('backLink');
       const backBtn2 = document.getElementById('backBtn2');
@@ -100,7 +110,7 @@ if (!filePath || !section) {
     });
 }
 
-/* ===== ПОСТРОЕНИЕ ДЕРЕВА ОГЛАВЛЕНИЯ (БЕЗ JS-КЛИКОВ) ===== */
+/* ===== ПОСТРОЕНИЕ ДЕРЕВА ОГЛАВЛЕНИЯ ===== */
 function buildTocTree() {
   const content = document.getElementById('lessonContent');
   const listContainer = document.getElementById('tocList');
@@ -110,18 +120,17 @@ function buildTocTree() {
   if (headings.length === 0) return;
 
   listContainer.innerHTML = '';
-  
+
   let currentLi = null;
   let currentUl = null;
 
   headings.forEach((h, i) => {
-    // Генерируем ID для заголовка
     const id = slugifyHeading(h.textContent) || `heading-${i}`;
     h.id = id;
 
     const link = document.createElement('a');
     link.textContent = h.textContent;
-    link.href = `#${id}`; // Браузер сам всё сделает!
+    link.href = `#${id}`;
 
     if (h.tagName === 'H2') {
       currentLi = document.createElement('li');
@@ -129,7 +138,7 @@ function buildTocTree() {
       currentUl = document.createElement('ul');
       currentLi.appendChild(currentUl);
       listContainer.appendChild(currentLi);
-    } 
+    }
     else if (h.tagName === 'H3' && currentLi) {
       const subLi = document.createElement('li');
       subLi.appendChild(link);
@@ -137,27 +146,22 @@ function buildTocTree() {
     }
   });
 
-  // Убираем пустые <ul>
   listContainer.querySelectorAll('ul').forEach(ul => {
     if (ul.children.length === 0) ul.remove();
   });
 
-  // Подсветка активного пункта при скролле (IntersectionObserver)
   const allLinks = Array.from(listContainer.querySelectorAll('a'));
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.id;
         allLinks.forEach(a => {
-          if (a.getAttribute('href') === `#${id}`) {
-            a.classList.add('active');
-          } else {
-            a.classList.remove('active');
-          }
+          if (a.getAttribute('href') === `#${id}`) a.classList.add('active');
+          else a.classList.remove('active');
         });
       }
     });
-  }, { rootMargin: '-100px 0px -70% 0px' }); // Срабатывает, когда заголовок под навбаром
+  }, { rootMargin: '-100px 0px -70% 0px' });
 
   headings.forEach(h => observer.observe(h));
 }
@@ -176,12 +180,8 @@ function slugifyHeading(s) {
     .replace(/^-|-$/g, '');
 }
 
-
-
-
-/* ===== ИНТЕРАКТИВНЫЙ КВИЗ (добавить в конец lesson.js) ===== */
+/* ===== ИНТЕРАКТИВНЫЙ КВИЗ ===== */
 function initInteractiveQuiz() {
-  // Функция проверки отдельного блока
   window.checkQuizBlock = function(btn) {
     const block = btn.closest('.quiz-block');
     const inputs = block.querySelectorAll('.quiz-input, .quiz-select');
@@ -189,14 +189,9 @@ function initInteractiveQuiz() {
     let total = inputs.length;
 
     inputs.forEach(input => {
-      // Очищаем значение: убираем пробелы, приводим к нижнему регистру
       const userAnswer = input.value.trim().toLowerCase();
-      // Правильный ответ из data-атрибута тоже чистим
       const correctAnswer = input.dataset.answer.trim().toLowerCase();
-
-      // Сбрасываем классы
       input.classList.remove('correct', 'incorrect');
-
       if (userAnswer === correctAnswer) {
         input.classList.add('correct');
         correct++;
@@ -205,23 +200,16 @@ function initInteractiveQuiz() {
       }
     });
 
-    // Обновляем статистику в блоке
     const statsSpan = block.querySelector('.quiz-stats');
     const wrong = total - correct;
     statsSpan.innerHTML = `<span class="ok">✓ ${correct}</span> <span class="err">✗ ${wrong}</span>`;
-    
-    // Если всё верно, подсвечиваем весь блок
+
     if (correct === total && total > 0) {
       block.style.borderColor = 'rgba(34,197,94,0.5)';
       block.style.background = 'rgba(34,197,94,0.03)';
     }
   };
 }
-
-// !!! ВАЖНО: Вызовите эту функцию ПОСЛЕ marked.parse и buildTocTree
-// Найдите в вашем коде место после: document.getElementById('lessonContent').innerHTML = marked.parse(cleanText);
-// И добавьте туда вызов:
-// initInteractiveQuiz();
 
 /* ===== АУДИО-ДОК ===== */
 function renderAudioDock(audioMeta) {
@@ -264,4 +252,44 @@ function renderAudioDock(audioMeta) {
       document.body.classList.remove('audio-dock-open');
     });
   }
+}
+
+/* ===== РАЗБИВКА MD НА СЕКЦИИ ПО H1 ===== */
+function splitMarkdownByH1(mdText) {
+  const lines = mdText.split(/\r?\n/);
+  const sections = [];
+  let currentTitle = null;
+  let currentLines = [];
+  let inCodeBlock = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    if (/^```/.test(line.trim())) inCodeBlock = !inCodeBlock;
+
+    const m = !inCodeBlock && line.match(/^#\s+(.+?)\s*#*\s*$/);
+
+    if (m) {
+      if (currentTitle !== null || currentLines.join('\n').trim()) {
+        sections.push({
+          title: currentTitle || 'Без названия',
+          content: currentLines.join('\n').trim()
+        });
+      }
+      currentTitle = m[1].trim();
+      currentLines = [];
+    } else {
+      currentLines.push(line);
+    }
+  }
+
+  if (currentTitle !== null || currentLines.join('\n').trim()) {
+    sections.push({
+      title: currentTitle || 'Без названия',
+      content: currentLines.join('\n').trim()
+    });
+  }
+
+  if (sections.length === 0) return [{ title: null, content: mdText }];
+  return sections;
 }

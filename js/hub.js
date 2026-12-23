@@ -64,20 +64,16 @@ function renderGroupSwitcher(groups) {
     </div>
   `;
 
-  // Ищем именно секцию материалов по ID
   const materialsSection = document.getElementById('materials');
-  // Если нашли — вставляем перед ней. Если нет — падаем обратно на первую секцию.
   const anchor = materialsSection || document.querySelector('.hub-section');
   if (anchor) anchor.parentNode.insertBefore(switcher, anchor);
 
-  
   switcher.querySelectorAll('.group-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       switcher.querySelectorAll('.group-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       currentGroup = btn.dataset.group;
 
-      // Сбрасываем поиск при смене группы
       currentQuery = '';
       const si = document.getElementById('searchInput');
       if (si) si.value = '';
@@ -91,7 +87,6 @@ function renderGroupSwitcher(groups) {
 function filterItems(items) {
   let result = items;
 
-  // 1. По группе
   if (currentGroup !== 'all') {
     result = result.filter(item => {
       if (!item.groups || item.groups.length === 0) return true;
@@ -99,7 +94,6 @@ function filterItems(items) {
     });
   }
 
-  // 2. По поиску
   if (currentQuery) {
     result = result.filter(item => {
       const haystack = [
@@ -123,7 +117,7 @@ function renderContent(sectionName) {
   renderFinalTest(manifestData.finalTest, sectionName);
 }
 
-// ===== РЕНДЕР ПАР (материал + тест) =====
+// ===== РЕНДЕР КАРТОЧЕК МАТЕРИАЛОВ =====
 function renderItems(items, sectionName) {
   const container = document.getElementById('materialsList');
 
@@ -135,6 +129,16 @@ function renderItems(items, sectionName) {
   }
 
   container.innerHTML = items.map(item => renderItem(item, sectionName)).join('');
+}
+
+function hasRealTest(test) {
+  if (!test) return false;
+  const list = Array.isArray(test) ? test : [test];
+  return list.some(t =>
+    t &&
+    typeof t.file === 'string' &&
+    /\.(json|md)$/i.test(t.file.trim())
+  );
 }
 
 function renderItem(item, sectionName) {
@@ -154,34 +158,29 @@ function renderItem(item, sectionName) {
     ? '<span class="hub-tag format-badge html">HTML</span>'
     : '<span class="hub-tag format-badge md">MD</span>';
 
-  const testButton = test
+  const testBlock = hasRealTest(test)
     ? `<a href="../quiz.html?test=${sectionName}/${test.file}" target="_blank" class="pair-test-btn">
-         🎯 Тест: ${test.title}
+         <span class="pair-test-title">🎯 Тест: ${test.title}</span>
          <span class="pair-test-meta">${test.questions || '?'} вопр. · ${test.time || 15} мин</span>
        </a>`
-    : `<div class="pair-no-test">📝 Тест пока не добавлен</div>`;
+    : '';
 
   return `
-    <div class="pair-card">
-      <div class="pair-material">
-        <a href="${matHref}" class="pair-material-link">
-          <div class="pair-num">📄</div>
-          <div class="pair-content">
-            <div class="pair-type">📚 Материал</div>
-            <h3>${mat.title}</h3>
-            <p>${mat.description || ''}</p>
-            <div class="hub-card-meta">
-              <span class="hub-tag">${mat.type || 'Материал'}</span>
-              ${formatBadge}
-              ${renderGroupBadges(item.groups)}
-            </div>
+    <div class="material-card">
+      <a href="${matHref}" class="material-card-link">
+        <div class="material-card-num">📄</div>
+        <div class="material-card-body">
+          <div class="material-card-type">📚 Материал</div>
+          <h3>${mat.title}</h3>
+          ${mat.description ? `<p>${mat.description}</p>` : ''}
+          <div class="hub-card-meta">
+            <span class="hub-tag">${mat.type || 'Материал'}</span>
+            ${formatBadge}
+            ${renderGroupBadges(item.groups)}
           </div>
-        </a>
-      </div>
-      <div class="pair-arrow">→</div>
-      <div class="pair-test">
-        ${testButton}
-      </div>
+        </div>
+      </a>
+      ${testBlock}
     </div>
   `;
 }
@@ -267,7 +266,7 @@ function renderMap(manifest) {
 
   const levelOrder = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
   const items = (manifest.items || [])
-    .filter(item => !item.hidden) 
+    .filter(item => !item.hidden)
     .slice()
     .sort((a, b) => {
       if (levelOrder[a.level] !== levelOrder[b.level]) {
@@ -279,40 +278,26 @@ function renderMap(manifest) {
   if (items.length === 0) return;
 
   let html = '<div class="timeline-track">';
-  
+
   items.forEach((item, index) => {
     const level = item.level || 'A1';
     const isFirst = index === 0;
     const isLast = index === items.length - 1;
-    
+
     const currentColor = `var(--${level.toLowerCase()}, #3b82f6)`;
     const nextLevel = items[index + 1]?.level || level;
-    
+
     const leftLineClass = isFirst ? 'line-hidden' : `line-color-${level.toLowerCase()}`;
     const rightLineClass = isLast ? 'line-hidden' : (nextLevel === level ? `line-color-${level.toLowerCase()}` : `line-color-${level.toLowerCase()}-to-${nextLevel.toLowerCase()}`);
 
-    // ✅ ИСПРАВЛЕНО: используем currentSection вместо 'deutsch'
-    const href = item.material?.file 
-      ? `../lesson.html?file=${currentSection}/${item.material.file}&section=${currentSection}&back=${currentSection}/${currentSection}.html` 
+    const href = item.material?.file
+      ? `../lesson.html?file=${currentSection}/${item.material.file}&section=${currentSection}&back=${currentSection}/${currentSection}.html`
       : '#';
-
-    // ✅ ИСПРАВЛЕНО: используем currentSection вместо 'deutsch'
-    const branchesHtml = (item.branches || []).map(b => {
-      const branchHref = `../lesson.html?file=${currentSection}/${b.file}&section=${currentSection}`;
-      return `
-        <div class="branch-node">
-          <div class="branch-line"></div>
-          <a href="${branchHref}" class="branch-dot" data-tooltip="${b.title}"></a>
-        </div>
-      `;
-    }).join('');
 
     const tooltipContent = `
       <div class="tooltip-title">${level}.${item.unit || '?'} — ${item.material?.title || ''}</div>
-      ${item.canDo ? `<div class="tooltip-section"><h4>🎯 Can-Do</h4><p>${item.canDo}</p></div>` : ''}
       ${item.grammar ? `<div class="tooltip-section"><h4>🧩 Грамматика</h4><p>${item.grammar}</p></div>` : ''}
       ${item.vocabulary ? `<div class="tooltip-section"><h4>📚 Лексика</h4><p>${item.vocabulary}</p></div>` : ''}
-      ${item.product ? `<div class="tooltip-section"><h4>🏆 Продукт</h4><p>${item.product}</p></div>` : ''}
     `;
 
     const encodedTooltip = encodeURIComponent(tooltipContent);
@@ -325,8 +310,6 @@ function renderMap(manifest) {
         <a href="${href}" class="timeline-dot" data-tooltip-html="${encodedTooltip}" title="${item.material?.title || ''}"></a>
         
         <div class="timeline-label">${item.unit || ''}. ${item.material?.title || 'Модуль'}</div>
-        
-        ${branchesHtml ? `<div class="timeline-branches-container">${branchesHtml}</div>` : ''}
       </div>
     `;
   });
@@ -336,8 +319,7 @@ function renderMap(manifest) {
       <div class="tooltip-title">Итоговый контроль</div>
       <div class="tooltip-section"><h4>📝 Формат</h4><p>${manifest.finalTest.questions} вопросов · ${manifest.finalTest.time} мин</p></div>
     `;
-    
-    // ✅ ИСПРАВЛЕНО: используем currentSection вместо 'deutsch'
+
     html += `
       <div class="timeline-node timeline-checkpoint" style="--node-color: #94a3b8">
         <div class="timeline-line-left line-color-checkpoint"></div>
@@ -363,16 +345,13 @@ function initMapTooltips() {
     document.body.appendChild(globalTooltip);
   }
 
-  const dots = document.querySelectorAll('.timeline-dot, .branch-dot');
+  const dots = document.querySelectorAll('.timeline-dot');
   dots.forEach(dot => {
     dot.addEventListener('mouseenter', (e) => {
       const htmlContent = dot.getAttribute('data-tooltip-html');
-      const textContent = dot.getAttribute('data-tooltip');
-      
+
       if (htmlContent) {
         globalTooltip.innerHTML = decodeURIComponent(htmlContent);
-      } else if (textContent) {
-        globalTooltip.innerHTML = `<div class="tooltip-title">${textContent}</div>`;
       } else {
         return;
       }
@@ -391,47 +370,19 @@ function positionTooltip(target) {
   if (!globalTooltip) return;
   const rect = target.getBoundingClientRect();
   const tooltipRect = globalTooltip.getBoundingClientRect();
-  
-  // Позиционируем по центру над точкой
+
   let left = rect.left + rect.width / 2 - tooltipRect.width / 2;
   let top = rect.top - tooltipRect.height - 12;
 
-  // Защита от вылета за края экрана
   if (left < 10) left = 10;
   if (left + tooltipRect.width > window.innerWidth - 10) {
     left = window.innerWidth - tooltipRect.width - 10;
   }
-  
-  // Если не влезает сверху — показываем снизу
+
   if (top < 10) {
     top = rect.bottom + 12;
   }
 
   globalTooltip.style.left = `${left + window.scrollX}px`;
   globalTooltip.style.top = `${top + window.scrollY}px`;
-}
-
-function renderMapNode(item, level, color) {
-  const mat = item.material || {};
-  
-  // ✅ ИСПРАВЛЕНО: используем currentSection вместо 'deutsch'
-  const href = mat.file ? `../lesson.html?file=${currentSection}/${mat.file}&section=${currentSection}&back=${currentSection}/${currentSection}.html` : '#';
-
-  const canDo = item.canDo ? `<div class="tooltip-section"><h4>🎯 Can-Do</h4><p>${item.canDo}</p></div>` : '';
-  const grammar = item.grammar ? `<div class="tooltip-section"><h4>🧩 Грамматика</h4><p>${item.grammar}</p></div>` : '';
-  const vocab = item.vocabulary ? `<div class="tooltip-section"><h4>📚 Лексика</h4><p>${item.vocabulary}</p></div>` : '';
-  const product = item.product ? `<div class="tooltip-section"><h4>🏆 Продукт</h4><p>${item.product}</p></div>` : '';
-
-  return `
-    <div class="node" style="--node-color:${color}">
-      <div class="node-dot"></div>
-      <div class="node-title">${item.unit || ''}. ${mat.title || 'Без названия'}</div>
-      <div class="node-subtitle">${mat.description || ''}</div>
-      <div class="tooltip">
-        <div class="tooltip-title">${level}.${item.unit || '?'}</div>
-        ${canDo}${grammar}${vocab}${product}
-        <a href="${href}" class="tooltip-link">Открыть урок →</a>
-      </div>
-    </div>
-  `;
 }

@@ -145,37 +145,112 @@
   padding: 24px;
   transition: all .3s;
 }
-.pair-card:hover { border-color: var(--accent); box-shadow: 0 10px 30px rgba(251,191,36,.1); }
-.pair-material-link { display: flex; gap: 20px; text-decoration: none; color: inherit; align-items: flex-start; }
-.pair-num { font-size: 48px; font-weight: 900; color: var(--accent); flex-shrink: 0; line-height: 1; }
-.pair-content { flex: 1; }
-.pair-type { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; font-weight: 600; }
-.pair-content h3 { font-size: 20px; margin-bottom: 8px; color: var(--heading); }
-.pair-content p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
-.pair-arrow { display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--accent); font-weight: 300; }
-.pair-test { display: flex; align-items: center; }
+
+/* ---------- Карточки материалов (сетка) ---------- */
+.pairs-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+@media (min-width: 700px) {
+  .pairs-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .pairs-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+.material-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+
+.material-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(251,191,36,.1);
+  transform: translateY(-3px);
+}
+
+.material-card-link {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+}
+
+.material-card-num {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.material-card-body { flex: 1; min-width: 0; }
+
+.material-card-type {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.material-card-body h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: var(--heading);
+  line-height: 1.25;
+}
+
+.material-card-body p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+/* Кнопка теста внутри карточки */
 .pair-test-btn {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 20px;
+  gap: 4px;
+  padding: 12px 16px;
   background: linear-gradient(135deg, rgba(96,165,250,.1), rgba(167,139,250,.1));
   border: 1px solid rgba(96,165,250,.3);
   border-radius: 12px;
   text-decoration: none;
   color: var(--accent-2);
   font-weight: 700;
-  font-size: 16px;
-  transition: all .3s;
-  width: 100%;
-  text-align: center;
+  font-size: 14px;
+  transition: all .25s;
+  margin-top: auto;        /* прижать к низу карточки */
 }
+
 .pair-test-btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--accent-2);
-  box-shadow: 0 10px 25px rgba(96,165,250,.2);
+  box-shadow: 0 8px 20px rgba(96,165,250,.2);
   color: var(--text);
 }
+
+.pair-test-title { line-height: 1.25; }
+.pair-test-meta {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
 .pair-test-meta { font-size: 12px; color: var(--muted); font-weight: 500; }
 .pair-no-test {
   width: 100%;

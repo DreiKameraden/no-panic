@@ -4,16 +4,15 @@
       "id": "theme-a1.1",
       "level": "A1",
       "unit": 1,
-      "canDo": "",
       "grammar": "Общие и частные вопросы",
       "vocabulary": "Базовые вопросы и ответы, приветствия, прощания",
-      "product": "",
       "material": {
         "file": "materials/themes/a1/a1-1.md",
         "title": "Die Ankunft",
         "description": "",
         "type": "Тема"
       },
+      "audio": { "src": "deutsch/data/audio/a1-1.mp3", "type": "audio/mpeg", "title": "..." },
       "test": {
         "file": "tests/a1-1.json",
         "title": "Промежуточный тест",
@@ -21,19 +20,7 @@
         "questions": 80,
         "time": 20
       },
-      "groups": ["A1"],
-      "branches": [
-        {
-          "title": "Neue Leute im Zentrum",
-          "file": "materials/themes/a1/a1-1(1).md",
-          "icon": "📘"
-        },
-        {
-          "title": "Willkommen im Team!",
-          "file": "materials/themes/a1/a1-1(2).md",
-          "icon": "📘"
-        }
-      ]
+      "groups": ["A1"]
     },
     {
       "id": "theme-a1.2",
@@ -54,29 +41,7 @@
         "questions": 15,
         "time": 10
       },
-      "groups": ["A1"],
-      "branches": [
-        {
-          "title": "Familienalbum und Lebensgeschichten",
-          "file": "materials/themes/a1/a1-2(1).md",
-          "icon": "📘"
-        },
-        {
-          "title": "Das ist meine Familie",
-          "file": "materials/themes/a1/a1-2(2).md",
-          "icon": "📘",
-          "audio": {
-            "src": "deutsch/audio/meine_Familie.mp3",
-            "title": "Das Familienlied",
-            "artist": "A1 · Hören"
-          }
-        },
-        {
-          "title": "Leo und Mia: Wiederholungstraining",
-          "file": "materials/themes/a1/a1-2(2).json",
-          "icon": "📘"
-        }
-      ]
+      "groups": ["A1"]
     },
     {
       "id": "theme-a1.3",
@@ -97,14 +62,7 @@
         "questions": 15,
         "time": 10
       },
-      "groups": ["A1"],
-      "branches": [
-        {
-          "title": "Предлоги и падежи",
-          "file": "materials/themes/a1/a1-4(1).md",
-          "icon": "📘"
-        }
-      ]
+      "groups": ["A1"]
     },
     {
       "id": "theme-a1.4",
@@ -126,14 +84,7 @@
         "questions": 33,
         "time": 15
       },
-      "groups": ["A1"],
-      "branches": [
-        {
-          "title": "Предлоги и падежи",
-          "file": "materials/themes/a1/a1-4(1).md",
-          "icon": "📘"
-        }
-      ]
+      "groups": ["A1"]
     },
     {
       "id": "theme-a1.5",
@@ -692,12 +643,15 @@
         "file": "materials/series/Freunde/S1/s1e7.md",
         "title": "Freunde Episod 7"
       },
-      "test": {
-        "file": "",
-        "title": "",
-        "description": "",
-        "questions": 0,
-        "time": 0
+      "groups": ["FR"]
+    },
+    {
+      "id": "FR-8",
+      "level": "B1",
+      "hidden": true,
+      "material": {
+        "file": "materials/series/Freunde/S1/s1e8.md",
+        "title": "Freunde Episod 8"
       },
       "groups": ["FR"]
     }
