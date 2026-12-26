@@ -348,12 +348,22 @@
       "groups": ["B1"]
     },
 
-        {
+    {
       "id": "themen",
       "level": "B1",
       "material": {
         "file": "materials/themes/other/plan.md",
         "title": "Future"
+      },
+      "groups": ["themen"]
+    },
+
+    {
+      "id": "themen",
+      "level": "B1",
+      "material": {
+        "file": "materials/themes/other/pas.md",
+        "title": "Passive"
       },
       "groups": ["themen"]
     },
