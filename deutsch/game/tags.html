@@ -36,11 +36,15 @@
                 <div class="timer-label">СЧЁТ</div>
                 <div class="timer-value" id="score">0</div>
             </div>
+            <button id="archive-btn" class="header-btn">🗄️ АРХИВ</button>
         </div>
     </div>
     
     <div id="tab-bar">
-        <button class="tab-btn active" data-tab="chat" onclick="switchTab('chat')">💬 ЧАТ</button>
+        <button class="tab-btn active" data-tab="chat" onclick="switchTab('chat')">
+            💬 ЧАТ
+            <span class="tab-badge" id="chat-badge">!</span>
+        </button>
         <button class="tab-btn" data-tab="robot" onclick="switchTab('robot')">
             🤖 РОБОТ
             <span class="tab-badge" id="robot-badge">!</span>
@@ -79,6 +83,19 @@
     <div id="robot-footer">
         <button id="robot-ask-btn" onclick="askRobot()" disabled>🤖 СПРОСИТЬ РОБОТА</button>
         <div id="robot-status">ОЖИДАНИЕ КОМАНДЫ...</div>
+    </div>
+</div>
+
+<!-- Модальное окно архива -->
+<div id="archive-modal" class="archive-modal">
+    <div class="archive-content">
+        <div class="archive-header">
+            <h2>🗄️ АРХИВ ПАМЯТИ</h2>
+            <button id="archive-close" class="archive-close-btn">✕</button>
+        </div>
+        <div id="archive-grid" class="archive-grid">
+            <!-- Артефакты будут добавлены через JavaScript -->
+        </div>
     </div>
 </div>
 

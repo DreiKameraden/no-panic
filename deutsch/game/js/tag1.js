@@ -1,14 +1,14 @@
 /* ============================================================
    TAG1.JS — день 1 «Знакомство»
-   Логика: messages = реплика NPC до ввода, keywords = ответ игрока,
-   next.messages = реакция NPC.
+   Адаптирован под формат TAG2/TAG3.
+   Логика и задания сохранены.
    ============================================================ */
 
 const npcs = {
-    mark:   { name: 'Mark',   emoji: '🧑‍💻', steps: [] },
-    lisa:   { name: 'Lisa',   emoji: '👩', steps: [] },
-    mia:    { name: 'Mia',    emoji: '👧', steps: [] },
-    verter: { name: 'VERTER', emoji: '🎭', steps: [] }
+    mark:   { name: 'Mark',   emoji: '🧑‍💻' },
+    lisa:   { name: 'Lisa',   emoji: '👩' },
+    mia:    { name: 'Mia',    emoji: '👧' },
+    verter: { name: 'VERTER', emoji: '🎭' }
 };
 
 const scenarioSteps = [
@@ -29,11 +29,13 @@ const scenarioSteps = [
     hint: 'Ich bin [имя]. / Nein, ich bin nicht Jonas.',
     next: 'trigger_lesson_1'
 },
+
 {
     id: 'trigger_lesson_1',
     npc: 'mark',
     lesson: 1
 },
+
 {
     id: 'mark_reaction',
     npc: 'mark',
@@ -46,6 +48,7 @@ const scenarioSteps = [
     hint: 'Freut mich auch. / Hallo Mark.',
     next: 'mark_ask_from'
 },
+
 {
     id: 'mark_ask_from',
     npc: 'mark',
@@ -57,6 +60,7 @@ const scenarioSteps = [
     hint: 'Woher kommst du?',
     next: 'mark_ask_job'
 },
+
 {
     id: 'mark_ask_job',
     npc: 'mark',
@@ -68,6 +72,7 @@ const scenarioSteps = [
     hint: 'Was machst du? / Was bist du von Beruf?',
     next: 'mark_ask_hobby'
 },
+
 {
     id: 'mark_ask_hobby',
     npc: 'mark',
@@ -79,6 +84,7 @@ const scenarioSteps = [
     hint: 'Was machst du gern? / Was ist dein Hobby?',
     next: 'mark_ask_jonas'
 },
+
 {
     id: 'mark_ask_jonas',
     npc: 'mark',
@@ -90,6 +96,7 @@ const scenarioSteps = [
     hint: 'Wer ist Jonas?',
     next: 'mark_end'
 },
+
 {
     id: 'mark_end',
     npc: 'mark',
@@ -117,6 +124,7 @@ const scenarioSteps = [
     hint: 'Ich bin [имя]. / Nein, ich bin nicht Jonas.',
     next: 'lisa_reaction'
 },
+
 {
     id: 'lisa_reaction',
     npc: 'lisa',
@@ -129,15 +137,13 @@ const scenarioSteps = [
     hint: 'Freut mich auch. / Hallo Lisa.',
     next: 'trigger_lesson_2'
 },
+
 {
     id: 'trigger_lesson_2',
     npc: 'lisa',
-    lesson: 2,
-    keywords: [],
-    context: '',
-    messages: [],
-    next: 'lisa_ask_from'
+    lesson: 2
 },
+
 {
     id: 'lisa_ask_from',
     npc: 'lisa',
@@ -149,6 +155,7 @@ const scenarioSteps = [
     hint: 'Woher kommst du?',
     next: 'lisa_ask_job'
 },
+
 {
     id: 'lisa_ask_job',
     npc: 'lisa',
@@ -160,6 +167,7 @@ const scenarioSteps = [
     hint: 'Was machst du? / Was bist du von Beruf?',
     next: 'lisa_ask_home'
 },
+
 {
     id: 'lisa_ask_home',
     npc: 'lisa',
@@ -171,6 +179,7 @@ const scenarioSteps = [
     hint: 'Wo wohnst du?',
     next: 'lisa_ask_hobby'
 },
+
 {
     id: 'lisa_ask_hobby',
     npc: 'lisa',
@@ -182,6 +191,7 @@ const scenarioSteps = [
     hint: 'Was machst du gern? / Was ist dein Hobby?',
     next: 'lisa_ask_jonas'
 },
+
 {
     id: 'lisa_ask_jonas',
     npc: 'lisa',
@@ -193,6 +203,7 @@ const scenarioSteps = [
     hint: 'Wer ist Jonas?',
     next: 'lisa_end'
 },
+
 {
     id: 'lisa_end',
     npc: 'lisa',
@@ -220,6 +231,7 @@ const scenarioSteps = [
     hint: 'Ich bin [имя]. / Nein, ich bin nicht Jonas.',
     next: 'mia_reaction'
 },
+
 {
     id: 'mia_reaction',
     npc: 'mia',
@@ -232,38 +244,38 @@ const scenarioSteps = [
     hint: 'Freut mich auch. / Hallo Mia.',
     next: 'trigger_lesson_3'
 },
+
 {
     id: 'trigger_lesson_3',
     npc: 'mia',
-    lesson: 3,
-    keywords: [],
-    context: '',
-    messages: [],
-    next: 'mia_ask_from'
+    lesson: 3
 },
+
 {
     id: 'mia_ask_from',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Also... Woher kommst du?', text_tr: 'Итак... Откуда ты?', sender: 'Mia' },
+        { type: 'mia', text: 'Also... Woher kommst du?', text_tr: 'Итак... Откуда ты?', sender: 'Mia' }
     ],
     keywords: ['ich', 'komme', 'aus'],
     context: '📝 Ответь, из какого ты города (Мия спросила: «Und du? Woher kommst du?»).',
     hint: 'Ich komme aus [город].',
     next: 'mia_reaction_from'
 },
+
 {
     id: 'mia_reaction_from',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Oho... ich kenne diese Stadt nicht', text_tr: 'Ого... я не знаю этот город', sender: 'Mia' },
-        { type: 'mia', text: 'Ich komme aus Hamburg. Aber ich wohne jetzt bei meiner Mama in Berlin. Papa wohnt noch in Hamburg.', text_tr: 'Я из Гамбурга. Но сейчас живу у мамы в Берлине. Папа всё ещё в Гамбурге.', sender: 'Mia' },
+        { type: 'mia', text: 'Oho... ich kenne diese Stadt nicht.', text_tr: 'Ого... я не знаю этот город.', sender: 'Mia' },
+        { type: 'mia', text: 'Ich komme aus Hamburg. Aber ich wohne jetzt bei meiner Mama in Berlin. Papa wohnt noch in Hamburg.', text_tr: 'Я из Гамбурга. Но сейчас живу у мамы в Берлине. Папа всё ещё в Гамбурге.', sender: 'Mia' }
     ],
     keywords: ['arbeit', 'beruf', 'machst', 'schule', 'lernst', 'gehst'],
     context: '📝 Спроси, чем она занимается / про школу.',
     hint: 'Was machst du? / Wie ist es in der Schule?',
     next: 'mia_ask_job'
 },
+
 {
     id: 'mia_ask_job',
     npc: 'mia',
@@ -274,20 +286,21 @@ const scenarioSteps = [
     keywords: ['arbeite', 'beruf', 'bin', 'mache', 'lerne'],
     context: '📝 Ответь, кто ты по профессии (Мия спросила: «Und du? Was bist du von Beruf?»).',
     hint: 'Ich bin [профессия]. / Ich arbeite als [профессия].',
-    
     next: 'mia_reaction_job'
 },
+
 {
     id: 'mia_reaction_job',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Verstehe. Es klingt interessant...', text_tr: 'Понятно. Звучит интересно', sender: 'Mia' }
+        { type: 'mia', text: 'Verstehe. Es klingt interessant.', text_tr: 'Понятно. Звучит интересно.', sender: 'Mia' }
     ],
     keywords: ['wohnst', 'wohn', 'lebst'],
     context: '📝 Спроси, где она живёт.',
     hint: 'Wo wohnst du?',
     next: 'mia_ask_home'
 },
+
 {
     id: 'mia_ask_home',
     npc: 'mia',
@@ -299,6 +312,7 @@ const scenarioSteps = [
     hint: 'Wer ist Jonas?',
     next: 'mia_ask_jonas'
 },
+
 {
     id: 'mia_ask_jonas',
     npc: 'mia',
@@ -310,6 +324,7 @@ const scenarioSteps = [
     hint: 'Warum kommt Jonas nicht?',
     next: 'mia_ask_why_jonas'
 },
+
 {
     id: 'mia_ask_why_jonas',
     npc: 'mia',
@@ -322,369 +337,277 @@ const scenarioSteps = [
 },
 
 /* ============================================================
-   ФИНАЛ — ВЕРТЕР
+   ФИНАЛ — VERTER (тест по персонажам)
    ============================================================ */
 
 {
     id: 'verter_final_1',
     npc: 'verter',
     messages: [
-        { type: 'system', text: '⚠ НЕИЗВЕСТНОЕ ПОДКЛЮЧЕНИЕ // VERTER' },
+        { type: 'system', text: '⚠ НЕИЗВЕСТНОЕ ПОДКЛЮЧЕНИЕ // VERTER' }
     ],
     keywords: ['wer', 'bist', 'du', 'was', 'willst', 'warum', 'hallo', 'verter'],
     context: '📝 Вертер выходит на связь. Спроси, кто он.',
     hint: 'Wer bist du? / Was willst du?',
     next: 'verter_q_mia'
 },
+
 {
     id: 'verter_q_mia',
     npc: 'verter',
     messages: [
-        { type: 'verter', text: 'Кто такая Мия?'}
+        { type: 'verter', text: 'Wer ist Mia?', text_tr: 'Кто такая Мия?', sender: 'VERTER [неизвестный]' }
     ],
     choices: [
-        { text: 'Племянница Йонаса.', value: 'a', next: 'verter_q_mark', correct: true },
-        { text: 'Соседка.', value: 'b', next: 'verter_q_mark', correct: false },
-        { text: 'Не знаю.', value: 'c', next: 'verter_q_mark', correct: false }
+        { text: 'Jonas\' Nichte.', correct: true, next: 'verter_q_mark' },
+        { text: 'Die Nachbarin.', correct: false, next: 'verter_q_mark' },
+        { text: 'Ich weiß nicht.', correct: false, next: 'verter_q_mark' }
     ],
     question: 'Кто она?',
-    freezeOnChoice: true,
-    keywords: [],
-    context: '',
-    next: null
+    freezeOnChoice: true
 },
+
 {
     id: 'verter_q_mark',
     npc: 'verter',
     messages: [
-        { type: 'verter', text: 'А кто такой Марк?' }
+        { type: 'verter', text: 'Und wer ist Mark?', text_tr: 'А кто такой Марк?', sender: 'VERTER [неизвестный]' }
     ],
     choices: [
-        { text: 'Программист. Друг Йонаса.', value: 'a', next: 'verter_q_lisa', correct: true },
-        { text: 'Прохожий.', value: 'b', next: 'verter_q_lisa', correct: false },
-        { text: 'Он что-то скрывает.', value: 'c', next: 'verter_q_lisa', correct: false }
+        { text: 'Programmierer. Jonas\' Freund.', correct: true, next: 'verter_q_lisa' },
+        { text: 'Ein Fremder.', correct: false, next: 'verter_q_lisa' },
+        { text: 'Er versteckt etwas.', correct: false, next: 'verter_q_lisa' }
     ],
     question: 'Кто он?',
-    freezeOnChoice: true,
-    keywords: [],
-    context: '',
-    next: null
+    freezeOnChoice: true
 },
+
 {
     id: 'verter_q_lisa',
     npc: 'verter',
     messages: [
-        { type: 'verter', text: 'И последний. Кто такая Лиза?' }
+        { type: 'verter', text: 'Und wer ist Lisa?', text_tr: 'И кто такая Лиза?', sender: 'VERTER [неизвестный]' }
     ],
     choices: [
-        { text: 'Девушка Йонаса.', value: 'a', next: 'verter_end', correct: true },
-        { text: 'Просто знакомая.', value: 'b', next: 'verter_end', correct: false },
-        { text: 'Не уверен.', value: 'c', next: 'verter_end', correct: false }
+        { text: 'Jonas\' Freundin.', correct: true, next: 'verter_end' },
+        { text: 'Nur eine Bekannte.', correct: false, next: 'verter_end' },
+        { text: 'Ich bin nicht sicher.', correct: false, next: 'verter_end' }
     ],
     question: 'Кто она?',
-    freezeOnChoice: true,
-    keywords: [],
-    context: '',
-    next: null
+    freezeOnChoice: true
 },
 
 {
     id: 'verter_end',
     npc: 'verter',
-    keywords: [],
-    context: '',
     messages: [
         { type: 'system', text: '⚠ КРИТИЧЕСКОЕ СООБЩЕНИЕ ОТ VERTER' },
-        { type: 'verter', text: 'День 1 завершён. Фрагменты собраны.', sender: 'VERTER [неизвестный]' },
-        { type: 'verter', text: 'Отдыхай. Петля ждёт.', sender: 'VERTER [неизвестный]' }
-    ],
-    next: null
+        { type: 'verter', text: 'Tag 1 beendet. Fragmente gesammelt.', text_tr: 'День 1 завершён. Фрагменты собраны.', sender: 'VERTER [неизвестный]' },
+        { type: 'verter', text: 'Ruh dich aus. Die Schleife wartet.', text_tr: 'Отдыхай. Петля ждёт.', sender: 'VERTER [неизвестный]' }
+    ]
 }
 ];
 
-npcs.mark.steps   = scenarioSteps;
-npcs.lisa.steps   = scenarioSteps;
-npcs.mia.steps    = scenarioSteps;
-npcs.verter.steps = scenarioSteps;
-
-/* ============================================================
-   ВВОДНАЯ СЦЕНА
-   ============================================================ */
-
-async function tag1Intro() {
-    state.phase = 'intro';
-    state.collectedInfo = {};
-    state.robotExplained = { 1: false, 2: false, 3: false };
-    state.currentNPC = 'mark';
-    state.currentStepId = 'mark_intro';
-
-    await sleep(500);
-    addMainMessage('system', '⚠ ВХОДЯЩЕЕ СООБЩЕНИЕ ОТ НЕИЗВЕСТНОГО "VERTER"');
-    await sleep(1000);
-    addMainMessage('verter', 'Ты попал во <strong>временную петлю</strong>. Система нестабильна.', 'VERTER [неизвестный]');
-    await sleep(1500);
-    addMainMessage('verter', 'Время зациклено...', 'VERTER [неизвестный]');
-    await sleep(1500);
-    addMainMessage('verter', '⚠ Память повреждена. Твой помощник <strong>ASSISTENT-404</strong> объяснит грамматику. Только после этого ты сможешь говорить.', 'VERTER [неизвестный]');
-    await sleep(1500);
-    addMainMessage('verter', 'Подключаю...', 'VERTER [неизвестный]');
-    await sleep(2000);
-
-    const step = scenarioSteps.find(s => s.id === 'mark_intro');
-    await showStepMessages(step);
-    state.phase = 'dialogue';
-    enableInput(step.context);
-
-    if (window.innerWidth <= 900) switchTab('chat');
-}
-
-/* ============================================================
-   УРОКИ
-   ============================================================ */
-
-function tag1AskRobot() {
-    if (state.phase !== 'await_robot' || !state.pendingLesson) return;
-    const lesson = state.pendingLesson;
-    state.pendingLesson = null;
-    enableAskRobot(false, 'ОБУЧЕНИЕ В ПРОЦЕССЕ...');
-    if (lesson === 1) runLesson(lesson1_WFragen, () => goNext({ next: 'mark_reaction' }, dayOneFinal));
-    else if (lesson === 2) runLesson(lesson2_Konjugation, () => goNext({ next: 'lisa_ask_from' }, dayOneFinal));
-    else if (lesson === 3) runLesson(lesson3_Sein, () => goNext({ next: 'mia_ask_from' }, dayOneFinal));
-}
-
-const lesson1_WFragen = {
-    num: 1,
-    title: 'W-ВОПРОСЫ',
-    header: '🔍 <strong>Тема: W-вопросы</strong>',
-    grammar: `
-        <div class="grammar-block">
-            <h4>📖 W-ВОПРОСЫ</h4>
-            <p class="rule">W-слово + глагол (2-е место) + подлежащее</p>
-            <ul>
-                <li><strong>Wie heißt du?</strong> — Как тебя зовут?</li>
-                <li><strong>Woher kommst du?</strong> — Откуда ты?</li>
-                <li><strong>Was machst du?</strong> — Что ты делаешь?</li>
-                <li><strong>Wo wohnst du?</strong> — Где ты живёшь?</li>
-                <li><strong>Wer ist Jonas?</strong> — Кто такой Йонас?</li>
-            </ul>
-            <p style="margin-top:6px;color:#ff99ff;">💡 Сравни: «Du <strong>heißt</strong> Mark» → «Wie <strong>heißt</strong> du?» — глагол перед подлежащим!</p>
-        </div>
-    `,
-    tests: [
-        {
-            q: 'Как спросить «Как тебя зовут?»',
-            options: [
-                { text: 'Wer du heißt?', correct: false },
-                { text: 'Wie heißt du?', correct: true },
-                { text: 'Wie du heißt?', correct: false },
-                { text: 'Heißt wie du?', correct: false }
-            ]
-        },
-        {
-            q: 'Как спросить «Откуда ты?»',
-            options: [
-                { text: 'Wo kommst du?', correct: false },
-                { text: 'Woher du kommst?', correct: false },
-                { text: 'Woher kommst du?', correct: true },
-                { text: 'Kommst du woher?', correct: false }
-            ]
-        },
-        {
-            q: 'Как спросить «Что ты делаешь?»',
-            options: [
-                { text: 'Was du machst?', correct: false },
-                { text: 'Was machst du?', correct: true },
-                { text: 'Machst was du?', correct: false },
-                { text: 'Du was machst?', correct: false }
-            ]
-        }
-    ]
-};
-
-const lesson2_Konjugation = {
-    num: 2,
-    title: 'СПРЯЖЕНИЕ ГЛАГОЛОВ',
-    header: '🔍 <strong>Тема: спряжение правильных глаголов</strong>',
-    grammar: `
-        <div class="grammar-block">
-            <h4>📖 СПРЯЖЕНИЕ (Präsens)</h4>
-            <p class="rule">Основа + окончание по лицу:</p>
-            <ul>
-                <li><strong>ich</strong> — <strong>-e</strong> → ich komm<strong>e</strong></li>
-                <li><strong>du</strong> — <strong>-st</strong> → du komm<strong>st</strong></li>
-                <li><strong>er/sie/es</strong> — <strong>-t</strong> → er komm<strong>t</strong></li>
-                <li><strong>wir</strong> — <strong>-en</strong> → wir komm<strong>en</strong></li>
-                <li><strong>ihr</strong> — <strong>-t</strong> → ihr komm<strong>t</strong></li>
-                <li><strong>sie/Sie</strong> — <strong>-en</strong> → sie komm<strong>en</strong></li>
-            </ul>
-            <div class="example">Ich <strong>komme</strong> aus Berlin.</div>
-            <div class="example">Du <strong>wohnst</strong> in München.</div>
-        </div>
-    `,
-    tests: [
-        {
-            q: '«Ich ___ aus Berlin.» (kommen)',
-            options: [
-                { text: 'komme', correct: true },
-                { text: 'kommst', correct: false },
-                { text: 'kommt', correct: false },
-                { text: 'kommen', correct: false }
-            ]
-        },
-        {
-            q: '«Du ___ in München.» (wohnen)',
-            options: [
-                { text: 'wohne', correct: false },
-                { text: 'wohnst', correct: true },
-                { text: 'wohnt', correct: false },
-                { text: 'wohnen', correct: false }
-            ]
-        },
-        {
-            q: '«Er ___ als Programmierer.» (arbeiten)',
-            options: [
-                { text: 'arbeite', correct: false },
-                { text: 'arbeitest', correct: false },
-                { text: 'arbeitet', correct: true },
-                { text: 'arbeiten', correct: false }
-            ]
-        }
-    ]
-};
-
-const lesson3_Sein = {
-    num: 3,
-    title: 'ГЛАГОЛ SEIN',
-    header: '🔍 <strong>Тема: глагол sein</strong>',
-    grammar: `
-        <div class="grammar-block">
-            <h4>📖 ГЛАГОЛ «sein» (быть)</h4>
-            <ul>
-                <li><strong>ich bin</strong> — я есть</li>
-                <li><strong>du bist</strong> — ты есть</li>
-                <li><strong>er/sie/es ist</strong> — он/она/оно есть</li>
-                <li><strong>wir sind</strong> — мы есть</li>
-                <li><strong>ihr seid</strong> — вы есть</li>
-                <li><strong>sie/Sie sind</strong> — они/Вы есть</li>
-            </ul>
-            <div class="example">Ich <strong>bin</strong> Mark. — Я Марк.</div>
-        </div>
-    `,
-    tests: [
-        {
-            q: '«Ich ___ Mark.»',
-            options: [
-                { text: 'bin', correct: true },
-                { text: 'bist', correct: false },
-                { text: 'ist', correct: false },
-                { text: 'sind', correct: false }
-            ]
-        },
-        {
-            q: '«Du ___ Lisa.»',
-            options: [
-                { text: 'bin', correct: false },
-                { text: 'bist', correct: true },
-                { text: 'ist', correct: false },
-                { text: 'sind', correct: false }
-            ]
-        },
-        {
-            q: '«Sie ___ Mia.»',
-            options: [
-                { text: 'bin', correct: false },
-                { text: 'bist', correct: false },
-                { text: 'ist', correct: true },
-                { text: 'sind', correct: false }
-            ]
-        }
-    ]
-};
-
-/* ============================================================
-   ДИАЛОГ — TAG1 (без search)
-   ============================================================ */
-
-async function handleDialogueInput(text) {
-    addMainMessage('user', text, 'ВЫ');
-    document.getElementById('user-input').value = '';
-    disableInput();
-
-    const step = scenarioSteps.find(s => s.id === state.currentStepId);
-    if (!step) return;
-
-    if (step.choices) {
-        showChoices(step, glitchOnYes, dayOneFinal);
-        return;
-    }
-
-    if (!matchesKeywords(text, step.keywords)) {
-        addMainMessage('npc', '??? Ich verstehe nicht. Kannst du das wiederholen?', npcs[state.currentNPC]?.name || 'NPC');
-        addRobotMessage(`💬 NPC не понял(а). Нажми 💡 для подсказки.`);
-        state.phase = 'dialogue';
-        enableInput(step.context);
-        return;
-    }
-
-    await goNext(step, dayOneFinal);
-}
-
-async function glitchOnYes(choice) {
-    if (choice.value !== 'yes') return;
-    document.getElementById('main-container').classList.add('screen-cracked');
-    document.body.classList.add('screen-cracked');
-    await sleep(3000);
-    document.getElementById('main-container').classList.remove('screen-cracked');
-    document.body.classList.remove('screen-cracked');
-    await sleep(800);
-}
-
-async function dayOneFinal() {
-    state.phase = 'finale';
-    await sleep(1000);
-    showFinalStats();
-}
-
-/* ============================================================
-   ИНИЦИАЛИЗАЦИЯ
-   ============================================================ */
-
-initGame({
-    npcs: npcs,
-    allSteps: scenarioSteps,
-    lessons: [lesson1_WFragen, lesson2_Konjugation, lesson3_Sein],
-    npcColors: {
-        mark:   { color: '#00c8ff', bg: 'rgba(0, 200, 255, 0.2)',   bgLight: 'rgba(0, 200, 255, 0.08)' },
-        lisa:   { color: '#ff66ff', bg: 'rgba(255, 102, 255, 0.2)', bgLight: 'rgba(255, 102, 255, 0.08)' },
-        mia:    { color: '#ffd700', bg: 'rgba(255, 215, 0, 0.2)',   bgLight: 'rgba(255, 215, 0, 0.08)' },
-        verter: { color: '#ff4444', bg: 'rgba(255, 68, 68, 0.2)',   bgLight: 'rgba(255, 68, 68, 0.08)' }
+/* ---------- УРОКИ ---------- */
+const lessons = {
+    1: {
+        num: 1,
+        title: 'W-ВОПРОСЫ',
+        header: '🔍 <strong>Тема: W-вопросы</strong>',
+        grammar: `
+            <div class="grammar-block">
+                <h4>📖 W-ВОПРОСЫ</h4>
+                <p class="rule">W-слово + глагол (2-е место) + подлежащее</p>
+                <ul>
+                    <li><strong>Wie heißt du?</strong> — Как тебя зовут?</li>
+                    <li><strong>Woher kommst du?</strong> — Откуда ты?</li>
+                    <li><strong>Was machst du?</strong> — Что ты делаешь?</li>
+                    <li><strong>Wo wohnst du?</strong> — Где ты живёшь?</li>
+                    <li><strong>Wer ist Jonas?</strong> — Кто такой Йонас?</li>
+                </ul>
+                <div class="warning">💡 Сравни: «Du <strong>heißt</strong> Mark» → «Wie <strong>heißt</strong> du?» — глагол перед подлежащим!</div>
+            </div>
+        `,
+        tests: [
+            {
+                q: 'Как спросить «Как тебя зовут?»',
+                options: [
+                    { text: 'Wer du heißt?', correct: false },
+                    { text: 'Wie heißt du?', correct: true },
+                    { text: 'Wie du heißt?', correct: false },
+                    { text: 'Heißt wie du?', correct: false }
+                ]
+            },
+            {
+                q: 'Как спросить «Откуда ты?»',
+                options: [
+                    { text: 'Wo kommst du?', correct: false },
+                    { text: 'Woher du kommst?', correct: false },
+                    { text: 'Woher kommst du?', correct: true },
+                    { text: 'Kommst du woher?', correct: false }
+                ]
+            },
+            {
+                q: 'Как спросить «Что ты делаешь?»',
+                options: [
+                    { text: 'Was du machst?', correct: false },
+                    { text: 'Was machst du?', correct: true },
+                    { text: 'Machst was du?', correct: false },
+                    { text: 'Du was machst?', correct: false }
+                ]
+            }
+        ]
     },
-    dayTag: 'TAG 1',
-    chatHeader: '◈ КАНАЛ СВЯЗИ // ФРАГМЕНТ 1: ЗНАКОМСТВО',
-    bootMessages: [
-        'ИНИЦИАЛИЗАЦИЯ СИСТЕМЫ...',
-        'ОБНАРУЖЕНА АНОМАЛИЯ...',
-        'ЗАГРУЗКА ФРАГМЕНТА ПАМЯТИ #1...',
-        'ПОДКЛЮЧЕНИЕ К СУБЪЕКТАМ...'
-    ],
-    avatars: { verter: '🎭', system: '⚠' },
-    npcAvatar: () => npcs[state.currentNPC]?.emoji || '👤',
-    maxScore: 390,
-    nextUrl: 'tags.html?tag=2',
-    nextLabel: '▶ ПЕРЕХОД К TAG 2',
-    pointsPerTest: 20,
-    awardAlways: true,
-    finalTitle: '◢ ФРАГМЕНТ 1 ВОССТАНОВЛЕН ◣',
-    finalRows: () => [
-        { label: 'Тестов пройдено:', value: state.testsPassed },
-        { label: 'Всего попыток:',   value: state.totalAttempts },
-        { label: 'Ошибок:',          value: state.errors },
-        { label: 'Заморозок:',       value: state.freezes },
-        { label: 'Счёт:',            value: state.score },
-        { label: 'Макс. счёт:', value: CONFIG.maxScore },
-        { label: 'Процент:', value: Math.round((state.score / CONFIG.maxScore) * 100) + '%' }
-    ],
-    onBoot: tag1Intro,
-    onAskRobot: tag1AskRobot,
-    onSubmitInput: handleDialogueInput
+    2: {
+        num: 2,
+        title: 'СПРЯЖЕНИЕ ГЛАГОЛОВ',
+        header: '🔍 <strong>Тема: спряжение правильных глаголов</strong>',
+        grammar: `
+            <div class="grammar-block">
+                <h4>📖 СПРЯЖЕНИЕ (Präsens)</h4>
+                <p class="rule">Основа + окончание по лицу:</p>
+                <ul>
+                    <li><strong>ich</strong> — <strong>-e</strong> → ich komm<strong>e</strong></li>
+                    <li><strong>du</strong> — <strong>-st</strong> → du komm<strong>st</strong></li>
+                    <li><strong>er/sie/es</strong> — <strong>-t</strong> → er komm<strong>t</strong></li>
+                    <li><strong>wir</strong> — <strong>-en</strong> → wir komm<strong>en</strong></li>
+                    <li><strong>ihr</strong> — <strong>-t</strong> → ihr komm<strong>t</strong></li>
+                    <li><strong>sie/Sie</strong> — <strong>-en</strong> → sie komm<strong>en</strong></li>
+                </ul>
+                <div class="example">Ich <strong>komme</strong> aus Berlin.</div>
+                <div class="example">Du <strong>wohnst</strong> in München.</div>
+            </div>
+        `,
+        tests: [
+            {
+                q: '«Ich ___ aus Berlin.» (kommen)',
+                options: [
+                    { text: 'komme', correct: true },
+                    { text: 'kommst', correct: false },
+                    { text: 'kommt', correct: false },
+                    { text: 'kommen', correct: false }
+                ]
+            },
+            {
+                q: '«Du ___ in München.» (wohnen)',
+                options: [
+                    { text: 'wohne', correct: false },
+                    { text: 'wohnst', correct: true },
+                    { text: 'wohnt', correct: false },
+                    { text: 'wohnen', correct: false }
+                ]
+            },
+            {
+                q: '«Er ___ als Programmierer.» (arbeiten)',
+                options: [
+                    { text: 'arbeite', correct: false },
+                    { text: 'arbeitest', correct: false },
+                    { text: 'arbeitet', correct: true },
+                    { text: 'arbeiten', correct: false }
+                ]
+            }
+        ]
+    },
+    3: {
+        num: 3,
+        title: 'ГЛАГОЛ SEIN',
+        header: '🔍 <strong>Тема: глагол sein</strong>',
+        grammar: `
+            <div class="grammar-block">
+                <h4>📖 ГЛАГОЛ «sein» (быть)</h4>
+                <ul>
+                    <li><strong>ich bin</strong> — я есть</li>
+                    <li><strong>du bist</strong> — ты есть</li>
+                    <li><strong>er/sie/es ist</strong> — он/она/оно есть</li>
+                    <li><strong>wir sind</strong> — мы есть</li>
+                    <li><strong>ihr seid</strong> — вы есть</li>
+                    <li><strong>sie/Sie sind</strong> — они/Вы есть</li>
+                </ul>
+                <div class="example">Ich <strong>bin</strong> Mark. — Я Марк.</div>
+            </div>
+        `,
+        tests: [
+            {
+                q: '«Ich ___ Mark.»',
+                options: [
+                    { text: 'bin', correct: true },
+                    { text: 'bist', correct: false },
+                    { text: 'ist', correct: false },
+                    { text: 'sind', correct: false }
+                ]
+            },
+            {
+                q: '«Du ___ Lisa.»',
+                options: [
+                    { text: 'bin', correct: false },
+                    { text: 'bist', correct: true },
+                    { text: 'ist', correct: false },
+                    { text: 'sind', correct: false }
+                ]
+            },
+            {
+                q: '«Sie ___ Mia.»',
+                options: [
+                    { text: 'bin', correct: false },
+                    { text: 'bist', correct: false },
+                    { text: 'ist', correct: true },
+                    { text: 'sind', correct: false }
+                ]
+            }
+        ]
+    }
+};
+
+/* ---------- ЗАПУСК ---------- */
+startScenario({
+    scenario: scenarioSteps,
+    lessons: lessons,
+    onFinal: () => {
+        state.phase = 'finale';
+        updateStats();
+        setTimeout(() => showFinalStats(), 800);
+    },
+    config: {
+        npcs: npcs,
+        allSteps: scenarioSteps,
+        npcColors: {
+            mark:   { color: '#79c0ff', bg: 'rgba(121, 192, 255, 0.15)',   bgLight: 'rgba(121, 192, 255, 0.05)' },
+            lisa:   { color: '#ff7b72', bg: 'rgba(255, 123, 114, 0.15)', bgLight: 'rgba(255, 123, 114, 0.05)' },
+            mia:    { color: '#d2a8ff', bg: 'rgba(210, 168, 255, 0.15)',   bgLight: 'rgba(210, 168, 255, 0.05)' },
+            verter: { color: '#f0883e', bg: 'rgba(240, 136, 62, 0.15)',   bgLight: 'rgba(240, 136, 62, 0.05)' }
+        },
+        dayTag: 'TAG 1',
+        chatHeader: '◈ КАНАЛ СВЯЗИ // ФРАГМЕНТ 1: ЗНАКОМСТВО',
+        bootMessages: [
+            'ИНИЦИАЛИЗАЦИЯ СИСТЕМЫ...',
+            'ОБНАРУЖЕНА АНОМАЛИЯ...',
+            'ЗАГРУЗКА ФРАГМЕНТА ПАМЯТИ #1...',
+            'ПОДКЛЮЧЕНИЕ К СУБЪЕКТАМ...'
+        ],
+        avatars: { verter: '🎭', system: '⚠' },
+        npcAvatar: () => npcs[state.currentNPC]?.emoji || '👤',
+        nextUrl: 'tags.html?tag=2',
+        nextLabel: '▶ ПЕРЕХОД К TAG 2',
+        pointsPerTest: 20,
+        awardAlways: true,
+        thresholdPercent: 0.5,
+        maxFreezes: 2,
+        finalTitle: '◢ ФРАГМЕНТ 1 ВОССТАНОВЛЕН ◣',
+        finalRows: () => [
+            { label: 'Тестов пройдено:', value: state.testsPassed },
+            { label: 'Всего попыток:',   value: state.totalAttempts },
+            { label: 'Ошибок:',          value: state.errors },
+            { label: 'Заморозок:',       value: state.freezes },
+            { label: 'Счёт:',            value: state.score },
+            { label: 'Макс. счёт:',      value: CONFIG.maxScore },
+            { label: 'Процент:',         value: Math.round((state.score / CONFIG.maxScore) * 100) + '%' }
+        ],
+        bootIntro: [
+            { type: 'system', text: '⚠ ВХОДЯЩЕЕ СООБЩЕНИЕ ОТ НЕИЗВЕСТНОГО "VERTER"' },
+            { type: 'verter', text: 'Ты попал во <strong>временную петлю</strong>. Система нестабильна.', text_tr: '', sender: 'VERTER [неизвестный]' },
+            { type: 'verter', text: 'Время зациклено...', text_tr: '', sender: 'VERTER [неизвестный]' },
+            { type: 'verter', text: '⚠ Память повреждена. Твой помощник <strong>ASSISTENT-404</strong> объяснит грамматику. Только после этого ты сможешь говорить.', text_tr: '', sender: 'VERTER [неизвестный]' },
+            { type: 'verter', text: 'Подключаю...', text_tr: '', sender: 'VERTER [неизвестный]' }
+        ]
+    }
 });

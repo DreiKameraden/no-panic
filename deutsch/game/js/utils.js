@@ -1,13 +1,11 @@
 /* ============================================================
-   UTILS.JS — общий движок ZEITSCHLEIFE
-   v3: универсальный goNext / showChoices / runLesson / checkSearchAnswer
+   UTILS.JS — универсальный движок ZEITSCHLEIFE
+   v6: сценарий — массив шагов. next необязателен.
    ============================================================ */
 
 /* ---------- СОСТОЯНИЕ ---------- */
 const state = {
     phase: 'boot',
-    dialogueStep: 0,
-    subPhase: 'ask_both',
     collectedInfo: {},
     robotExplained: false,
     freezes: 0,
@@ -20,9 +18,12 @@ const state = {
     timerSeconds: 3600,
     activeTab: 'chat',
     robotUnread: 0,
+    chatUnread: 0,
     currentTestFirstTry: true,
     currentInputFirstTry: true,
-    pendingLesson: null
+    pendingLesson: null,
+    currentNPC: null,
+    currentStepId: null
 };
 
 /* ---------- КОНФИГ ДНЯ ---------- */
@@ -33,8 +34,10 @@ let CONFIG = {
     avatars: {},
     npcColors: {},
     npcAvatar: null,
+    npcs: {},
     maxScore: 0,
     threshold: 0,
+    thresholdPercent: 0.7,
     nextUrl: null,
     nextLabel: '▶ ПЕРЕХОД',
     finalTitle: null,
@@ -42,16 +45,16 @@ let CONFIG = {
     pointsPerTest: 20,
     awardAlways: false,
     _allSteps: [],
-    onBoot: null,
-    onAskRobot: null,
-    onSubmitInput: null
+    _lessons: {},
+    _onFinal: null,
+    onAskRobot: null
 };
 
 /* ============================================================
    ПРОГРЕСС ДНЕЙ
    ============================================================ */
 const COMPLETED_KEY = 'zeitschleife_completed';
-const TOTAL_DAYS = 3;
+const TOTAL_DAYS = 10;
 
 function getCompletedDays() {
     try { return JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]'); }
@@ -82,15 +85,14 @@ function resetProgress() { localStorage.removeItem(COMPLETED_KEY); }
 function initGame(config) {
     CONFIG = { ...CONFIG, ...config };
 
-    // 🆕 1. Сначала — автоматический maxScore из уроков
-    if (CONFIG.lessons && CONFIG.lessons.length) {
-        const totalTests = CONFIG.lessons.reduce((sum, l) => sum + l.tests.length, 0);
+    if (CONFIG._lessons && Object.keys(CONFIG._lessons).length) {
+        const totalTests = Object.values(CONFIG._lessons)
+            .reduce((sum, l) => sum + l.tests.length, 0);
         CONFIG.maxScore = totalTests * CONFIG.pointsPerTest;
     }
 
-    // 🆕 2. Потом — порог от maxScore
     if (!CONFIG.threshold && CONFIG.maxScore) {
-        CONFIG.threshold = Math.floor(CONFIG.maxScore * (CONFIG.thresholdPercent || 0.7));
+        CONFIG.threshold = Math.floor(CONFIG.maxScore * CONFIG.thresholdPercent);
     }
 
     CONFIG._allSteps = config.allSteps || [];
@@ -137,6 +139,7 @@ function forceScrollBottom(container) {
    ============================================================ */
 function addMainMessage(type, text, sender, translation) {
     const container = document.getElementById('main-messages');
+    if (!container) return;
     const msg = document.createElement('div');
     msg.className = `msg ${type}`;
 
@@ -160,7 +163,8 @@ function addMainMessage(type, text, sender, translation) {
 
     let translateHtml = '';
     if (translation) {
-        translateHtml = `<button class="translate-btn" onclick="showTranslation(this, '${translation.replace(/'/g, "\\'")}')">🌐</button>`;
+        const safe = String(translation).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n');
+        translateHtml = `<button class="translate-btn" onclick="showTranslation(this, '${safe}')">🌐</button>`;
     }
 
     msg.innerHTML = `
@@ -173,6 +177,11 @@ function addMainMessage(type, text, sender, translation) {
     `;
     container.appendChild(msg);
     smartScroll(container);
+
+    if (type !== 'user' && state.activeTab !== 'chat') {
+        state.chatUnread++;
+        updateChatBadge();
+    }
 }
 
 function showTranslation(btn, translation) {
@@ -186,6 +195,7 @@ function showTranslation(btn, translation) {
 
 function addRobotMessage(text, showBadge = true) {
     const container = document.getElementById('robot-messages');
+    if (!container) return;
     const msg = document.createElement('div');
     msg.className = 'msg robot';
     msg.innerHTML = `
@@ -198,7 +208,7 @@ function addRobotMessage(text, showBadge = true) {
     container.appendChild(msg);
     smartScroll(container);
 
-    if (showBadge && window.innerWidth <= 900 && state.activeTab !== 'robot') {
+    if (showBadge && state.activeTab !== 'robot') {
         state.robotUnread++;
         updateRobotBadge();
     }
@@ -215,21 +225,31 @@ function updateRobotBadge() {
     }
 }
 
+function updateChatBadge() {
+    const badge = document.getElementById('chat-badge');
+    if (!badge) return;
+    if (state.chatUnread > 0) {
+        badge.innerText = state.chatUnread > 9 ? '9+' : state.chatUnread;
+        badge.classList.add('show');
+    } else {
+        badge.classList.remove('show');
+    }
+}
+
 /* ============================================================
    ПОДСКАЗКА
    ============================================================ */
 function showHint() {
     if (state.phase !== 'dialogue') return;
-    const step = (CONFIG._allSteps || []).find(s => s.id === state.currentStepId)
-              || CONFIG.npcs?.[state.currentNPC]?.steps?.find(s => s.id === state.currentStepId);
+    const step = (CONFIG._allSteps || []).find(s => s.id === state.currentStepId);
     if (!step) return;
-    addRobotMessage(`💡 Подсказка: <strong>${step.hint}</strong>`);
+    addRobotMessage(`💡 Подсказка: <strong>${step.hint || '—'}</strong>`);
     state.hintUsed = true;
     state.currentInputFirstTry = false;
 }
 
 /* ============================================================
-   УРОКИ — универсальный запуск
+   УРОКИ
    ============================================================ */
 async function runLesson(lessonData, onDone) {
     if (lessonData.header) {
@@ -259,7 +279,6 @@ function finishLesson(lessonNum, topicName, onDone) {
 
     setTimeout(() => {
         if (typeof onDone === 'function') onDone();
-        else if (typeof startDialogue === 'function') startDialogue();
     }, 800);
 }
 
@@ -282,6 +301,8 @@ function switchTab(tab) {
         robotPanel.classList.remove('active-mobile');
         inputPanel.style.display = 'flex';
         robotFooter.classList.remove('active-mobile');
+        state.chatUnread = 0;
+        updateChatBadge();
         forceScrollBottom(document.getElementById('main-messages'));
     } else {
         chatPanel.classList.add('hidden-mobile');
@@ -298,8 +319,13 @@ function switchTab(tab) {
    НОРМАЛИЗАЦИЯ
    ============================================================ */
 function normalizeText(text) {
-    return text.toLowerCase().replace(/[.,!?]/g, '').replace(/ß/g, 'ss')
-        .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').trim();
+    return text.toLowerCase()
+        .replace(/[.,!?;:«»"()]/g, '')
+        .replace(/ß/g, 'ss')
+        .replace(/ä/g, 'a')
+        .replace(/ö/g, 'o')
+        .replace(/ü/g, 'u')
+        .trim();
 }
 
 function matchesKeywords(text, keywords) {
@@ -309,19 +335,61 @@ function matchesKeywords(text, keywords) {
 }
 
 /* ============================================================
-   УНИВЕРСАЛЬНЫЕ ФУНКЦИИ ДИАЛОГА
+   ПРОВЕРКА ОТВЕТА
    ============================================================ */
-
-/* Проверка поиска: правильный ли предлог + место */
-function checkSearchAnswer(text, step) {
-    if (!step.search || !step.target) return null;
+function checkAnswer(text, step) {
     const normalized = normalizeText(text);
-    const hasPreposition = normalized.includes(normalizeText(step.target[0]));
-    const hasPlace = normalized.includes(normalizeText(step.target[1]));
-    return hasPreposition && hasPlace;
+
+    if (!step.check) {
+        const ok = matchesKeywords(text, step.keywords);
+        return {
+            ok,
+            npcReply: '??? Ich verstehe nicht. Kannst du das wiederholen?',
+            robotReply: 'NPC не понял(а). Нажми 💡 для подсказки.'
+        };
+    }
+
+    const { type, target, article, hint, keywords } = step.check;
+
+        if (type === 'search' || type === 'sentence') {
+        // target теперь может быть массивом ЛЮБОЙ длины: ['unter', 'dem', 'bett'] или ['woher', 'kommst', 'du']
+        // Мы проверяем, что КАЖДОЕ слово из массива есть в ответе игрока
+        const allWordsPresent = target.every(word => normalized.includes(normalizeText(word)));
+
+        if (!allWordsPresent) {
+            return {
+                ok: false,
+                npcReply: 'Nicht ganz. Achte auf alle notwendigen Wörter.',
+                robotReply: `Убедись, что использовал все ключевые слова: ${target.join(', ')}`
+            };
+        }
+        return { ok: true };
+    }
+
+    if (type === 'fixError') {
+        const ok = keywords.some(c => normalized.includes(normalizeText(c)));
+        return {
+            ok,
+            npcReply: 'Nein, das ist nicht die Korrektur. Versuch es noch einmal.',
+            robotReply: `Исправь ошибку: ${hint}`
+        };
+    }
+
+    if (type === 'translate') {
+        const ok = matchesKeywords(text, keywords);
+        return {
+            ok,
+            npcReply: 'Nicht ganz. Versuch es noch einmal.',
+            robotReply: `Подсказка: ${hint}`
+        };
+    }
+
+    return { ok: false, npcReply: '???', robotReply: 'Неизвестный тип проверки.' };
 }
 
-/* Показ сообщений шага */
+/* ============================================================
+   ПОКАЗ СООБЩЕНИЙ ШАГА
+   ============================================================ */
 async function showStepMessages(step) {
     if (!step.messages || !step.messages.length) {
         await sleep(800);
@@ -329,17 +397,21 @@ async function showStepMessages(step) {
     }
 
     const container = document.getElementById('main-messages');
+    if (!container) return;
 
     for (const msg of step.messages) {
-        // 🆕 Система и Вертер — без индикатора «печатает...»
         if (msg.type === 'system' || msg.type === 'verter') {
-            if (msg.type === 'system') addMainMessage('system', msg.text);
+            // >>> ДОБАВЬТЕ ЭТИ 3 СТРОКИ ЗДЕСЬ: <<<
+            if (msg.crackScreen) {
+                document.body.classList.add('screen-cracked');
+                setTimeout(() => document.body.classList.remove('screen-cracked'), 4000); // Эффект длится 4 секунды
+            }
+            if (msg.type === 'system') addMainMessage('system', msg.text, null, msg.text_tr);
             else addMainMessage(msg.type, msg.text, msg.sender, msg.text_tr);
             await sleep(1200);
             continue;
         }
 
-        // NPC — с индикатором
         let avatar = '👤';
         if (msg.type === 'npc' && CONFIG.npcAvatar) avatar = CONFIG.npcAvatar();
         else if (CONFIG.npcs?.[msg.type]?.emoji) avatar = CONFIG.npcs[msg.type].emoji;
@@ -367,57 +439,90 @@ async function showStepMessages(step) {
     }
 }
 
-/* Переход к следующему шагу */
+/* ============================================================
+   ПОИСК СЛЕДУЮЩЕГО ШАГА (главное!)
+   ============================================================ */
+
+/* Найти следующий шаг: next → или следующий в массиве → или null */
+function resolveNext(step) {
+    if (!step) return null;
+
+    // 1. next указан — ищем его
+    if (step.next) {
+        const explicit = CONFIG._allSteps.find(s => s.id === step.next);
+        if (explicit) return explicit;
+        console.warn(`⚠ Шаг "${step.next}" не найден. Ищем следующий по массиву...`);
+    }
+
+    // 2. next не указан или не найден — берём следующий в массиве
+    const idx = CONFIG._allSteps.findIndex(s => s.id === step.id);
+    if (idx === -1) return null;
+
+    // Ищем следующий существующий шаг (пропускаем удалённые)
+    for (let i = idx + 1; i < CONFIG._allSteps.length; i++) {
+        if (CONFIG._allSteps[i]) return CONFIG._allSteps[i];
+    }
+
+    return null; // конец сценария
+}
+
+/* ============================================================
+   ИНТЕРПРЕТАТОР СЦЕНАРИЯ
+   ============================================================ */
 async function goNext(step, onFinal) {
-    if (!step || step.next === null || step.next === undefined) {
+    const next = resolveNext(step);
+
+    // Конец сценария
+    if (!next) {
         if (onFinal) await onFinal();
         return;
     }
 
-    state.currentStepId = step.next;
-    const next = (CONFIG._allSteps || []).find(s => s.id === step.next);
-    if (!next) { if (onFinal) await onFinal(); return; }
-
+    state.currentStepId = next.id;
     if (next.npc) state.currentNPC = next.npc;
 
-    // Урок
+    // 1. Урок
     if (next.lesson) {
         state.phase = 'await_robot';
         state.pendingLesson = next.lesson;
         addMainMessage('verter', 'Обнаружен пробел в знаниях. Обратитесь к ассистенту.', 'VERTER [неизвестный]');
+        addRobotMessage('🤖 <strong>Обнаружен пробел в знаниях.</strong> Нажмите «ОБУЧЕНИЕ», чтобы начать урок.');
         await sleep(800);
         enableAskRobot(true, 'НАЖМИТЕ ДЛЯ ОБУЧЕНИЯ');
         return;
     }
 
-    // Choices
+    // 2. Choices
     if (next.choices) {
         await showStepMessages(next);
         showChoices(next, null, onFinal);
         return;
     }
 
-    // Обычный шаг
+    // 3. Обычный шаг
     await showStepMessages(next);
 
-    // ✅ НОВОЕ: если нет keywords и нет choices — не ждём ввода, идём дальше
+    // 4. Есть проверка — ждём ввод
+    const hasCheck = !!next.check;
     const hasKeywords = next.keywords && next.keywords.length > 0;
-    const hasChoices = next.choices && next.choices.length > 0;
 
-    if (!hasKeywords && !hasChoices) {
-        // Автоматический переход
-        await sleep(800);
-        await goNext(next, onFinal);
+    if (hasCheck || hasKeywords) {
+        state.phase = 'dialogue';
+        enableInput(next.context || '📝 Продолжай');
         return;
     }
 
-    state.phase = 'dialogue';
-    enableInput(next.context || '📝 Продолжай');
+    // 5. Нет проверки — автоматический переход
+    await sleep(800);
+    await goNext(next, onFinal);
 }
 
-/* Показ кнопок выбора */
+/* ============================================================
+   CHOICES
+   ============================================================ */
 async function showChoices(step, onChoice, onFinal) {
     const container = document.getElementById('main-messages');
+    if (!container) return;
     const block = document.createElement('div');
     block.className = 'msg system';
     block.innerHTML = `
@@ -447,7 +552,6 @@ async function showChoices(step, onChoice, onFinal) {
             addMainMessage('user', choice.text, 'ВЫ');
             await sleep(800);
 
-            // 🆕 Заморозка при неправильном ответе
             if (step.freezeOnChoice && choice.correct === false) {
                 freezeTime();
                 await sleep(3200);
@@ -455,7 +559,8 @@ async function showChoices(step, onChoice, onFinal) {
 
             if (onChoice) await onChoice(choice);
 
-            await goNext({ next: choice.next }, onFinal);
+            // Переход: choice.next → или следующий по массиву
+            await goNext({ id: step.id, next: choice.next }, onFinal);
         };
     });
 }
@@ -467,6 +572,7 @@ function showTest(opts) {
     state.currentTestFirstTry = true;
 
     const container = document.getElementById(opts.container || 'robot-messages');
+    if (!container) return;
     const block = document.createElement('div');
 
     let inner;
@@ -562,19 +668,6 @@ function addTestToRobot(question, options, callback, testIdx, totalTests) {
     });
 }
 
-function showVerterTest(question, options, onCorrect, onWrong) {
-    showTest({
-        container: 'main-messages',
-        avatar: '⚠',
-        question,
-        options,
-        points: 50,
-        freezeOnWrong: true,
-        onCorrect,
-        onWrong
-    });
-}
-
 /* ============================================================
    СТАТИСТИКА / INPUT / ASK
    ============================================================ */
@@ -602,6 +695,7 @@ function enableInput(context) {
     const input = document.getElementById('user-input');
     const sendBtn = document.getElementById('send-btn');
     const hintBtn = document.getElementById('hint-btn');
+    if (!input || !sendBtn || !hintBtn) return;
 
     input.disabled = false;
     input.placeholder = 'Напишите на немецком...';
@@ -614,9 +708,12 @@ function enableInput(context) {
 }
 
 function disableInput() {
-    document.getElementById('user-input').disabled = true;
-    document.getElementById('send-btn').disabled = true;
-    document.getElementById('hint-btn').disabled = true;
+    const input = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+    const hintBtn = document.getElementById('hint-btn');
+    if (input) input.disabled = true;
+    if (sendBtn) sendBtn.disabled = true;
+    if (hintBtn) hintBtn.disabled = true;
     setInputContext(null);
 }
 
@@ -648,9 +745,11 @@ function startTimer() {
 }
 
 function freezeTime() {
+    if (state.timeFrozen) return;
     state.freezes++;
-    state.timeFrozen = true;
     updateStats();
+
+    state.timeFrozen = true;
 
     const overlay = document.getElementById('freeze-overlay');
     if (overlay) overlay.classList.add('active');
@@ -688,7 +787,7 @@ async function bootSequence() {
     if (mainContainer) mainContainer.classList.add('active');
 
     startTimer();
-    if (CONFIG.onBoot) CONFIG.onBoot();
+    if (typeof CONFIG.onBoot === 'function') CONFIG.onBoot();
 }
 
 /* ============================================================
@@ -711,7 +810,9 @@ function showFinalStats() {
     if (condThreshold) condThreshold.innerText = CONFIG.threshold;
 
     const scoreOk = CONFIG.maxScore === 0 || state.score >= CONFIG.threshold;
-    const freezesOk = state.freezes === 0;
+    const maxFreezesAllowed = CONFIG.maxFreezes !== undefined ? CONFIG.maxFreezes : 0; // По умолчанию 0, если не задано
+    const freezesOk = state.freezes <= maxFreezesAllowed;
+
     const canProceed = scoreOk && freezesOk && CONFIG.nextUrl;
 
     const condScore = document.getElementById('cond-score');
@@ -746,7 +847,7 @@ function showFinalStats() {
 
             const reasons = [];
             if (!scoreOk) reasons.push(`Недостаточно очков: ${state.score} из ${CONFIG.threshold}`);
-            if (!freezesOk) reasons.push(`Заморозок: ${state.freezes} (нужно 0)`);
+            if (!freezesOk) reasons.push(`Заморозок: ${state.freezes} (максимум разрешено: ${maxFreezesAllowed})`);
 
             if (lockReason) {
                 if (reasons.length) {
@@ -759,7 +860,6 @@ function showFinalStats() {
         }
     }
 
-    // Кнопки перезагрузки
     const reloadDayBtn = document.getElementById('reload-day-btn');
     if (reloadDayBtn) reloadDayBtn.onclick = reloadDay;
 
@@ -801,6 +901,7 @@ function askRobot() { if (CONFIG.onAskRobot) CONFIG.onAskRobot(); }
 
 function submitInput() {
     const input = document.getElementById('user-input');
+    if (!input) return;
     const text = input.value.trim();
     if (!text) return;
     if (state.phase !== 'dialogue') return;
@@ -814,7 +915,7 @@ function bindGlobalEvents() {
     const input = document.getElementById('user-input');
     if (input) {
         input.addEventListener('keypress', e => {
-            if (e.key === 'Enter' && !document.getElementById('send-btn').disabled) {
+            if (e.key === 'Enter' && !document.getElementById('send-btn')?.disabled) {
                 submitInput();
             }
         });
@@ -840,3 +941,397 @@ function bindGlobalEvents() {
         lastTouchEnd = now;
     }, false);
 }
+
+/* ============================================================
+   ЗАПУСК СЦЕНАРИЯ
+   ============================================================ */
+function startScenario(options) {
+    const { scenario, lessons, onFinal, config } = options;
+
+    CONFIG._allSteps = scenario;
+    CONFIG._lessons = lessons || {};
+    CONFIG._onFinal = onFinal;
+
+    // onAskRobot
+    CONFIG.onAskRobot = () => {
+        if (state.phase !== 'await_robot' || !state.pendingLesson) return;
+        const lessonNum = state.pendingLesson;
+        state.pendingLesson = null;
+        enableAskRobot(false, 'ОБУЧЕНИЕ В ПРОЦЕССЕ...');
+
+        const lesson = CONFIG._lessons[lessonNum];
+        if (!lesson) {
+            console.warn(`⚠ Урок ${lessonNum} не найден.`);
+            enableAskRobot(true, 'МОЖЕТЕ ОБЩАТЬСЯ');
+            return;
+        }
+
+        // Найти шаг урока
+        const lessonStep = scenario.find(s => s.lesson === lessonNum);
+        if (!lessonStep) {
+            console.warn(`⚠ Шаг с уроком ${lessonNum} не найден.`);
+            enableAskRobot(true, 'МОЖЕТЕ ОБЩАТЬСЯ');
+            return;
+        }
+
+        runLesson(lesson, () => {
+            // После урока — переход к следующему шагу (по resolveNext)
+            goNext(lessonStep, onFinal);
+        });
+    };
+
+    // onSubmitInput
+    CONFIG.onSubmitInput = async (text) => {
+        addMainMessage('user', text, 'ВЫ');
+        document.getElementById('user-input').value = '';
+        disableInput();
+
+        const step = (CONFIG._allSteps || []).find(s => s.id === state.currentStepId);
+        if (!step) return;
+
+        if (step.choices) {
+            showChoices(step, null, onFinal);
+            return;
+        }
+
+        const result = checkAnswer(text, step);
+
+        if (!result.ok) {
+            addMainMessage('npc', result.npcReply, CONFIG.npcs?.[state.currentNPC]?.name || 'NPC');
+            addRobotMessage(`💬 ${result.robotReply}`);
+            state.phase = 'dialogue';
+            enableInput(step.context);
+            return;
+        }
+
+        await goNext(step, onFinal);
+    };
+
+    // onBoot
+    CONFIG.onBoot = async () => {
+        state.phase = 'intro';
+        state.collectedInfo = {};
+        state.robotExplained = { 1: false, 2: false, 3: false };
+
+        // Первый шаг — просто первый в массиве
+        const firstStep = scenario && scenario.length ? scenario[0] : null;
+        if (!firstStep) {
+            console.warn('⚠ Сценарий пуст.');
+            return;
+        }
+
+        state.currentStepId = firstStep.id;
+        if (firstStep.npc) state.currentNPC = firstStep.npc;
+
+        await sleep(500);
+        if (config.bootIntro) {
+            for (const msg of config.bootIntro) {
+                if (msg.type === 'system') addMainMessage('system', msg.text);
+                else addMainMessage(msg.type, msg.text, msg.sender, msg.text_tr);
+                await sleep(1200);
+            }
+        }
+
+        // Показать первый шаг
+        if (firstStep.choices) {
+            await showStepMessages(firstStep);
+            showChoices(firstStep, null, onFinal);
+        } else {
+            await showStepMessages(firstStep);
+            const hasCheck = !!firstStep.check;
+            const hasKeywords = firstStep.keywords && firstStep.keywords.length > 0;
+            if (hasCheck || hasKeywords) {
+                state.phase = 'dialogue';
+                enableInput(firstStep.context || '📝 Продолжай');
+            } else {
+                // Нет проверки — автоматический переход
+                await goNext(firstStep, onFinal);
+            }
+        }
+
+        if (window.innerWidth <= 900) switchTab('chat');
+    };
+
+    initGame(config);
+}
+
+/* ============================================================
+   📷 LIGHTBOX ДЛЯ ФОТО
+   ============================================================ */
+document.addEventListener('click', (e) => {
+    const wrapper = e.target.closest('.scene-photo-wrapper');
+    if (wrapper) {
+        const img = wrapper.querySelector('.scene-photo');
+        if (!img) return;
+        
+        const lightbox = document.createElement('div');
+        lightbox.className = 'photo-lightbox';
+        
+        const caption = wrapper.getAttribute('data-caption') || '';
+        
+        lightbox.innerHTML = `
+            <div class="photo-lightbox-content">
+                <div class="photo-lightbox-close">✕</div>
+                <img src="${img.src}" alt="${img.alt || ''}">
+                ${caption ? `<div class="photo-lightbox-caption">${caption}</div>` : ''}
+            </div>
+        `;
+        
+        document.body.appendChild(lightbox);
+        
+        // Закрытие по клику на фон или крестик
+        lightbox.addEventListener('click', (ev) => {
+            if (ev.target === lightbox || ev.target.classList.contains('photo-lightbox-close')) {
+                lightbox.remove();
+            }
+        });
+        
+        // Закрытие по Escape
+        const escHandler = (ev) => {
+            if (ev.key === 'Escape') {
+                lightbox.remove();
+                document.removeEventListener('keydown', escHandler);
+            }
+        };
+        document.addEventListener('keydown', escHandler);
+    }
+});
+
+/* ============================================================
+   🎧 КАСТОМНЫЙ АУДИО-ПЛЕЕР
+   ============================================================ */
+
+// Инициализация всех плееров после загрузки страницы
+function initAudioPlayers() {
+    document.querySelectorAll('.voice-message').forEach(voiceMsg => {
+        const audio = voiceMsg.querySelector('audio');
+        if (!audio) return;
+        
+        // Создаём кастомный плеер, если ещё не создан
+        if (!voiceMsg.querySelector('.custom-player')) {
+            const player = document.createElement('div');
+            player.className = 'custom-player';
+            player.innerHTML = `
+                <button class="play-btn" aria-label="Play">▶</button>
+                <div class="progress-container">
+                    <div class="progress-bar"></div>
+                </div>
+                <div class="time-display">0:00</div>
+            `;
+            
+            const content = voiceMsg.querySelector('.voice-content');
+            content.appendChild(player);
+            
+            // Связываем элементы
+            const playBtn = player.querySelector('.play-btn');
+            const progressContainer = player.querySelector('.progress-container');
+            const progressBar = player.querySelector('.progress-bar');
+            const timeDisplay = player.querySelector('.time-display');
+            
+            // Play/Pause
+            playBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    // Останавливаем все другие аудио
+                    document.querySelectorAll('.voice-message audio').forEach(a => {
+                        if (a !== audio && !a.paused) {
+                            a.pause();
+                            const otherMsg = a.closest('.voice-message');
+                            if (otherMsg) {
+                                otherMsg.classList.remove('playing');
+                                const otherBtn = otherMsg.querySelector('.play-btn');
+                                if (otherBtn) otherBtn.textContent = '▶';
+                            }
+                        }
+                    });
+                    audio.play();
+                    playBtn.textContent = '⏸';
+                    voiceMsg.classList.add('playing');
+                } else {
+                    audio.pause();
+                    playBtn.textContent = '▶';
+                    voiceMsg.classList.remove('playing');
+                }
+            });
+            
+            // Обновление прогресса
+            audio.addEventListener('timeupdate', () => {
+                if (audio.duration) {
+                    const percent = (audio.currentTime / audio.duration) * 100;
+                    progressBar.style.width = percent + '%';
+                    timeDisplay.textContent = formatTime(audio.currentTime);
+                }
+            });
+            
+            // Клик по прогресс-бару для перемотки
+            progressContainer.addEventListener('click', (e) => {
+                const rect = progressContainer.getBoundingClientRect();
+                const percent = (e.clientX - rect.left) / rect.width;
+                audio.currentTime = percent * audio.duration;
+            });
+            
+            // Когда аудио закончилось
+            audio.addEventListener('ended', () => {
+                playBtn.textContent = '▶';
+                voiceMsg.classList.remove('playing');
+                progressBar.style.width = '0%';
+                timeDisplay.textContent = '0:00';
+            });
+            
+            // Обработка ошибок
+            audio.addEventListener('error', () => {
+                timeDisplay.textContent = 'ERR';
+                playBtn.disabled = true;
+                playBtn.style.opacity = '0.4';
+            });
+        }
+    });
+}
+
+// Форматирование времени
+function formatTime(seconds) {
+    if (isNaN(seconds)) return '0:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+// Запускаем инициализацию при загрузке и после добавления новых сообщений
+const originalAddMainMessage = window.addMainMessage;
+if (originalAddMainMessage) {
+    const wrappedAddMainMessage = function(...args) {
+        const result = originalAddMainMessage.apply(this, args);
+        setTimeout(initAudioPlayers, 100);
+        return result;
+    };
+    window.addMainMessage = wrappedAddMainMessage;
+}
+
+// Запуск при загрузке страницы
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAudioPlayers);
+} else {
+    initAudioPlayers();
+}
+
+// Также запускаем после каждого шага сценария
+const originalGoNext = window.goNext;
+if (originalGoNext) {
+    const wrappedGoNext = function(...args) {
+        const result = originalGoNext.apply(this, args);
+        setTimeout(initAudioPlayers, 200);
+        return result;
+    };
+    window.goNext = wrappedGoNext;
+}
+
+/* ============================================================
+   🗄️ ГЛОБАЛЬНЫЙ АРХИВ АРТЕФАКТОВ
+   ============================================================ */
+
+const ARTIFACTS_KEY = 'zeitschleife_artifacts';
+
+// Все артефакты игры (добавляйте по мере создания)
+const ALL_ARTIFACTS = [
+    // День 2
+    { id: 'lisa_photo', name: 'Комната Йонаса', image: 'images/lisa_photo.jpg', description: 'Фрагмент #2: Поиск', day: 2 },
+    
+    // День 3
+    { id: 'jonas_diagram', name: 'Чертеж петли', image: 'images/jonas_diagram.jpg', description: 'Фрагмент #3: Расшифровка', day: 3 },
+    
+    // День 4 (заготовка)
+    // { id: 'garden_map', name: 'Карта сада', image: 'images/garden_map.jpg', description: 'Фрагмент #4: Путь', day: 4 },
+];
+
+function getArtifacts() {
+    try { return JSON.parse(localStorage.getItem(ARTIFACTS_KEY) || '[]'); }
+    catch { return []; }
+}
+
+function collectArtifact(artifactId) {
+    const artifacts = getArtifacts();
+    if (!artifacts.includes(artifactId)) {
+        artifacts.push(artifactId);
+        localStorage.setItem(ARTIFACTS_KEY, JSON.stringify(artifacts));
+        
+        // Уведомление в чат робота
+        const artifact = ALL_ARTIFACTS.find(a => a.id === artifactId);
+        if (artifact && typeof addRobotMessage === 'function') {
+            addRobotMessage(`🔓 <strong>АРТЕФАКТ НАЙДЕН:</strong> ${artifact.name}`);
+        }
+    }
+}
+
+function hasArtifact(artifactId) {
+    return getArtifacts().includes(artifactId);
+}
+
+function openArchive(filterDay = null) {
+    const modal = document.getElementById('archive-modal');
+    const grid = document.getElementById('archive-grid');
+    if (!modal || !grid) return;
+    
+    const artifacts = getArtifacts();
+    grid.innerHTML = '';
+    
+    const filtered = filterDay 
+        ? ALL_ARTIFACTS.filter(a => a.day === filterDay)
+        : ALL_ARTIFACTS;
+    
+    filtered.forEach(artifact => {
+        const card = document.createElement('div');
+        card.className = 'archive-card';
+        
+        if (artifacts.includes(artifact.id)) {
+            card.innerHTML = `
+                <img src="${artifact.image}" alt="${artifact.name}" class="archive-image">
+                <div class="archive-info">
+                    <div class="archive-name">${artifact.name}</div>
+                    <div class="archive-desc">${artifact.description}</div>
+                </div>
+            `;
+        } else {
+            card.innerHTML = `
+                <div class="archive-placeholder">
+                    <div class="archive-question">?</div>
+                </div>
+                <div class="archive-info">
+                    <div class="archive-name">???</div>
+                    <div class="archive-desc">Данные повреждены</div>
+                </div>
+            `;
+        }
+        
+        grid.appendChild(card);
+    });
+    
+    modal.classList.add('active');
+}
+
+function closeArchive() {
+    const modal = document.getElementById('archive-modal');
+    if (modal) modal.classList.remove('active');
+}
+
+// Обработчики событий
+document.addEventListener('DOMContentLoaded', () => {
+    const archiveBtn = document.getElementById('archive-btn');
+    if (archiveBtn) {
+        archiveBtn.addEventListener('click', () => openArchive());
+    }
+    
+    const archiveClose = document.getElementById('archive-close');
+    if (archiveClose) {
+        archiveClose.addEventListener('click', closeArchive);
+    }
+    
+    const modal = document.getElementById('archive-modal');
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeArchive();
+        });
+    }
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeArchive();
+    });
+});
