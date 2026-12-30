@@ -52,6 +52,8 @@ let CONFIG = {
    ============================================================ */
 const COMPLETED_KEY = 'zeitschleife_completed';
 
+const TOTAL_DAYS = 10; // <-- ВЕРНИ ЭТУ СТРОКУ!
+
 function getCompletedDays() {
     try { return JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]'); }
     catch { return []; }
