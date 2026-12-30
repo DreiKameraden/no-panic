@@ -22,7 +22,7 @@ const scenarioSteps = [
     npc: 'mark',
     messages: [
         { type: 'system', text: '⚠ ПОДКЛЮЧЕНИЕ К СУБЪЕКТУ #1: MARK' },
-        { type: 'mark', text: 'Jonas? Jonas, bist du das?', text_tr: 'Йонас? Йонас, это ты?', sender: 'Mark' }
+        { type: 'mark', text: 'Jonas? Jonas, bist du das?', text_tr: 'Йонас? Йонас, это ты?' }
     ],
     keywords: ['bin', 'heiße', 'heisse', 'name', 'jonas', 'nein', 'hi', 'hallo', 'tag', 'guten'],
     context: '📝 Ответь Марку (ты не Йонас).',
@@ -40,8 +40,8 @@ const scenarioSteps = [
     id: 'mark_reaction',
     npc: 'mark',
     messages: [
-        { type: 'mark', text: 'Oh. Entschuldigung. Ich habe dich mit jemandem verwechselt.', text_tr: 'О. Извини. Я тебя с кем-то перепутал.', sender: 'Mark' },
-        { type: 'mark', text: 'Freut mich. Ich bin Mark.', text_tr: 'Приятно познакомиться. Я Марк.', sender: 'Mark' }
+        { type: 'mark', text: 'Oh. Entschuldigung. Ich habe dich mit jemandem verwechselt.', text_tr: 'О. Извини. Я тебя с кем-то перепутал.' },
+        { type: 'mark', text: 'Freut mich. Ich bin Mark.', text_tr: 'Приятно познакомиться. Я Марк.' }
     ],
     keywords: ['freut mich', 'hallo', 'hi', 'ja', 'okay', 'danke', 'guten'],
     context: '📝 Ответь на знакомство (Freut mich / Hallo Mark).',
@@ -53,7 +53,7 @@ const scenarioSteps = [
     id: 'mark_ask_from',
     npc: 'mark',
     messages: [
-        { type: 'mark', text: ':)', text_tr: ':)', sender: 'Mark' }
+        { type: 'mark', text: ':)' }
     ],
     keywords: ['woher', 'kommst'],
     context: '📝 Спроси, откуда он.',
@@ -65,7 +65,7 @@ const scenarioSteps = [
     id: 'mark_ask_job',
     npc: 'mark',
     messages: [
-        { type: 'mark', text: 'Ich komme aus Leipzig. Aber jetzt wohne ich in Berlin. Schon seit zehn Jahren.', text_tr: 'Я из Лейпцига. Но сейчас живу в Берлине. Уже десять лет.', sender: 'Mark' }
+        { type: 'mark', text: 'Ich komme aus Leipzig. Aber jetzt wohne ich in Berlin. Schon seit zehn Jahren.', text_tr: 'Я из Лейпцига. Но сейчас живу в Берлине. Уже десять лет.' }
     ],
     keywords: ['arbeit', 'beruf', 'machst', 'studier'],
     context: '📝 Спроси, чем он занимается.',
@@ -77,7 +77,7 @@ const scenarioSteps = [
     id: 'mark_ask_hobby',
     npc: 'mark',
     messages: [
-        { type: 'mark', text: 'Ich arbeite als Programmierer. Ich repariere alte Computer. Klingt langweilig, oder?', text_tr: 'Я работаю программистом. Ремонтирую старые компьютеры. Звучит скучно, да?', sender: 'Mark' }
+        { type: 'mark', text: 'Ich arbeite als Programmierer. Ich repariere alte Computer. Klingt langweilig, oder?', text_tr: 'Я работаю программистом. Ремонтирую старые компьютеры. Звучит скучно, да?' }
     ],
     keywords: ['hobby', 'hobbys', 'freizeit', 'gern', 'kaffee'],
     context: '📝 Спроси о хобби.',
@@ -89,7 +89,7 @@ const scenarioSteps = [
     id: 'mark_ask_jonas',
     npc: 'mark',
     messages: [
-        { type: 'mark', text: 'Ich repariere gern alte Computer. Und ich trinke gern Kaffee. Viel Kaffee. Ohne Kaffee kein Code.', text_tr: 'Люблю ремонтировать старые компьютеры. И люблю кофе. Много кофе. Без кофе нет кода.', sender: 'Mark' }
+        { type: 'mark', text: 'Ich repariere gern alte Computer. Und ich trinke gern Kaffee. Viel Kaffee. Ohne Kaffee kein Code.', text_tr: 'Люблю ремонтировать старые компьютеры. И люблю кофе. Много кофе. Без кофе нет кода.' }
     ],
     keywords: ['jonas', 'wer', 'kennst'],
     context: '📝 Спроси: «Кто такой Йонас?»',
@@ -101,8 +101,8 @@ const scenarioSteps = [
     id: 'mark_end',
     npc: 'mark',
     messages: [
-        { type: 'mark', text: 'Jonas… Er war mein Freund. Wir haben zusammen gearbeitet. Er wollte immer alles reparieren. Auch wenn es kaputt war. Er sagte: «Ich gebe nicht auf». Und dann…', text_tr: 'Йонас… Он был моим другом. Мы вместе работали. Он всегда хотел всё починить. Даже когда это было сломано. Он говорил: «Я не сдаюсь». А потом…', sender: 'Mark' },
-        { type: 'mark', text: 'Ich muss jetzt gehen. Tschüss.', text_tr: 'Мне пора идти. Пока.', sender: 'Mark' },
+        { type: 'mark', text: 'Jonas… Er war mein Freund. Wir haben zusammen gearbeitet. Er wollte immer alles reparieren. Auch wenn es kaputt war. Er sagte: «Ich gebe nicht auf». Und dann…', text_tr: 'Йонас… Он был моим другом. Мы вместе работали. Он всегда хотел всё починить. Даже когда это было сломано. Он говорил: «Я не сдаюсь». А потом…' },
+        { type: 'mark', text: 'Ich muss jetzt gehen. Tschüss.', text_tr: 'Мне пора идти. Пока.' },
         { type: 'system', text: '⚠ МАРК ОТКЛЮЧИЛСЯ' }
     ],
     next: 'lisa_intro'
@@ -117,7 +117,7 @@ const scenarioSteps = [
     npc: 'lisa',
     messages: [
         { type: 'system', text: '⚠ ПОДКЛЮЧЕНИЕ К СУБЪЕКТУ #2: LISA' },
-        { type: 'lisa', text: 'Jonas? Bist du das? Ich warte hier schon so lange.', text_tr: 'Йонас? Это ты? Я жду здесь уже так долго.', sender: 'Lisa' }
+        { type: 'lisa', text: 'Jonas? Bist du das? Ich warte hier schon so lange.', text_tr: 'Йонас? Это ты? Я жду здесь уже так долго.' }
     ],
     keywords: ['bin', 'heiße', 'heisse', 'name', 'jonas', 'nein', 'hi', 'hallo', 'tag', 'guten'],
     context: '📝 Ответь Лизе (ты не Йонас).',
@@ -129,8 +129,8 @@ const scenarioSteps = [
     id: 'lisa_reaction',
     npc: 'lisa',
     messages: [
-        { type: 'lisa', text: 'Oh… Entschuldigung. Ich habe dich verwechselt. Du siehst ihm ähnlich.', text_tr: 'О… Извини. Я тебя перепутала. Ты похож на него.', sender: 'Lisa' },
-        { type: 'lisa', text: 'Freut mich. Ich bin Lisa.', text_tr: 'Приятно познакомиться. Я Лиза.', sender: 'Lisa' }
+        { type: 'lisa', text: 'Oh… Entschuldigung. Ich habe dich verwechselt. Du siehst ihm ähnlich.', text_tr: 'О… Извини. Я тебя перепутала. Ты похож на него.' },
+        { type: 'lisa', text: 'Freut mich. Ich bin Lisa.', text_tr: 'Приятно познакомиться. Я Лиза.' }
     ],
     keywords: ['freut mich', 'hallo', 'hi', 'ja', 'okay', 'danke', 'guten'],
     context: '📝 Ответь на знакомство (Freut mich / Hallo Lisa).',
@@ -148,11 +148,11 @@ const scenarioSteps = [
     id: 'lisa_ask_from',
     npc: 'lisa',
     messages: [
-        { type: 'lisa', text: 'Hmm...', text_tr: '...', sender: 'Lisa' }
+        { type: 'lisa', text: 'Hmm...', text_tr: '...' }
     ],
     keywords: ['woher', 'kommst'],
     context: '📝 Спроси, откуда она.',
-    hint: 'Woher kommst du?',
+    hint: 'Вопросительное слово + kommen (приходить) + ты',
     next: 'lisa_ask_job'
 },
 
@@ -160,11 +160,11 @@ const scenarioSteps = [
     id: 'lisa_ask_job',
     npc: 'lisa',
     messages: [
-        { type: 'lisa', text: 'Ich komme aus München...', text_tr: 'Я из Мюнхена...', sender: 'Lisa' }
+        { type: 'lisa', text: 'Ich komme aus München...', text_tr: 'Я из Мюнхена...' }
     ],
     keywords: ['arbeit', 'beruf', 'machst', 'studier'],
     context: '📝 Спроси, чем она занимается.',
-    hint: 'Was machst du? / Was bist du von Beruf?',
+    hint: 'Вопросительное слово + machen (делать) + ты',
     next: 'lisa_ask_home'
 },
 
@@ -172,7 +172,9 @@ const scenarioSteps = [
     id: 'lisa_ask_home',
     npc: 'lisa',
     messages: [
-        { type: 'lisa', text: 'Ich arbeite als Architektin. Ich zeichne Häuser. Alte Häuser, neue Häuser. Ich zeichne fast immer.', text_tr: 'Я работаю архитектором. Рисую дома. Старые, новые. Я рисую почти всегда.', sender: 'Lisa' }
+        { type: 'lisa', text: 'Ich arbeite als Architektin.', text_tr: 'Я работаю архитектором.' },
+        { type: 'lisa', text: 'Ich zeichne Häuser. Alte Häuser, neue Häuser.', text_tr: 'Рисую дома. Старые, новые.' },
+        { type: 'lisa', text: 'Ich zeichne fast immer.', text_tr: 'Я рисую почти всегда.' }    
     ],
     keywords: ['wohnst', 'wohn', 'lebst'],
     context: '📝 Спроси, где она живёт.',
@@ -184,7 +186,7 @@ const scenarioSteps = [
     id: 'lisa_ask_hobby',
     npc: 'lisa',
     messages: [
-        { type: 'lisa', text: 'Hier, in Berlin...', text_tr: 'Здесь, в Берлине...', sender: 'Lisa' }
+        { type: 'lisa', text: 'Hier, in Berlin...', text_tr: 'Здесь, в Берлине...' }
     ],
     keywords: ['hobby', 'hobbys', 'freizeit', 'gern', 'wartest', 'warte'],
     context: '📝 Спроси о хобби.',
@@ -196,7 +198,9 @@ const scenarioSteps = [
     id: 'lisa_ask_jonas',
     npc: 'lisa',
     messages: [
-        { type: 'lisa', text: 'Ich zeichne gern. Und ich gehe gern spazieren. Er ging auch gern hier. Wir waren oft hier zusammen.', text_tr: 'Люблю рисовать. И люблю гулять. Он тоже любил здесь гулять. Мы часто были здесь вместе.', sender: 'Lisa' }
+        { type: 'lisa', text: 'Ich zeichne gern. Und ich gehe gern spazieren.', text_tr: 'Люблю рисовать. И люблю гулять.' },
+        { type: 'lisa', text: 'Er ging auch gern hier. Wir waren oft hier zusammen.', text_tr: 'Он тоже любил здесь гулять. Мы часто были здесь вместе.' }
+    
     ],
     keywords: ['jonas', 'wer', 'kennst'],
     context: '📝 Спроси: «Кто такой Йонас?»',
@@ -208,8 +212,10 @@ const scenarioSteps = [
     id: 'lisa_end',
     npc: 'lisa',
     messages: [
-        { type: 'lisa', text: 'Jonas… Er war… ich erinnere mich an seine Stimme. Er sagte immer: «Ich komme zurück». Und ich warte. Ich warte immer noch.', text_tr: 'Йонас… Он был… я помню его голос. Он всегда говорил: «Я вернусь». И я жду. Я всё ещё жду.', sender: 'Lisa' },
-        { type: 'lisa', text: 'Ich muss jetzt gehen. Tschüss.', text_tr: 'Мне пора идти. Пока.', sender: 'Lisa' },
+        { type: 'lisa', text: 'Jonas… Er war… ich erinnere mich an seine Stimme.', text_tr: 'Йонас… Он был… я помню его голос. Он всегда говорил: «Я вернусь». И я жду. Я всё ещё жду.' },
+        { type: 'lisa', text: 'Er sagte immer: «Ich komme zurück». Und ich warte. Ich warte immer noch.', text_tr: 'Он всегда говорил: «Я вернусь». И я жду. Я всё ещё жду.' },
+        { type: 'lisa', text: 'Ich warte immer noch.', text_tr: 'Я всё ещё жду.' },
+        { type: 'lisa', text: 'Ich muss jetzt gehen. Tschüss.', text_tr: 'Мне пора идти. Пока.' },
         { type: 'system', text: '⚠ ЛИЗА ОТКЛЮЧИЛАСЬ' }
     ],
     next: 'mia_intro'
@@ -224,7 +230,7 @@ const scenarioSteps = [
     npc: 'mia',
     messages: [
         { type: 'system', text: '⚠ ПОДКЛЮЧЕНИЕ К СУБЪЕКТУ #3: MIA' },
-        { type: 'mia', text: 'Onkel Jonas! Bist du endlich da? Du kommst immer zu spät!', text_tr: 'Дядя Йонас! Ты наконец пришёл? Ты всегда опаздываешь!', sender: 'Mia' }
+        { type: 'mia', text: 'Onkel Jonas! Bist du endlich da? Du kommst immer zu spät!', text_tr: 'Дядя Йонас! Ты наконец пришёл? Ты всегда опаздываешь!' }
     ],
     keywords: ['bin', 'heiße', 'heisse', 'name', 'jonas', 'nein', 'onkel', 'hi', 'hallo', 'tag', 'guten'],
     context: '📝 Ответь Мие (ты не Йонас).',
@@ -236,8 +242,8 @@ const scenarioSteps = [
     id: 'mia_reaction',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Oh. Du bist nicht Onkel Jonas? Schade. Du siehst ein bisschen wie er aus.', text_tr: 'О. Ты не дядя Йонас? Жалко. Ты немного похож на него.', sender: 'Mia' },
-        { type: 'mia', text: 'Freut mich. Ich bin Mia. Ich bin zwölf. Fast dreizehn!', text_tr: 'Приятно познакомиться. Я Мия. Мне двенадцать. Почти тринадцать!', sender: 'Mia' }
+        { type: 'mia', text: 'Oh. Du bist nicht Onkel Jonas? Schade. Du siehst ein bisschen wie er aus.', text_tr: 'О. Ты не дядя Йонас? Жалко. Ты немного похож на него.' },
+        { type: 'mia', text: 'Freut mich. Ich bin Mia. Ich bin zwölf. Fast dreizehn!', text_tr: 'Приятно познакомиться. Я Мия. Мне двенадцать. Почти тринадцать!' }
     ],
     keywords: ['freut mich', 'hallo', 'hi', 'ja', 'okay', 'danke', 'guten'],
     context: '📝 Ответь на знакомство (Freut mich / Hallo Mia).',
@@ -255,7 +261,7 @@ const scenarioSteps = [
     id: 'mia_ask_from',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Also... Woher kommst du?', text_tr: 'Итак... Откуда ты?', sender: 'Mia' }
+        { type: 'mia', text: 'Also... Woher kommst du?', text_tr: 'Итак... Откуда ты?' }
     ],
     keywords: ['ich', 'komme', 'aus'],
     context: '📝 Ответь, из какого ты города (Мия спросила: «Und du? Woher kommst du?»).',
@@ -267,8 +273,8 @@ const scenarioSteps = [
     id: 'mia_reaction_from',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Oho... ich kenne diese Stadt nicht.', text_tr: 'Ого... я не знаю этот город.', sender: 'Mia' },
-        { type: 'mia', text: 'Ich komme aus Hamburg. Aber ich wohne jetzt bei meiner Mama in Berlin. Papa wohnt noch in Hamburg.', text_tr: 'Я из Гамбурга. Но сейчас живу у мамы в Берлине. Папа всё ещё в Гамбурге.', sender: 'Mia' }
+        { type: 'mia', text: 'Oho... ich kenne diese Stadt nicht.', text_tr: 'Ого... я не знаю этот город.' },
+        { type: 'mia', text: 'Ich komme aus Hamburg. Aber ich wohne jetzt bei meiner Mama in Berlin. Papa wohnt noch in Hamburg.', text_tr: 'Я из Гамбурга. Но сейчас живу у мамы в Берлине. Папа всё ещё в Гамбурге.' }
     ],
     keywords: ['arbeit', 'beruf', 'machst', 'schule', 'lernst', 'gehst'],
     context: '📝 Спроси, чем она занимается / про школу.',
@@ -280,8 +286,8 @@ const scenarioSteps = [
     id: 'mia_ask_job',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Ich gehe in die Schule. Ich lerne gern Englisch. Mathe ist doof. Aber Englisch ist toll!', text_tr: 'Я хожу в школу. Люблю учить английский. Математика дурацкая. А английский классный!', sender: 'Mia' },
-        { type: 'mia', text: 'Und du? Was bist du von Beruf?', text_tr: 'А ты? Кто ты по профессии?', sender: 'Mia' }
+        { type: 'mia', text: 'Ich gehe in die Schule. Ich lerne gern Englisch. Mathe ist doof. Aber Englisch ist toll!', text_tr: 'Я хожу в школу. Люблю учить английский. Математика дурацкая. А английский классный!' },
+        { type: 'mia', text: 'Und du? Was bist du von Beruf?', text_tr: 'А ты? Кто ты по профессии?' }
     ],
     keywords: ['arbeite', 'beruf', 'bin', 'mache', 'lerne'],
     context: '📝 Ответь, кто ты по профессии (Мия спросила: «Und du? Was bist du von Beruf?»).',
@@ -293,7 +299,7 @@ const scenarioSteps = [
     id: 'mia_reaction_job',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Verstehe. Es klingt interessant.', text_tr: 'Понятно. Звучит интересно.', sender: 'Mia' }
+        { type: 'mia', text: 'Verstehe. Es klingt interessant.', text_tr: 'Понятно. Звучит интересно.' }
     ],
     keywords: ['wohnst', 'wohn', 'lebst'],
     context: '📝 Спроси, где она живёт.',
@@ -305,7 +311,8 @@ const scenarioSteps = [
     id: 'mia_ask_home',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Bei meiner Mama. Onkel Jonas wohnte auch hier. Im Haus nebenan. Aber er kommt nicht mehr. Er kommt nie mehr.', text_tr: 'У мамы. Дядя Йонас тоже жил здесь. В соседнем доме. Но он больше не приходит. Он никогда не приходит.', sender: 'Mia' }
+        { type: 'mia', text: 'Bei meiner Mama. Onkel Jonas wohnte auch hier. Im Haus nebenan.', text_tr: 'У мамы. Дядя Йонас тоже жил здесь. В соседнем доме.' },
+        { type: 'mia', text: 'Aber er kommt nicht mehr. Er kommt nie mehr.', text_tr: 'В соседнем доме. Но он больше не приходит. Он никогда не приходит.' }
     ],
     keywords: ['jonas', 'wer', 'kennst'],
     context: '📝 Спроси: «Кто такой Йонас?»',
@@ -317,7 +324,7 @@ const scenarioSteps = [
     id: 'mia_ask_jonas',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Onkel Jonas? Er war lustig. Er hat immer Steine für mich gefunden. Aber dann ist er einfach verschwunden.', text_tr: 'Дядя Йонас? Он был веселым. Он всегда находил для меня камни. А потом он просто исчез.', sender: 'Mia' }
+        { type: 'mia', text: 'Onkel Jonas? Er ist lustig. Er hat immer Steine für mich gefunden. Aber dann ist er einfach verschwunden.', text_tr: 'Дядя Йонас? Он веселый. Он всегда находил для меня камни. А потом он просто исчез.' }
     ],
     keywords: ['warum', 'worum', 'kommt nicht', 'nicht kommt', 'krank', 'jonas'],
     context: '📝 Спроси: «Почему Йонас не приходит?»',
@@ -329,8 +336,11 @@ const scenarioSteps = [
     id: 'mia_ask_why_jonas',
     npc: 'mia',
     messages: [
-        { type: 'mia', text: 'Warum? Ich weiß nicht. Mama sagt, er ist krank. Aber das glaube ich nicht. Er kommt einfach nicht. Vielleicht will er nicht. Vielleicht hat er uns vergessen.', text_tr: 'Почему? Я не знаю. Мама говорит, он болен. Но я в это не верю. Он просто не приходит. Может, он не хочет. Может, он нас забыл.', sender: 'Mia' },
-        { type: 'mia', text: 'Ich muss jetzt gehen. Tschüss.', text_tr: 'Мне пора идти. Пока.', sender: 'Mia' },
+        { type: 'mia', text: 'Warum? Ich weiß nicht. Mama sagt, er ist krank. Aber das glaube ich nicht. Er kommt einfach nicht. Vielleicht will er nicht. Vielleicht hat er uns vergessen.', text_tr: 'Почему? Я не знаю.' },
+        { type: 'mia', text: 'Mama sagt, er ist krank. Aber das glaube ich nicht.', text_tr: 'Мама говорит, он болен. Но я в это не верю.' },
+        { type: 'mia', text: 'Er kommt einfach nicht. Vielleicht will er nicht. Vielleicht hat er uns vergessen.', text_tr: 'Он просто не приходит. Может, он не хочет. Может, он нас забыл.' },
+        { type: 'mia', text: '...' },
+        { type: 'mia', text: 'Ich muss jetzt gehen. Tschüss.', text_tr: 'Мне пора идти. Пока.' },
         { type: 'system', text: '⚠ МИЯ ОТКЛЮЧИЛАСЬ' }
     ],
     next: 'verter_final_1'
@@ -356,7 +366,7 @@ const scenarioSteps = [
     id: 'verter_q_mia',
     npc: 'verter',
     messages: [
-        { type: 'verter', text: 'Wer ist Mia?', text_tr: 'Кто такая Мия?', sender: 'VERTER [неизвестный]' }
+        { type: 'verter', text: 'Ты познакомился с новыми людьми. Кто такая Мия?', text_tr: 'Кто такая Мия?' }
     ],
     choices: [
         { text: 'Jonas\' Nichte.', correct: true, next: 'verter_q_mark' },
@@ -371,7 +381,7 @@ const scenarioSteps = [
     id: 'verter_q_mark',
     npc: 'verter',
     messages: [
-        { type: 'verter', text: 'Und wer ist Mark?', text_tr: 'А кто такой Марк?', sender: 'VERTER [неизвестный]' }
+        { type: 'verter', text: 'Кто такой Марк?', text_tr: 'А кто такой Марк?' }
     ],
     choices: [
         { text: 'Programmierer. Jonas\' Freund.', correct: true, next: 'verter_q_lisa' },
@@ -386,7 +396,7 @@ const scenarioSteps = [
     id: 'verter_q_lisa',
     npc: 'verter',
     messages: [
-        { type: 'verter', text: 'Und wer ist Lisa?', text_tr: 'И кто такая Лиза?', sender: 'VERTER [неизвестный]' }
+        { type: 'verter', text: 'А кто Лиза?', text_tr: 'И кто такая Лиза?' }
     ],
     choices: [
         { text: 'Jonas\' Freundin.', correct: true, next: 'verter_end' },
@@ -402,8 +412,8 @@ const scenarioSteps = [
     npc: 'verter',
     messages: [
         { type: 'system', text: '⚠ КРИТИЧЕСКОЕ СООБЩЕНИЕ ОТ VERTER' },
-        { type: 'verter', text: 'Tag 1 beendet. Fragmente gesammelt.', text_tr: 'День 1 завершён. Фрагменты собраны.', sender: 'VERTER [неизвестный]' },
-        { type: 'verter', text: 'Ruh dich aus. Die Schleife wartet.', text_tr: 'Отдыхай. Петля ждёт.', sender: 'VERTER [неизвестный]' }
+        { type: 'verter', text: 'День 1. завершен. Информация собрана.', text_tr: 'День 1 завершён. Фрагменты собраны.' },
+        { type: 'verter', text: 'Отдыхай. петля ждет', text_tr: 'Отдыхай. Петля ждёт.' }
     ]
 }
 ];
@@ -466,6 +476,7 @@ const lessons = {
             <div class="grammar-block">
                 <h4>📖 СПРЯЖЕНИЕ (Präsens)</h4>
                 <p class="rule">Основа + окончание по лицу:</p>
+                <div class="example">На примере глагола<strong>kommen</strong>.</div>
                 <ul>
                     <li><strong>ich</strong> — <strong>-e</strong> → ich komm<strong>e</strong></li>
                     <li><strong>du</strong> — <strong>-st</strong> → du komm<strong>st</strong></li>
@@ -474,8 +485,6 @@ const lessons = {
                     <li><strong>ihr</strong> — <strong>-t</strong> → ihr komm<strong>t</strong></li>
                     <li><strong>sie/Sie</strong> — <strong>-en</strong> → sie komm<strong>en</strong></li>
                 </ul>
-                <div class="example">Ich <strong>komme</strong> aus Berlin.</div>
-                <div class="example">Du <strong>wohnst</strong> in München.</div>
             </div>
         `,
         tests: [
@@ -523,19 +532,10 @@ const lessons = {
                     <li><strong>ihr seid</strong> — вы есть</li>
                     <li><strong>sie/Sie sind</strong> — они/Вы есть</li>
                 </ul>
-                <div class="example">Ich <strong>bin</strong> Mark. — Я Марк.</div>
+                <div class="warning">💡 Спрягается не по правилу, поэтому нужно запомнить!</div>
             </div>
         `,
         tests: [
-            {
-                q: '«Ich ___ Mark.»',
-                options: [
-                    { text: 'bin', correct: true },
-                    { text: 'bist', correct: false },
-                    { text: 'ist', correct: false },
-                    { text: 'sind', correct: false }
-                ]
-            },
             {
                 q: '«Du ___ Lisa.»',
                 options: [
@@ -543,6 +543,15 @@ const lessons = {
                     { text: 'bist', correct: true },
                     { text: 'ist', correct: false },
                     { text: 'sind', correct: false }
+                ]
+            },
+            {
+                q: '«Ich ___ Mark.»',
+                options: [
+                    { text: 'bist', correct: false },
+                    { text: 'ist', correct: false },
+                    { text: 'sind', correct: false },
+                    { text: 'bin', correct: true }
                 ]
             },
             {
@@ -558,7 +567,15 @@ const lessons = {
     }
 };
 
-/* ---------- ЗАПУСК ---------- */
+/* ============================================================
+   ЕДИНЫЙ ИСТОЧНИК ПРАВДЫ: ПЕРСОНАЖИ
+   (Добавь это в начало файла, перед scenarioSteps, если еще не добавил)
+   ============================================================ */
+
+
+/* ============================================================
+   ЗАПУСК СЦЕНАРИЯ (ОЧИЩЕННЫЙ)
+   ============================================================ */
 startScenario({
     scenario: scenarioSteps,
     lessons: lessons,
@@ -568,14 +585,16 @@ startScenario({
         setTimeout(() => showFinalStats(), 800);
     },
     config: {
-        npcs: npcs,
         allSteps: scenarioSteps,
-        npcColors: {
-            mark:   { color: '#79c0ff', bg: 'rgba(121, 192, 255, 0.15)',   bgLight: 'rgba(121, 192, 255, 0.05)' },
-            lisa:   { color: '#ff7b72', bg: 'rgba(255, 123, 114, 0.15)', bgLight: 'rgba(255, 123, 114, 0.05)' },
-            mia:    { color: '#d2a8ff', bg: 'rgba(210, 168, 255, 0.15)',   bgLight: 'rgba(210, 168, 255, 0.05)' },
-            verter: { color: '#f0883e', bg: 'rgba(240, 136, 62, 0.15)',   bgLight: 'rgba(240, 136, 62, 0.05)' }
+        npcs: {
+            user:   { name: 'ВЫ',   emoji: '👤', color: '#79c0ff', bg: 'rgba(121, 192, 255, 0.1)',  bgLight: 'rgba(121, 192, 255, 0.05)' },
+            system: { name: '',     emoji: '⚠',  color: '#f0883e', bg: 'rgba(240, 136, 62, 0.1)',   bgLight: 'rgba(240, 136, 62, 0.05)' },
+            mark:   { name: 'Mark', emoji: '🧑‍💻', color: '#79c0ff', bg: 'rgba(121, 192, 255, 0.15)', bgLight: 'rgba(121, 192, 255, 0.05)' },
+            lisa:   { name: 'Lisa', emoji: '👩', color: '#ff7b72', bg: 'rgba(255, 123, 114, 0.15)', bgLight: 'rgba(255, 123, 114, 0.05)' },
+            mia:    { name: 'Mia',  emoji: '👧', color: '#d2a8ff', bg: 'rgba(210, 168, 255, 0.15)', bgLight: 'rgba(210, 168, 255, 0.05)' },
+            verter: { name: 'VERTER [неизв.]', emoji: '🎭', color: '#f0883e', bg: 'rgba(240, 136, 62, 0.15)',  bgLight: 'rgba(240, 136, 62, 0.05)' }
         },
+        
         dayTag: 'TAG 1',
         chatHeader: '◈ КАНАЛ СВЯЗИ // ФРАГМЕНТ 1: ЗНАКОМСТВО',
         bootMessages: [
@@ -584,8 +603,6 @@ startScenario({
             'ЗАГРУЗКА ФРАГМЕНТА ПАМЯТИ #1...',
             'ПОДКЛЮЧЕНИЕ К СУБЪЕКТАМ...'
         ],
-        avatars: { verter: '🎭', system: '⚠' },
-        npcAvatar: () => npcs[state.currentNPC]?.emoji || '👤',
         nextUrl: 'tags.html?tag=2',
         nextLabel: '▶ ПЕРЕХОД К TAG 2',
         pointsPerTest: 20,
@@ -604,10 +621,10 @@ startScenario({
         ],
         bootIntro: [
             { type: 'system', text: '⚠ ВХОДЯЩЕЕ СООБЩЕНИЕ ОТ НЕИЗВЕСТНОГО "VERTER"' },
-            { type: 'verter', text: 'Ты попал во <strong>временную петлю</strong>. Система нестабильна.', text_tr: '', sender: 'VERTER [неизвестный]' },
-            { type: 'verter', text: 'Время зациклено...', text_tr: '', sender: 'VERTER [неизвестный]' },
-            { type: 'verter', text: '⚠ Память повреждена. Твой помощник <strong>ASSISTENT-404</strong> объяснит грамматику. Только после этого ты сможешь говорить.', text_tr: '', sender: 'VERTER [неизвестный]' },
-            { type: 'verter', text: 'Подключаю...', text_tr: '', sender: 'VERTER [неизвестный]' }
+            { type: 'verter', text: 'Ты попал во <strong>временную петлю</strong>. Система нестабильна.' },
+            { type: 'verter', text: 'Время зациклено...' },
+            { type: 'verter', text: '⚠ Память повреждена. Твой помощник <strong>ASSISTENT-404</strong> объяснит грамматику. Только после этого ты сможешь говорить.' },
+            { type: 'verter', text: 'Подключаю...' }
         ]
     }
 });

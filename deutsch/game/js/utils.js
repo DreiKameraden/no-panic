@@ -1,6 +1,6 @@
 /* ============================================================
    UTILS.JS — универсальный движок ZEITSCHLEIFE
-   v6: сценарий — массив шагов. next необязателен.
+   v7: Единый источник правды (npcs), чистые вызовы, оптимизация
    ============================================================ */
 
 /* ---------- СОСТОЯНИЕ ---------- */
@@ -31,10 +31,7 @@ let CONFIG = {
     dayTag: 'TAG 1',
     chatHeader: '◈ КАНАЛ СВЯЗИ',
     bootMessages: ['ИНИЦИАЛИЗАЦИЯ СИСТЕМЫ...'],
-    avatars: {},
-    npcColors: {},
-    npcAvatar: null,
-    npcs: {},
+    npcs: {}, // ЕДИНСТВЕННОЕ место для данных о персонажах (name, emoji, color, bg, bgLight)
     maxScore: 0,
     threshold: 0,
     thresholdPercent: 0.7,
@@ -54,7 +51,6 @@ let CONFIG = {
    ПРОГРЕСС ДНЕЙ
    ============================================================ */
 const COMPLETED_KEY = 'zeitschleife_completed';
-const TOTAL_DAYS = 10;
 
 function getCompletedDays() {
     try { return JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]'); }
@@ -86,8 +82,7 @@ function initGame(config) {
     CONFIG = { ...CONFIG, ...config };
 
     if (CONFIG._lessons && Object.keys(CONFIG._lessons).length) {
-        const totalTests = Object.values(CONFIG._lessons)
-            .reduce((sum, l) => sum + l.tests.length, 0);
+        const totalTests = Object.values(CONFIG._lessons).reduce((sum, l) => sum + l.tests.length, 0);
         CONFIG.maxScore = totalTests * CONFIG.pointsPerTest;
     }
 
@@ -108,25 +103,12 @@ function initGame(config) {
 }
 
 /* ============================================================
-   ПРОКРУТКА
+   ПРОКРУТКА (Объединенная и умная)
    ============================================================ */
-function isNearBottom(container, threshold = 100) {
-    if (!container) return false;
-    return container.scrollHeight - container.scrollTop - container.clientHeight < threshold;
-}
-
-function smartScroll(container) {
+function scrollToBottom(container, force = false) {
     if (!container) return;
-    if (!isNearBottom(container)) return;
-    const doScroll = () => { container.scrollTop = container.scrollHeight; };
-    doScroll();
-    requestAnimationFrame(doScroll);
-    setTimeout(doScroll, 50);
-    setTimeout(doScroll, 150);
-}
-
-function forceScrollBottom(container) {
-    if (!container) return;
+    if (!force && container.scrollHeight - container.scrollTop - container.clientHeight >= 100) return;
+    
     const doScroll = () => { container.scrollTop = container.scrollHeight; };
     doScroll();
     requestAnimationFrame(doScroll);
@@ -137,36 +119,38 @@ function forceScrollBottom(container) {
 /* ============================================================
    СООБЩЕНИЯ
    ============================================================ */
-function addMainMessage(type, text, sender, translation) {
+function addMainMessage(type, text, translation) {
     const container = document.getElementById('main-messages');
     if (!container) return;
     const msg = document.createElement('div');
     msg.className = `msg ${type}`;
 
-    const colorKey = (type === 'npc') ? state.currentNPC : type;
-    const npcColor = CONFIG.npcColors?.[colorKey];
-    if (npcColor) {
-        msg.setAttribute('data-npc', colorKey);
-        msg.style.setProperty('--npc-color', npcColor.color);
-        msg.style.setProperty('--npc-bg', npcColor.bg);
-        msg.style.setProperty('--npc-bg-light', npcColor.bgLight);
+    // Берем ВСЕ данные из ОДНОГО места
+    const entity = CONFIG.npcs?.[type] || (type === 'npc' ? CONFIG.npcs?.[state.currentNPC] : null);
+
+    // 1. Цвета и стили
+    if (entity) {
+        msg.setAttribute('data-npc', type === 'npc' ? state.currentNPC : type);
+        if (entity.color) msg.style.setProperty('--npc-color', entity.color);
+        if (entity.bg) msg.style.setProperty('--npc-bg', entity.bg);
+        if (entity.bgLight) msg.style.setProperty('--npc-bg-light', entity.bgLight);
     }
 
-    let avatar = '';
-    if (type === 'user') avatar = '👤';
-    else if (type === 'system') avatar = '⚠';
-    else if (type === 'npc' && CONFIG.npcAvatar) avatar = CONFIG.npcAvatar();
-    else if (CONFIG.npcs?.[type]?.emoji) avatar = CONFIG.npcs[type].emoji;
-    else if (CONFIG.avatars[type]) avatar = CONFIG.avatars[type];
+    // 2. Аватар
+    const avatar = entity?.emoji || '👤';
 
-    const senderHtml = sender ? `<div class="msg-sender">${sender}</div>` : '';
+    // 3. Имя отправителя
+    const displayName = entity?.name || '';
+    const senderHtml = displayName ? `<div class="msg-sender">${displayName}</div>` : '';
 
+    // 4. Перевод
     let translateHtml = '';
     if (translation) {
         const safe = String(translation).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n');
         translateHtml = `<button class="translate-btn" onclick="showTranslation(this, '${safe}')">🌐</button>`;
     }
 
+    // 5. Сборка HTML
     msg.innerHTML = `
         <div class="msg-avatar">${avatar}</div>
         <div class="msg-body">
@@ -176,7 +160,7 @@ function addMainMessage(type, text, sender, translation) {
         </div>
     `;
     container.appendChild(msg);
-    smartScroll(container);
+    scrollToBottom(container);
 
     if (type !== 'user' && state.activeTab !== 'chat') {
         state.chatUnread++;
@@ -206,7 +190,7 @@ function addRobotMessage(text, showBadge = true) {
         </div>
     `;
     container.appendChild(msg);
-    smartScroll(container);
+    scrollToBottom(container);
 
     if (showBadge && state.activeTab !== 'robot') {
         state.robotUnread++;
@@ -263,9 +247,7 @@ async function runLesson(lessonData, onDone) {
     const total = lessonData.tests.length;
     for (let i = 0; i < total; i++) {
         const test = lessonData.tests[i];
-        await new Promise(resolve =>
-            addTestToRobot(test.q, test.options, resolve, i + 1, total)
-        );
+        await new Promise(resolve => addTestToRobot(test.q, test.options, resolve, i + 1, total));
         await sleep(400);
     }
     await sleep(500);
@@ -274,12 +256,17 @@ async function runLesson(lessonData, onDone) {
 
 function finishLesson(lessonNum, topicName, onDone) {
     if (state.robotExplained) state.robotExplained[lessonNum] = true;
+    
+    const lessonData = CONFIG._lessons[lessonNum];
+    if (lessonData && lessonData.grammar) {
+        const currentDay = parseInt(String(CONFIG.dayTag).replace(/[^0-9]/g, '')) || 1;
+        saveGrammarToNotebook(currentDay, lessonNum, lessonData.title || topicName, lessonData.grammar);
+    }
+    
     addRobotMessage(`✅ <strong>Часть ${lessonNum} изучена: ${topicName}!</strong> Теперь общайся с собеседником.<br><br>💡 Если забудешь — нажми 💡 ПОДСКАЗКА.`);
     enableAskRobot(true, 'МОЖЕТЕ ОБЩАТЬСЯ');
 
-    setTimeout(() => {
-        if (typeof onDone === 'function') onDone();
-    }, 800);
+    setTimeout(() => { if (typeof onDone === 'function') onDone(); }, 800);
 }
 
 /* ============================================================
@@ -303,7 +290,7 @@ function switchTab(tab) {
         robotFooter.classList.remove('active-mobile');
         state.chatUnread = 0;
         updateChatBadge();
-        forceScrollBottom(document.getElementById('main-messages'));
+        scrollToBottom(document.getElementById('main-messages'), true);
     } else {
         chatPanel.classList.add('hidden-mobile');
         robotPanel.classList.add('active-mobile');
@@ -311,21 +298,15 @@ function switchTab(tab) {
         robotFooter.classList.add('active-mobile');
         state.robotUnread = 0;
         updateRobotBadge();
-        forceScrollBottom(document.getElementById('robot-messages'));
+        scrollToBottom(document.getElementById('robot-messages'), true);
     }
 }
 
 /* ============================================================
-   НОРМАЛИЗАЦИЯ
+   НОРМАЛИЗАЦИЯ И ПРОВЕРКА
    ============================================================ */
 function normalizeText(text) {
-    return text.toLowerCase()
-        .replace(/[.,!?;:«»"()]/g, '')
-        .replace(/ß/g, 'ss')
-        .replace(/ä/g, 'a')
-        .replace(/ö/g, 'o')
-        .replace(/ü/g, 'u')
-        .trim();
+    return text.toLowerCase().replace(/[.,!?;:«»"()]/g, '').replace(/ß/g, 'ss').replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').trim();
 }
 
 function matchesKeywords(text, keywords) {
@@ -334,54 +315,33 @@ function matchesKeywords(text, keywords) {
     return keywords.some(kw => normalized.includes(normalizeText(kw)));
 }
 
-/* ============================================================
-   ПРОВЕРКА ОТВЕТА
-   ============================================================ */
 function checkAnswer(text, step) {
     const normalized = normalizeText(text);
 
     if (!step.check) {
-        const ok = matchesKeywords(text, step.keywords);
         return {
-            ok,
+            ok: matchesKeywords(text, step.keywords),
             npcReply: '??? Ich verstehe nicht. Kannst du das wiederholen?',
             robotReply: 'NPC не понял(а). Нажми 💡 для подсказки.'
         };
     }
 
-    const { type, target, article, hint, keywords } = step.check;
+    const { type, target, hint, keywords } = step.check;
 
-        if (type === 'search' || type === 'sentence') {
-        // target теперь может быть массивом ЛЮБОЙ длины: ['unter', 'dem', 'bett'] или ['woher', 'kommst', 'du']
-        // Мы проверяем, что КАЖДОЕ слово из массива есть в ответе игрока
+    if (type === 'search' || type === 'sentence') {
         const allWordsPresent = target.every(word => normalized.includes(normalizeText(word)));
-
         if (!allWordsPresent) {
-            return {
-                ok: false,
-                npcReply: 'Nicht ganz. Achte auf alle notwendigen Wörter.',
-                robotReply: `Убедись, что использовал все ключевые слова: ${target.join(', ')}`
-            };
+            return { ok: false, npcReply: 'Nicht ganz. Achte auf alle notwendigen Wörter.', robotReply: `Убедись, что использовал все ключевые слова: ${target.join(', ')}` };
         }
         return { ok: true };
     }
 
     if (type === 'fixError') {
-        const ok = keywords.some(c => normalized.includes(normalizeText(c)));
-        return {
-            ok,
-            npcReply: 'Nein, das ist nicht die Korrektur. Versuch es noch einmal.',
-            robotReply: `Исправь ошибку: ${hint}`
-        };
+        return { ok: keywords.some(c => normalized.includes(normalizeText(c))), npcReply: 'Nein, das ist nicht die Korrektur. Versuch es noch einmal.', robotReply: `Исправь ошибку: ${hint}` };
     }
 
     if (type === 'translate') {
-        const ok = matchesKeywords(text, keywords);
-        return {
-            ok,
-            npcReply: 'Nicht ganz. Versuch es noch einmal.',
-            robotReply: `Подсказка: ${hint}`
-        };
+        return { ok: matchesKeywords(text, keywords), npcReply: 'Nicht ganz. Versuch es noch einmal.', robotReply: `Подсказка: ${hint}` };
     }
 
     return { ok: false, npcReply: '???', robotReply: 'Неизвестный тип проверки.' };
@@ -400,109 +360,86 @@ async function showStepMessages(step) {
     if (!container) return;
 
     for (const msg of step.messages) {
-        if (msg.type === 'system' || msg.type === 'verter') {
-            // >>> ДОБАВЬТЕ ЭТИ 3 СТРОКИ ЗДЕСЬ: <<<
+        if (msg.type === 'system' || msg.type === 'verter' || msg.type === 'verter_glitch' || msg.type === 'verter_unknown') {
             if (msg.crackScreen) {
                 document.body.classList.add('screen-cracked');
-                setTimeout(() => document.body.classList.remove('screen-cracked'), 4000); // Эффект длится 4 секунды
+                setTimeout(() => document.body.classList.remove('screen-cracked'), 4000);
             }
-            if (msg.type === 'system') addMainMessage('system', msg.text, null, msg.text_tr);
-            else addMainMessage(msg.type, msg.text, msg.sender, msg.text_tr);
+            // ИСПРАВЛЕНО: Убран лишний аргумент sender
+            addMainMessage(msg.type, msg.text, msg.text_tr);
             await sleep(1200);
             continue;
         }
 
-        let avatar = '👤';
-        if (msg.type === 'npc' && CONFIG.npcAvatar) avatar = CONFIG.npcAvatar();
-        else if (CONFIG.npcs?.[msg.type]?.emoji) avatar = CONFIG.npcs[msg.type].emoji;
-        else if (CONFIG.avatars?.[msg.type]) avatar = CONFIG.avatars[msg.type];
+        // Единая логика получения аватара для индикатора печати
+        const entity = CONFIG.npcs?.[msg.type] || (msg.type === 'npc' ? CONFIG.npcs?.[state.currentNPC] : null);
+        const avatar = entity?.emoji || '👤';
 
         const typing = document.createElement('div');
         typing.className = `msg ${msg.type} typing-indicator`;
-        typing.innerHTML = `
-            <div class="msg-avatar">${avatar}</div>
-            <div class="msg-body">
-                <div class="msg-text">печатает...</div>
-            </div>
-        `;
+        typing.innerHTML = `<div class="msg-avatar">${avatar}</div><div class="msg-body"><div class="msg-text">печатает...</div></div>`;
         container.appendChild(typing);
-        container.scrollTop = container.scrollHeight;
+        scrollToBottom(container, true);
 
         const textLength = (msg.text || '').replace(/<[^>]*>/g, '').length;
         const typingDelay = Math.min(3000, Math.max(1000, textLength * 30));
-
         await sleep(typingDelay);
 
         typing.remove();
-        addMainMessage(msg.type, msg.text, msg.sender, msg.text_tr);
+        // ИСПРАВЛЕНО: Убран лишний аргумент sender
+        addMainMessage(msg.type, msg.text, msg.text_tr);
         await sleep(400);
     }
 }
 
 /* ============================================================
-   ПОИСК СЛЕДУЮЩЕГО ШАГА (главное!)
+   ИНТЕРПРЕТАТОР СЦЕНАРИЯ
    ============================================================ */
-
-/* Найти следующий шаг: next → или следующий в массиве → или null */
 function resolveNext(step) {
     if (!step) return null;
-
-    // 1. next указан — ищем его
     if (step.next) {
         const explicit = CONFIG._allSteps.find(s => s.id === step.next);
         if (explicit) return explicit;
-        console.warn(`⚠ Шаг "${step.next}" не найден. Ищем следующий по массиву...`);
     }
-
-    // 2. next не указан или не найден — берём следующий в массиве
     const idx = CONFIG._allSteps.findIndex(s => s.id === step.id);
     if (idx === -1) return null;
-
-    // Ищем следующий существующий шаг (пропускаем удалённые)
     for (let i = idx + 1; i < CONFIG._allSteps.length; i++) {
         if (CONFIG._allSteps[i]) return CONFIG._allSteps[i];
     }
-
-    return null; // конец сценария
+    return null;
 }
 
-/* ============================================================
-   ИНТЕРПРЕТАТОР СЦЕНАРИЯ
-   ============================================================ */
 async function goNext(step, onFinal) {
     const next = resolveNext(step);
-
-    // Конец сценария
     if (!next) {
         if (onFinal) await onFinal();
         return;
     }
 
+    if (typeof next.onEnter === 'function') next.onEnter();
+
     state.currentStepId = next.id;
     if (next.npc) state.currentNPC = next.npc;
 
-    // 1. Урок
     if (next.lesson) {
         state.phase = 'await_robot';
         state.pendingLesson = next.lesson;
-        addMainMessage('verter', 'Обнаружен пробел в знаниях. Обратитесь к ассистенту.', 'VERTER [неизвестный]');
+        // ИСПРАВЛЕНО: Убран лишний аргумент
+        addMainMessage('verter', 'Обнаружен пробел в знаниях. Обратитесь к ассистенту.');
         addRobotMessage('🤖 <strong>Обнаружен пробел в знаниях.</strong> Нажмите «ОБУЧЕНИЕ», чтобы начать урок.');
         await sleep(800);
         enableAskRobot(true, 'НАЖМИТЕ ДЛЯ ОБУЧЕНИЯ');
         return;
     }
 
-    // 2. Choices
     if (next.choices) {
         await showStepMessages(next);
         showChoices(next, null, onFinal);
         return;
     }
 
-    // 3. Обычный шаг
     await showStepMessages(next);
 
-    // 4. Есть проверка — ждём ввод
     const hasCheck = !!next.check;
     const hasKeywords = next.keywords && next.keywords.length > 0;
 
@@ -512,21 +449,22 @@ async function goNext(step, onFinal) {
         return;
     }
 
-    // 5. Нет проверки — автоматический переход
     await sleep(800);
     await goNext(next, onFinal);
 }
 
 /* ============================================================
-   CHOICES
+   CHOICES И ТЕСТЫ
    ============================================================ */
 async function showChoices(step, onChoice, onFinal) {
     const container = document.getElementById('main-messages');
     if (!container) return;
     const block = document.createElement('div');
     block.className = 'msg system';
+    const npcEmoji = CONFIG.npcs?.[step.npc]?.emoji || '🎭';
+    
     block.innerHTML = `
-        <div class="msg-avatar">${CONFIG.npcs?.[step.npc]?.emoji || '🎭'}</div>
+        <div class="msg-avatar">${npcEmoji}</div>
         <div class="msg-body">
             <div class="test-block">
                 <div class="test-q">${step.question || 'Выбери ответ:'}</div>
@@ -537,7 +475,7 @@ async function showChoices(step, onChoice, onFinal) {
         </div>
     `;
     container.appendChild(block);
-    forceScrollBottom(container);
+    scrollToBottom(container, true);
 
     block.querySelectorAll('.test-opt').forEach(btn => {
         btn.onclick = async () => {
@@ -549,7 +487,8 @@ async function showChoices(step, onChoice, onFinal) {
             block.style.opacity = '0';
             setTimeout(() => block.remove(), 400);
 
-            addMainMessage('user', choice.text, 'ВЫ');
+            // ИСПРАВЛЕНО: Убран лишний аргумент 'ВЫ'
+            addMainMessage('user', choice.text);
             await sleep(800);
 
             if (step.freezeOnChoice && choice.correct === false) {
@@ -558,19 +497,13 @@ async function showChoices(step, onChoice, onFinal) {
             }
 
             if (onChoice) await onChoice(choice);
-
-            // Переход: choice.next → или следующий по массиву
             await goNext({ id: step.id, next: choice.next }, onFinal);
         };
     });
 }
 
-/* ============================================================
-   УНИВЕРСАЛЬНЫЙ ТЕСТ
-   ============================================================ */
 function showTest(opts) {
     state.currentTestFirstTry = true;
-
     const container = document.getElementById(opts.container || 'robot-messages');
     if (!container) return;
     const block = document.createElement('div');
@@ -602,28 +535,22 @@ function showTest(opts) {
 
     block.innerHTML = inner;
     container.appendChild(block);
-    forceScrollBottom(container);
+    scrollToBottom(container, true);
 
     block.querySelectorAll('.test-opt').forEach(btn => {
         btn.onclick = () => {
             const idx = parseInt(btn.dataset.idx);
             const isCorrect = opts.options[idx].correct;
             const buttons = block.querySelectorAll('.test-opt');
-
             state.totalAttempts++;
 
             if (isCorrect) {
                 buttons[idx].classList.add('correct');
                 buttons.forEach(b => b.classList.add('locked'));
                 state.testsPassed++;
-
-                if (opts.points && (CONFIG.awardAlways || state.currentTestFirstTry)) {
-                    state.score += opts.points;
-                }
+                if (opts.points && (CONFIG.awardAlways || state.currentTestFirstTry)) state.score += opts.points;
                 updateStats();
-
                 if (opts.onCorrect) opts.onCorrect();
-
                 setTimeout(() => {
                     block.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
                     block.style.opacity = '0';
@@ -636,7 +563,6 @@ function showTest(opts) {
                 state.errors++;
                 state.currentTestFirstTry = false;
                 updateStats();
-
                 if (opts.freezeOnWrong) freezeTime();
                 if (opts.onWrong) opts.onWrong();
             }
@@ -648,28 +574,20 @@ function addTestToRobot(question, options, callback, testIdx, totalTests) {
     showTest({
         container: 'robot-messages',
         avatar: '🤖',
-        question,
-        options,
+        question, options,
         points: CONFIG.pointsPerTest,
-        testIdx,
-        totalTests,
+        testIdx, totalTests,
         onCorrect: () => {
             const award = CONFIG.awardAlways || state.currentTestFirstTry;
-            if (award) {
-                addRobotMessage(`✅ Верно! <strong>+${CONFIG.pointsPerTest} очков</strong>`);
-            } else {
-                addRobotMessage('✅ Верно! (Очки не начислены — были ошибки)');
-            }
+            addRobotMessage(award ? `✅ Верно! <strong>+${CONFIG.pointsPerTest} очков</strong>` : '✅ Верно! (Очки не начислены — были ошибки)');
             if (callback) setTimeout(callback, 600);
         },
-        onWrong: () => {
-            addRobotMessage('❌ Неверно. Попробуйте другой вариант.');
-        }
+        onWrong: () => addRobotMessage('❌ Неверно. Попробуйте другой вариант.')
     });
 }
 
 /* ============================================================
-   СТАТИСТИКА / INPUT / ASK
+   СТАТИСТИКА / INPUT / ASK / ТАЙМЕР
    ============================================================ */
 function updateStats() {
     const scoreEl = document.getElementById('score');
@@ -679,8 +597,7 @@ function updateStats() {
     const errorsEl = document.getElementById('errors');
     if (errorsEl) {
         errorsEl.innerText = state.errors;
-        if (state.errors > 0) errorsEl.classList.add('danger');
-        else errorsEl.classList.remove('danger');
+        errorsEl.classList.toggle('danger', state.errors > 0);
     }
 }
 
@@ -696,13 +613,11 @@ function enableInput(context) {
     const sendBtn = document.getElementById('send-btn');
     const hintBtn = document.getElementById('hint-btn');
     if (!input || !sendBtn || !hintBtn) return;
-
     input.disabled = false;
     input.placeholder = 'Напишите на немецком...';
     input.value = '';
     sendBtn.disabled = false;
     hintBtn.disabled = false;
-
     setInputContext(context);
     if (window.innerWidth > 900) setTimeout(() => input.focus(), 100);
 }
@@ -726,21 +641,14 @@ function enableAskRobot(enabled, statusText) {
     }
 }
 
-/* ============================================================
-   ТАЙМЕР / FREEZE
-   ============================================================ */
 function startTimer() {
     setInterval(() => {
-        if (state.timeFrozen) return;
-        if (state.timerSeconds > 0) {
-            state.timerSeconds--;
-            const min = Math.floor(state.timerSeconds / 60);
-            const sec = state.timerSeconds % 60;
-            const timerEl = document.getElementById('timer');
-            if (timerEl) {
-                timerEl.innerText = `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
-            }
-        }
+        if (state.timeFrozen || state.timerSeconds <= 0) return;
+        state.timerSeconds--;
+        const min = Math.floor(state.timerSeconds / 60);
+        const sec = state.timerSeconds % 60;
+        const timerEl = document.getElementById('timer');
+        if (timerEl) timerEl.innerText = `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
     }, 1000);
 }
 
@@ -748,12 +656,9 @@ function freezeTime() {
     if (state.timeFrozen) return;
     state.freezes++;
     updateStats();
-
     state.timeFrozen = true;
-
     const overlay = document.getElementById('freeze-overlay');
     if (overlay) overlay.classList.add('active');
-
     setTimeout(() => {
         if (overlay) overlay.classList.remove('active');
         state.timeFrozen = false;
@@ -761,7 +666,6 @@ function freezeTime() {
 }
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-
 function shuffle(arr) {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -772,7 +676,7 @@ function shuffle(arr) {
 }
 
 /* ============================================================
-   BOOT
+   BOOT И ФИНАЛ
    ============================================================ */
 async function bootSequence() {
     const bootText = document.getElementById('boot-text');
@@ -785,34 +689,25 @@ async function bootSequence() {
     if (bootScreen) bootScreen.style.display = 'none';
     const mainContainer = document.getElementById('main-container');
     if (mainContainer) mainContainer.classList.add('active');
-
     startTimer();
     if (typeof CONFIG.onBoot === 'function') CONFIG.onBoot();
 }
 
-/* ============================================================
-   ФИНАЛ
-   ============================================================ */
 function showFinalStats() {
     const fsTitle = document.getElementById('fs-title');
-    if (fsTitle) {
-        fsTitle.innerText = CONFIG.finalTitle || `◢ ${CONFIG.dayTag} ABGESCHLOSSEN ◣`;
-    }
+    if (fsTitle) fsTitle.innerText = CONFIG.finalTitle || `◢ ${CONFIG.dayTag} ABGESCHLOSSEN ◣`;
 
     const fsRows = document.getElementById('fs-rows');
     if (fsRows) {
-        fsRows.innerHTML = CONFIG.finalRows()
-            .map(r => `<div class="final-row"><span class="final-label">${r.label}</span><span class="final-value">${r.value}</span></div>`)
-            .join('');
+        fsRows.innerHTML = CONFIG.finalRows().map(r => `<div class="final-row"><span class="final-label">${r.label}</span><span class="final-value">${r.value}</span></div>`).join('');
     }
 
     const condThreshold = document.getElementById('cond-threshold');
     if (condThreshold) condThreshold.innerText = CONFIG.threshold;
 
     const scoreOk = CONFIG.maxScore === 0 || state.score >= CONFIG.threshold;
-    const maxFreezesAllowed = CONFIG.maxFreezes !== undefined ? CONFIG.maxFreezes : 0; // По умолчанию 0, если не задано
+    const maxFreezesAllowed = CONFIG.maxFreezes !== undefined ? CONFIG.maxFreezes : 0;
     const freezesOk = state.freezes <= maxFreezesAllowed;
-
     const canProceed = scoreOk && freezesOk && CONFIG.nextUrl;
 
     const condScore = document.getElementById('cond-score');
@@ -836,7 +731,6 @@ function showFinalStats() {
             nextBtn.setAttribute('href', CONFIG.nextUrl);
             nextBtn.innerText = CONFIG.nextLabel;
             if (lockReason) lockReason.style.display = 'none';
-
             const currentTag = new URLSearchParams(location.search).get('tag');
             if (currentTag) markDayCompleted(currentTag);
         } else {
@@ -844,18 +738,12 @@ function showFinalStats() {
             nextBtn.onclick = (e) => e.preventDefault();
             nextBtn.removeAttribute('href');
             nextBtn.innerText = CONFIG.nextUrl ? CONFIG.nextLabel : '◼ КОНЕЦ';
-
             const reasons = [];
             if (!scoreOk) reasons.push(`Недостаточно очков: ${state.score} из ${CONFIG.threshold}`);
-            if (!freezesOk) reasons.push(`Заморозок: ${state.freezes} (максимум разрешено: ${maxFreezesAllowed})`);
-
+            if (!freezesOk) reasons.push(`Заморозок: ${state.freezes} (максимум: ${maxFreezesAllowed})`);
             if (lockReason) {
-                if (reasons.length) {
-                    lockReason.innerHTML = '🔒 <strong>Переход заблокирован:</strong><br>• ' + reasons.join('<br>• ');
-                    lockReason.style.display = 'block';
-                } else {
-                    lockReason.style.display = 'none';
-                }
+                lockReason.innerHTML = reasons.length ? '🔒 <strong>Переход заблокирован:</strong><br>• ' + reasons.join('<br>• ') : '';
+                lockReason.style.display = reasons.length ? 'block' : 'none';
             }
         }
     }
@@ -874,13 +762,9 @@ function showFinalStats() {
         }
     }
 
-    const finalStats = document.getElementById('final-stats');
-    if (finalStats) finalStats.classList.add('active');
+    document.getElementById('final-stats')?.classList.add('active');
 }
 
-/* ============================================================
-   ПЕРЕЗАГРУЗКА
-   ============================================================ */
 function reloadDay() {
     const currentTag = new URLSearchParams(location.search).get('tag') || '1';
     const days = getCompletedDays().filter(d => d !== parseInt(currentTag, 10));
@@ -895,7 +779,7 @@ function reloadSystem() {
 }
 
 /* ============================================================
-   ДЕЛЕГАТЫ
+   ЗАПУСК СЦЕНАРИЯ
    ============================================================ */
 function askRobot() { if (CONFIG.onAskRobot) CONFIG.onAskRobot(); }
 
@@ -903,37 +787,25 @@ function submitInput() {
     const input = document.getElementById('user-input');
     if (!input) return;
     const text = input.value.trim();
-    if (!text) return;
-    if (state.phase !== 'dialogue') return;
+    if (!text || state.phase !== 'dialogue') return;
     if (CONFIG.onSubmitInput) CONFIG.onSubmitInput(text);
 }
 
-/* ============================================================
-   ГЛОБАЛЬНЫЕ ОБРАБОТЧИКИ
-   ============================================================ */
 function bindGlobalEvents() {
     const input = document.getElementById('user-input');
     if (input) {
         input.addEventListener('keypress', e => {
-            if (e.key === 'Enter' && !document.getElementById('send-btn')?.disabled) {
-                submitInput();
-            }
+            if (e.key === 'Enter' && !document.getElementById('send-btn')?.disabled) submitInput();
         });
     }
-
     window.addEventListener('resize', () => {
         if (window.innerWidth > 900) {
-            const mainChat = document.getElementById('main-chat');
-            const robotPanel = document.getElementById('robot-panel');
-            const inputPanel = document.getElementById('input-panel');
-            const robotFooter = document.getElementById('robot-footer');
-            if (mainChat) mainChat.classList.remove('hidden-mobile');
-            if (robotPanel) robotPanel.classList.remove('active-mobile');
-            if (inputPanel) inputPanel.style.display = 'flex';
-            if (robotFooter) robotFooter.classList.remove('active-mobile');
+            document.getElementById('main-chat')?.classList.remove('hidden-mobile');
+            document.getElementById('robot-panel')?.classList.remove('active-mobile');
+            document.getElementById('input-panel') && (document.getElementById('input-panel').style.display = 'flex');
+            document.getElementById('robot-footer')?.classList.remove('active-mobile');
         }
     });
-
     let lastTouchEnd = 0;
     document.addEventListener('touchend', e => {
         const now = Date.now();
@@ -942,113 +814,73 @@ function bindGlobalEvents() {
     }, false);
 }
 
-/* ============================================================
-   ЗАПУСК СЦЕНАРИЯ
-   ============================================================ */
 function startScenario(options) {
     const { scenario, lessons, onFinal, config } = options;
-
     CONFIG._allSteps = scenario;
     CONFIG._lessons = lessons || {};
     CONFIG._onFinal = onFinal;
 
-    // onAskRobot
     CONFIG.onAskRobot = () => {
         if (state.phase !== 'await_robot' || !state.pendingLesson) return;
         const lessonNum = state.pendingLesson;
         state.pendingLesson = null;
         enableAskRobot(false, 'ОБУЧЕНИЕ В ПРОЦЕССЕ...');
-
         const lesson = CONFIG._lessons[lessonNum];
-        if (!lesson) {
-            console.warn(`⚠ Урок ${lessonNum} не найден.`);
-            enableAskRobot(true, 'МОЖЕТЕ ОБЩАТЬСЯ');
-            return;
-        }
-
-        // Найти шаг урока
+        if (!lesson) { console.warn(`⚠ Урок ${lessonNum} не найден.`); enableAskRobot(true, 'МОЖЕТЕ ОБЩАТЬСЯ'); return; }
         const lessonStep = scenario.find(s => s.lesson === lessonNum);
-        if (!lessonStep) {
-            console.warn(`⚠ Шаг с уроком ${lessonNum} не найден.`);
-            enableAskRobot(true, 'МОЖЕТЕ ОБЩАТЬСЯ');
-            return;
-        }
-
-        runLesson(lesson, () => {
-            // После урока — переход к следующему шагу (по resolveNext)
-            goNext(lessonStep, onFinal);
-        });
+        if (!lessonStep) { console.warn(`⚠ Шаг с уроком ${lessonNum} не найден.`); enableAskRobot(true, 'МОЖЕТЕ ОБЩАТЬСЯ'); return; }
+        runLesson(lesson, () => goNext(lessonStep, onFinal));
     };
 
-    // onSubmitInput
     CONFIG.onSubmitInput = async (text) => {
-        addMainMessage('user', text, 'ВЫ');
+        // ИСПРАВЛЕНО: Убран лишний аргумент 'ВЫ'
+        addMainMessage('user', text);
         document.getElementById('user-input').value = '';
         disableInput();
-
         const step = (CONFIG._allSteps || []).find(s => s.id === state.currentStepId);
         if (!step) return;
-
-        if (step.choices) {
-            showChoices(step, null, onFinal);
-            return;
-        }
-
+        if (step.choices) { showChoices(step, null, onFinal); return; }
         const result = checkAnswer(text, step);
-
         if (!result.ok) {
-            addMainMessage('npc', result.npcReply, CONFIG.npcs?.[state.currentNPC]?.name || 'NPC');
+            // ИСПРАВЛЕНО: Убран лишний аргумент имени
+            addMainMessage('npc', result.npcReply);
             addRobotMessage(`💬 ${result.robotReply}`);
             state.phase = 'dialogue';
             enableInput(step.context);
             return;
         }
-
         await goNext(step, onFinal);
     };
 
-    // onBoot
     CONFIG.onBoot = async () => {
         state.phase = 'intro';
         state.collectedInfo = {};
         state.robotExplained = { 1: false, 2: false, 3: false };
-
-        // Первый шаг — просто первый в массиве
         const firstStep = scenario && scenario.length ? scenario[0] : null;
-        if (!firstStep) {
-            console.warn('⚠ Сценарий пуст.');
-            return;
-        }
-
+        if (!firstStep) { console.warn('⚠ Сценарий пуст.'); return; }
         state.currentStepId = firstStep.id;
         if (firstStep.npc) state.currentNPC = firstStep.npc;
-
         await sleep(500);
         if (config.bootIntro) {
             for (const msg of config.bootIntro) {
-                if (msg.type === 'system') addMainMessage('system', msg.text);
-                else addMainMessage(msg.type, msg.text, msg.sender, msg.text_tr);
+                // ИСПРАВЛЕНО: Убран лишний аргумент sender
+                if (msg.type === 'system') addMainMessage('system', msg.text, msg.text_tr);
+                else addMainMessage(msg.type, msg.text, msg.text_tr);
                 await sleep(1200);
             }
         }
-
-        // Показать первый шаг
         if (firstStep.choices) {
             await showStepMessages(firstStep);
             showChoices(firstStep, null, onFinal);
         } else {
             await showStepMessages(firstStep);
-            const hasCheck = !!firstStep.check;
-            const hasKeywords = firstStep.keywords && firstStep.keywords.length > 0;
-            if (hasCheck || hasKeywords) {
+            if (firstStep.check || (firstStep.keywords && firstStep.keywords.length > 0)) {
                 state.phase = 'dialogue';
                 enableInput(firstStep.context || '📝 Продолжай');
             } else {
-                // Нет проверки — автоматический переход
                 await goNext(firstStep, onFinal);
             }
         }
-
         if (window.innerWidth <= 900) switchTab('chat');
     };
 
@@ -1056,254 +888,172 @@ function startScenario(options) {
 }
 
 /* ============================================================
-   📷 LIGHTBOX ДЛЯ ФОТО
+   📷 LIGHTBOX И 🎧 АУДИО-ПЛЕЕР
    ============================================================ */
 document.addEventListener('click', (e) => {
     const wrapper = e.target.closest('.scene-photo-wrapper');
-    if (wrapper) {
-        const img = wrapper.querySelector('.scene-photo');
-        if (!img) return;
-        
-        const lightbox = document.createElement('div');
-        lightbox.className = 'photo-lightbox';
-        
-        const caption = wrapper.getAttribute('data-caption') || '';
-        
-        lightbox.innerHTML = `
-            <div class="photo-lightbox-content">
-                <div class="photo-lightbox-close">✕</div>
-                <img src="${img.src}" alt="${img.alt || ''}">
-                ${caption ? `<div class="photo-lightbox-caption">${caption}</div>` : ''}
-            </div>
-        `;
-        
-        document.body.appendChild(lightbox);
-        
-        // Закрытие по клику на фон или крестик
-        lightbox.addEventListener('click', (ev) => {
-            if (ev.target === lightbox || ev.target.classList.contains('photo-lightbox-close')) {
-                lightbox.remove();
-            }
-        });
-        
-        // Закрытие по Escape
-        const escHandler = (ev) => {
-            if (ev.key === 'Escape') {
-                lightbox.remove();
-                document.removeEventListener('keydown', escHandler);
-            }
-        };
-        document.addEventListener('keydown', escHandler);
-    }
+    if (!wrapper) return;
+    const img = wrapper.querySelector('.scene-photo');
+    if (!img) return;
+    const lightbox = document.createElement('div');
+    lightbox.className = 'photo-lightbox';
+    const caption = wrapper.getAttribute('data-caption') || '';
+    lightbox.innerHTML = `<div class="photo-lightbox-content"><div class="photo-lightbox-close">✕</div><img src="${img.src}" alt="${img.alt || ''}">${caption ? `<div class="photo-lightbox-caption">${caption}</div>` : ''}</div>`;
+    document.body.appendChild(lightbox);
+    lightbox.addEventListener('click', (ev) => { if (ev.target === lightbox || ev.target.classList.contains('photo-lightbox-close')) lightbox.remove(); });
+    const escHandler = (ev) => { if (ev.key === 'Escape') { lightbox.remove(); document.removeEventListener('keydown', escHandler); } };
+    document.addEventListener('keydown', escHandler);
 });
 
-/* ============================================================
-   🎧 КАСТОМНЫЙ АУДИО-ПЛЕЕР
-   ============================================================ */
-
-// Инициализация всех плееров после загрузки страницы
 function initAudioPlayers() {
     document.querySelectorAll('.voice-message').forEach(voiceMsg => {
         const audio = voiceMsg.querySelector('audio');
-        if (!audio) return;
+        if (!audio || voiceMsg.querySelector('.custom-player')) return;
+        const player = document.createElement('div');
+        player.className = 'custom-player';
+        player.innerHTML = `<button class="play-btn" aria-label="Play">▶</button><div class="progress-container"><div class="progress-bar"></div></div><div class="time-display">0:00</div>`;
+        voiceMsg.querySelector('.voice-content').appendChild(player);
+        const playBtn = player.querySelector('.play-btn');
+        const progressContainer = player.querySelector('.progress-container');
+        const progressBar = player.querySelector('.progress-bar');
+        const timeDisplay = player.querySelector('.time-display');
         
-        // Создаём кастомный плеер, если ещё не создан
-        if (!voiceMsg.querySelector('.custom-player')) {
-            const player = document.createElement('div');
-            player.className = 'custom-player';
-            player.innerHTML = `
-                <button class="play-btn" aria-label="Play">▶</button>
-                <div class="progress-container">
-                    <div class="progress-bar"></div>
-                </div>
-                <div class="time-display">0:00</div>
-            `;
-            
-            const content = voiceMsg.querySelector('.voice-content');
-            content.appendChild(player);
-            
-            // Связываем элементы
-            const playBtn = player.querySelector('.play-btn');
-            const progressContainer = player.querySelector('.progress-container');
-            const progressBar = player.querySelector('.progress-bar');
-            const timeDisplay = player.querySelector('.time-display');
-            
-            // Play/Pause
-            playBtn.addEventListener('click', () => {
-                if (audio.paused) {
-                    // Останавливаем все другие аудио
-                    document.querySelectorAll('.voice-message audio').forEach(a => {
-                        if (a !== audio && !a.paused) {
-                            a.pause();
-                            const otherMsg = a.closest('.voice-message');
-                            if (otherMsg) {
-                                otherMsg.classList.remove('playing');
-                                const otherBtn = otherMsg.querySelector('.play-btn');
-                                if (otherBtn) otherBtn.textContent = '▶';
-                            }
-                        }
-                    });
-                    audio.play();
-                    playBtn.textContent = '⏸';
-                    voiceMsg.classList.add('playing');
-                } else {
-                    audio.pause();
-                    playBtn.textContent = '▶';
-                    voiceMsg.classList.remove('playing');
-                }
-            });
-            
-            // Обновление прогресса
-            audio.addEventListener('timeupdate', () => {
-                if (audio.duration) {
-                    const percent = (audio.currentTime / audio.duration) * 100;
-                    progressBar.style.width = percent + '%';
-                    timeDisplay.textContent = formatTime(audio.currentTime);
-                }
-            });
-            
-            // Клик по прогресс-бару для перемотки
-            progressContainer.addEventListener('click', (e) => {
-                const rect = progressContainer.getBoundingClientRect();
-                const percent = (e.clientX - rect.left) / rect.width;
-                audio.currentTime = percent * audio.duration;
-            });
-            
-            // Когда аудио закончилось
-            audio.addEventListener('ended', () => {
-                playBtn.textContent = '▶';
-                voiceMsg.classList.remove('playing');
-                progressBar.style.width = '0%';
-                timeDisplay.textContent = '0:00';
-            });
-            
-            // Обработка ошибок
-            audio.addEventListener('error', () => {
-                timeDisplay.textContent = 'ERR';
-                playBtn.disabled = true;
-                playBtn.style.opacity = '0.4';
-            });
-        }
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                document.querySelectorAll('.voice-message audio').forEach(a => {
+                    if (a !== audio && !a.paused) {
+                        a.pause();
+                        const otherMsg = a.closest('.voice-message');
+                        if (otherMsg) { otherMsg.classList.remove('playing'); const b = otherMsg.querySelector('.play-btn'); if (b) b.textContent = '▶'; }
+                    }
+                });
+                audio.play(); playBtn.textContent = '⏸'; voiceMsg.classList.add('playing');
+            } else { audio.pause(); playBtn.textContent = '▶'; voiceMsg.classList.remove('playing'); }
+        });
+        audio.addEventListener('timeupdate', () => { if (audio.duration) { progressBar.style.width = (audio.currentTime / audio.duration) * 100 + '%'; timeDisplay.textContent = formatTime(audio.currentTime); } });
+        progressContainer.addEventListener('click', (e) => { audio.currentTime = ((e.clientX - progressContainer.getBoundingClientRect().left) / progressContainer.getBoundingClientRect().width) * audio.duration; });
+        audio.addEventListener('ended', () => { playBtn.textContent = '▶'; voiceMsg.classList.remove('playing'); progressBar.style.width = '0%'; timeDisplay.textContent = '0:00'; });
+        audio.addEventListener('error', () => { timeDisplay.textContent = 'ERR'; playBtn.disabled = true; playBtn.style.opacity = '0.4'; });
     });
 }
 
-// Форматирование времени
 function formatTime(seconds) {
     if (isNaN(seconds)) return '0:00';
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+    return `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, '0')}`;
 }
 
-// Запускаем инициализацию при загрузке и после добавления новых сообщений
 const originalAddMainMessage = window.addMainMessage;
 if (originalAddMainMessage) {
-    const wrappedAddMainMessage = function(...args) {
+    window.addMainMessage = function(...args) {
         const result = originalAddMainMessage.apply(this, args);
         setTimeout(initAudioPlayers, 100);
         return result;
     };
-    window.addMainMessage = wrappedAddMainMessage;
 }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAudioPlayers);
+else initAudioPlayers();
 
-// Запуск при загрузке страницы
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAudioPlayers);
-} else {
-    initAudioPlayers();
-}
-
-// Также запускаем после каждого шага сценария
 const originalGoNext = window.goNext;
 if (originalGoNext) {
-    const wrappedGoNext = function(...args) {
+    window.goNext = function(...args) {
         const result = originalGoNext.apply(this, args);
         setTimeout(initAudioPlayers, 200);
         return result;
     };
-    window.goNext = wrappedGoNext;
 }
 
 /* ============================================================
-   🗄️ ГЛОБАЛЬНЫЙ АРХИВ АРТЕФАКТОВ
+   🗄️ УМНЫЙ АРХИВ (АВТОМАТИЧЕСКИЙ)
    ============================================================ */
-
 const ARTIFACTS_KEY = 'zeitschleife_artifacts';
+const NOTEBOOK_KEY = 'zs_grammar_notebook';
 
-// Все артефакты игры (добавляйте по мере создания)
-const ALL_ARTIFACTS = [
-    // День 2
-    { id: 'lisa_photo', name: 'Комната Йонаса', image: 'images/lisa_photo.jpg', description: 'Фрагмент #2: Поиск', day: 2 },
-    
-    // День 3
-    { id: 'jonas_diagram', name: 'Чертеж петли', image: 'images/jonas_diagram.jpg', description: 'Фрагмент #3: Расшифровка', day: 3 },
-    
-    // День 4 (заготовка)
-    // { id: 'garden_map', name: 'Карта сада', image: 'images/garden_map.jpg', description: 'Фрагмент #4: Путь', day: 4 },
-];
-
-function getArtifacts() {
-    try { return JSON.parse(localStorage.getItem(ARTIFACTS_KEY) || '[]'); }
-    catch { return []; }
+function getSavedArtifacts() {
+    try { return JSON.parse(localStorage.getItem(ARTIFACTS_KEY) || '{}'); }
+    catch { return {}; }
 }
 
-function collectArtifact(artifactId) {
-    const artifacts = getArtifacts();
-    if (!artifacts.includes(artifactId)) {
-        artifacts.push(artifactId);
-        localStorage.setItem(ARTIFACTS_KEY, JSON.stringify(artifacts));
-        
-        // Уведомление в чат робота
-        const artifact = ALL_ARTIFACTS.find(a => a.id === artifactId);
-        if (artifact && typeof addRobotMessage === 'function') {
-            addRobotMessage(`🔓 <strong>АРТЕФАКТ НАЙДЕН:</strong> ${artifact.name}`);
-        }
+function collectArtifact(artifactData) {
+    let id, name, image, description, day;
+    if (typeof artifactData === 'string') {
+        id = artifactData; name = 'Неизвестный артефакт'; image = ''; description = 'Данные не указаны';
+        day = parseInt(String(CONFIG.dayTag).replace(/[^0-9]/g, '')) || 0;
+    } else {
+        id = artifactData.id; name = artifactData.name || 'Артефакт'; image = artifactData.image || '';
+        description = artifactData.description || 'Найдено в игре';
+        day = artifactData.day || parseInt(String(CONFIG.dayTag).replace(/[^0-9]/g, '')) || 0;
+    }
+    const saved = getSavedArtifacts();
+    if (!saved[id]) {
+        saved[id] = { id, name, image, description, day };
+        localStorage.setItem(ARTIFACTS_KEY, JSON.stringify(saved));
+        if (typeof addRobotMessage === 'function') addRobotMessage(`🔓 <strong>АРТЕФАКТ НАЙДЕН:</strong> ${name}`);
     }
 }
 
-function hasArtifact(artifactId) {
-    return getArtifacts().includes(artifactId);
+function hasArtifact(artifactId) { return !!getSavedArtifacts()[artifactId]; }
+
+function saveGrammarToNotebook(dayNum, lessonNum, title, htmlContent) {
+    let notebook = JSON.parse(localStorage.getItem(NOTEBOOK_KEY) || '[]');
+    if (!notebook.find(item => item.day === dayNum && item.lesson === lessonNum)) {
+        notebook.push({ day: dayNum, lesson: lessonNum, title: title, html: htmlContent });
+        localStorage.setItem(NOTEBOOK_KEY, JSON.stringify(notebook));
+        if (typeof addRobotMessage === 'function') addRobotMessage(`📓 <strong>Правило сохранено в архив:</strong> ${title}`);
+    }
 }
 
-function openArchive(filterDay = null) {
-    const modal = document.getElementById('archive-modal');
+function renderArchivePhotos() {
     const grid = document.getElementById('archive-grid');
-    if (!modal || !grid) return;
-    
-    const artifacts = getArtifacts();
+    if (!grid) return;
+    const saved = getSavedArtifacts();
     grid.innerHTML = '';
-    
-    const filtered = filterDay 
-        ? ALL_ARTIFACTS.filter(a => a.day === filterDay)
-        : ALL_ARTIFACTS;
-    
-    filtered.forEach(artifact => {
+    const artifactsArray = Object.values(saved).sort((a, b) => a.day - b.day);
+    if (artifactsArray.length === 0) {
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #8b949e; padding: 40px;">Архив пуст. Ищите артефакты в игре.</p>';
+        return;
+    }
+    artifactsArray.forEach(artifact => {
         const card = document.createElement('div');
         card.className = 'archive-card';
-        
-        if (artifacts.includes(artifact.id)) {
-            card.innerHTML = `
-                <img src="${artifact.image}" alt="${artifact.name}" class="archive-image">
-                <div class="archive-info">
-                    <div class="archive-name">${artifact.name}</div>
-                    <div class="archive-desc">${artifact.description}</div>
-                </div>
-            `;
+        if (artifact.image) {
+            card.innerHTML = `<div class="scene-photo-wrapper" data-caption="${artifact.name}"><img src="${artifact.image}" alt="${artifact.name}" class="scene-photo"><span class="zoom-hint">🔍 КЛИК</span></div><div class="archive-info"><div class="archive-name">${artifact.name}</div><div class="archive-desc">День ${artifact.day}: ${artifact.description}</div></div>`;
         } else {
-            card.innerHTML = `
-                <div class="archive-placeholder">
-                    <div class="archive-question">?</div>
-                </div>
-                <div class="archive-info">
-                    <div class="archive-name">???</div>
-                    <div class="archive-desc">Данные повреждены</div>
-                </div>
-            `;
+            card.innerHTML = `<div class="archive-placeholder"><div class="archive-question">?</div></div><div class="archive-info"><div class="archive-name">${artifact.name}</div><div class="archive-desc">День ${artifact.day}: Данные повреждены</div></div>`;
         }
-        
         grid.appendChild(card);
     });
-    
+}
+
+function renderArchiveGrammar() {
+    const grid = document.getElementById('notebook-grid');
+    if (!grid) return;
+    let notebook = JSON.parse(localStorage.getItem(NOTEBOOK_KEY) || '[]');
+    grid.innerHTML = '';
+    if (notebook.length === 0) {
+        grid.innerHTML = '<p class="notebook-empty">Пусто. Пройдите урок, чтобы сохранить правило.</p>';
+        return;
+    }
+    notebook.sort((a, b) => (a.day - b.day) || (a.lesson - b.lesson));
+    notebook.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'notebook-card';
+        card.innerHTML = `<div class="notebook-card-header"><span class="notebook-day">День ${item.day}</span><span class="notebook-lesson">Урок ${item.lesson}</span></div><h3 class="notebook-title">${item.title}</h3><div class="notebook-text">${item.html}</div>`;
+        grid.appendChild(card);
+    });
+}
+
+function switchArchiveTab(tabName) {
+    document.querySelectorAll('.archive-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+    document.querySelectorAll('.archive-tab-content').forEach(content => content.classList.remove('active'));
+    document.getElementById(`archive-${tabName}`).classList.add('active');
+    if (tabName === 'photos') renderArchivePhotos();
+    else if (tabName === 'grammar') renderArchiveGrammar();
+}
+
+function openArchive() {
+    const modal = document.getElementById('archive-modal');
+    if (!modal) return;
+    switchArchiveTab('photos');
     modal.classList.add('active');
 }
 
@@ -1312,26 +1062,10 @@ function closeArchive() {
     if (modal) modal.classList.remove('active');
 }
 
-// Обработчики событий
 document.addEventListener('DOMContentLoaded', () => {
-    const archiveBtn = document.getElementById('archive-btn');
-    if (archiveBtn) {
-        archiveBtn.addEventListener('click', () => openArchive());
-    }
-    
-    const archiveClose = document.getElementById('archive-close');
-    if (archiveClose) {
-        archiveClose.addEventListener('click', closeArchive);
-    }
-    
+    document.getElementById('archive-btn')?.addEventListener('click', openArchive);
+    document.getElementById('archive-close')?.addEventListener('click', closeArchive);
     const modal = document.getElementById('archive-modal');
-    if (modal) {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeArchive();
-        });
-    }
-    
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeArchive();
-    });
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeArchive(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArchive(); });
 });

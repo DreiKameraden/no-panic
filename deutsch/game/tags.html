@@ -86,15 +86,28 @@
     </div>
 </div>
 
-<!-- Модальное окно архива -->
+<!-- Модальное окно архива (теперь с вкладками) -->
 <div id="archive-modal" class="archive-modal">
     <div class="archive-content">
         <div class="archive-header">
             <h2>🗄️ АРХИВ ПАМЯТИ</h2>
             <button id="archive-close" class="archive-close-btn">✕</button>
         </div>
-        <div id="archive-grid" class="archive-grid">
-            <!-- Артефакты будут добавлены через JavaScript -->
+        
+        <!-- Вкладки -->
+        <div class="archive-tabs">
+            <button class="archive-tab active" data-tab="photos" onclick="switchArchiveTab('photos')">📷 ФОТО</button>
+            <button class="archive-tab" data-tab="grammar" onclick="switchArchiveTab('grammar')">📓 ГРАММАТИКА</button>
+        </div>
+        
+        <!-- Контент: фото -->
+        <div id="archive-photos" class="archive-tab-content active">
+            <div id="archive-grid" class="archive-grid"></div>
+        </div>
+        
+        <!-- Контент: грамматика -->
+        <div id="archive-grammar" class="archive-tab-content">
+            <div id="notebook-grid" class="notebook-grid"></div>
         </div>
     </div>
 </div>
