@@ -667,6 +667,16 @@
         "title": "Freunde Episod 8"
       },
       "groups": ["FR"]
+    },
+    {
+      "id": "FR-9",
+      "level": "B1",
+      "hidden": true,
+      "material": {
+        "file": "materials/series/Freunde/S1/s1e9.md",
+        "title": "Freunde Episod 9"
+      },
+      "groups": ["FR"]
     }
 
   ],

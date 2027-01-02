@@ -1,6 +1,6 @@
 /* ============================================================
    UTILS.JS — универсальный движок ZEITSCHLEIFE
-   v7: Единый источник правды (npcs), чистые вызовы, оптимизация
+   v7.1: Подсказки после 3 ошибок, чистые подсказки
    ============================================================ */
 
 /* ---------- СОСТОЯНИЕ ---------- */
@@ -23,7 +23,8 @@ const state = {
     currentInputFirstTry: true,
     pendingLesson: null,
     currentNPC: null,
-    currentStepId: null
+    currentStepId: null,
+    currentStepErrors: 0 // <-- СЧЕТЧИК ОШИБОК НА ТЕКУЩЕМ ШАГЕ
 };
 
 /* ---------- КОНФИГ ДНЯ ---------- */
@@ -31,7 +32,7 @@ let CONFIG = {
     dayTag: 'TAG 1',
     chatHeader: '◈ КАНАЛ СВЯЗИ',
     bootMessages: ['ИНИЦИАЛИЗАЦИЯ СИСТЕМЫ...'],
-    npcs: {}, // ЕДИНСТВЕННОЕ место для данных о персонажах (name, emoji, color, bg, bgLight)
+    npcs: {},
     maxScore: 0,
     threshold: 0,
     thresholdPercent: 0.7,
@@ -51,8 +52,7 @@ let CONFIG = {
    ПРОГРЕСС ДНЕЙ
    ============================================================ */
 const COMPLETED_KEY = 'zeitschleife_completed';
-
-const TOTAL_DAYS = 10; // <-- ВЕРНИ ЭТУ СТРОКУ!
+const TOTAL_DAYS = 10;
 
 function getCompletedDays() {
     try { return JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]'); }
@@ -92,7 +92,7 @@ function initGame(config) {
         CONFIG.threshold = Math.floor(CONFIG.maxScore * CONFIG.thresholdPercent);
     }
 
-    CONFIG._allSteps = config.allSteps || [];
+    CONFIG._allSteps = config.allSteps || CONFIG._allSteps || [];
 
     document.title = `ZEITSCHLEIFE // ${CONFIG.dayTag}`;
     const dayTagEl = document.getElementById('day-tag');
@@ -105,7 +105,7 @@ function initGame(config) {
 }
 
 /* ============================================================
-   ПРОКРУТКА (Объединенная и умная)
+   ПРОКРУТКА
    ============================================================ */
 function scrollToBottom(container, force = false) {
     if (!container) return;
@@ -127,10 +127,8 @@ function addMainMessage(type, text, translation) {
     const msg = document.createElement('div');
     msg.className = `msg ${type}`;
 
-    // Берем ВСЕ данные из ОДНОГО места
     const entity = CONFIG.npcs?.[type] || (type === 'npc' ? CONFIG.npcs?.[state.currentNPC] : null);
 
-    // 1. Цвета и стили
     if (entity) {
         msg.setAttribute('data-npc', type === 'npc' ? state.currentNPC : type);
         if (entity.color) msg.style.setProperty('--npc-color', entity.color);
@@ -138,21 +136,16 @@ function addMainMessage(type, text, translation) {
         if (entity.bgLight) msg.style.setProperty('--npc-bg-light', entity.bgLight);
     }
 
-    // 2. Аватар
     const avatar = entity?.emoji || '👤';
-
-    // 3. Имя отправителя
     const displayName = entity?.name || '';
     const senderHtml = displayName ? `<div class="msg-sender">${displayName}</div>` : '';
 
-    // 4. Перевод
     let translateHtml = '';
     if (translation) {
         const safe = String(translation).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n');
         translateHtml = `<button class="translate-btn" onclick="showTranslation(this, '${safe}')">🌐</button>`;
     }
 
-    // 5. Сборка HTML
     msg.innerHTML = `
         <div class="msg-avatar">${avatar}</div>
         <div class="msg-body">
@@ -223,7 +216,7 @@ function updateChatBadge() {
 }
 
 /* ============================================================
-   ПОДСКАЗКА
+   ПОДСКАЗКА (ручная, по кнопке 💡)
    ============================================================ */
 function showHint() {
     if (state.phase !== 'dialogue') return;
@@ -232,6 +225,7 @@ function showHint() {
     addRobotMessage(`💡 Подсказка: <strong>${step.hint || '—'}</strong>`);
     state.hintUsed = true;
     state.currentInputFirstTry = false;
+    state.currentStepErrors = 0; // Сбрасываем счетчик после ручной подсказки
 }
 
 /* ============================================================
@@ -324,7 +318,7 @@ function checkAnswer(text, step) {
         return {
             ok: matchesKeywords(text, step.keywords),
             npcReply: '??? Ich verstehe nicht. Kannst du das wiederholen?',
-            robotReply: 'NPC не понял(а). Нажми 💡 для подсказки.'
+            robotReply: null // <-- УБРАНА ПОДСКАЗКА
         };
     }
 
@@ -333,20 +327,34 @@ function checkAnswer(text, step) {
     if (type === 'search' || type === 'sentence') {
         const allWordsPresent = target.every(word => normalized.includes(normalizeText(word)));
         if (!allWordsPresent) {
-            return { ok: false, npcReply: 'Nicht ganz. Achte auf alle notwendigen Wörter.', robotReply: `Убедись, что использовал все ключевые слова: ${target.join(', ')}` };
+            const missingCount = target.filter(word => !normalized.includes(normalizeText(word))).length;
+            return { 
+                ok: false, 
+                npcReply: 'Nicht ganz. Achte auf alle notwendigen Wörter.', 
+                robotReply: null, // <-- УБРАНА ПОДСКАЗКА
+                missingCount: missingCount // <-- ДОБАВЛЕНО ДЛЯ СЧЕТЧИКА
+            };
         }
         return { ok: true };
     }
 
     if (type === 'fixError') {
-        return { ok: keywords.some(c => normalized.includes(normalizeText(c))), npcReply: 'Nein, das ist nicht die Korrektur. Versuch es noch einmal.', robotReply: `Исправь ошибку: ${hint}` };
+        return { 
+            ok: keywords.some(c => normalized.includes(normalizeText(c))), 
+            npcReply: 'Nein, das ist nicht die Korrektur. Versuch es noch einmal.', 
+            robotReply: null // <-- УБРАНА ПОДСКАЗКА
+        };
     }
 
     if (type === 'translate') {
-        return { ok: matchesKeywords(text, keywords), npcReply: 'Nicht ganz. Versuch es noch einmal.', robotReply: `Подсказка: ${hint}` };
+        return { 
+            ok: matchesKeywords(text, keywords), 
+            npcReply: 'Nicht ganz. Versuch es noch einmal.', 
+            robotReply: null // <-- УБРАНА ПОДСКАЗКА
+        };
     }
 
-    return { ok: false, npcReply: '???', robotReply: 'Неизвестный тип проверки.' };
+    return { ok: false, npcReply: '???', robotReply: null };
 }
 
 /* ============================================================
@@ -367,13 +375,11 @@ async function showStepMessages(step) {
                 document.body.classList.add('screen-cracked');
                 setTimeout(() => document.body.classList.remove('screen-cracked'), 4000);
             }
-            // ИСПРАВЛЕНО: Убран лишний аргумент sender
             addMainMessage(msg.type, msg.text, msg.text_tr);
             await sleep(1200);
             continue;
         }
 
-        // Единая логика получения аватара для индикатора печати
         const entity = CONFIG.npcs?.[msg.type] || (msg.type === 'npc' ? CONFIG.npcs?.[state.currentNPC] : null);
         const avatar = entity?.emoji || '👤';
 
@@ -388,7 +394,6 @@ async function showStepMessages(step) {
         await sleep(typingDelay);
 
         typing.remove();
-        // ИСПРАВЛЕНО: Убран лишний аргумент sender
         addMainMessage(msg.type, msg.text, msg.text_tr);
         await sleep(400);
     }
@@ -421,12 +426,12 @@ async function goNext(step, onFinal) {
     if (typeof next.onEnter === 'function') next.onEnter();
 
     state.currentStepId = next.id;
+    state.currentStepErrors = 0; // <-- СБРОС СЧЕТЧИКА ОШИБОК
     if (next.npc) state.currentNPC = next.npc;
 
     if (next.lesson) {
         state.phase = 'await_robot';
         state.pendingLesson = next.lesson;
-        // ИСПРАВЛЕНО: Убран лишний аргумент
         addMainMessage('verter', 'Обнаружен пробел в знаниях. Обратитесь к ассистенту.');
         addRobotMessage('🤖 <strong>Обнаружен пробел в знаниях.</strong> Нажмите «ОБУЧЕНИЕ», чтобы начать урок.');
         await sleep(800);
@@ -489,7 +494,6 @@ async function showChoices(step, onChoice, onFinal) {
             block.style.opacity = '0';
             setTimeout(() => block.remove(), 400);
 
-            // ИСПРАВЛЕНО: Убран лишний аргумент 'ВЫ'
             addMainMessage('user', choice.text);
             await sleep(800);
 
@@ -835,7 +839,6 @@ function startScenario(options) {
     };
 
     CONFIG.onSubmitInput = async (text) => {
-        // ИСПРАВЛЕНО: Убран лишний аргумент 'ВЫ'
         addMainMessage('user', text);
         document.getElementById('user-input').value = '';
         disableInput();
@@ -844,13 +847,25 @@ function startScenario(options) {
         if (step.choices) { showChoices(step, null, onFinal); return; }
         const result = checkAnswer(text, step);
         if (!result.ok) {
-            // ИСПРАВЛЕНО: Убран лишний аргумент имени
+            state.currentStepErrors++; // <-- УВЕЛИЧИВАЕМ СЧЕТЧИК ОШИБОК
+            
             addMainMessage('npc', result.npcReply);
-            addRobotMessage(`💬 ${result.robotReply}`);
+            
+            // ПОДСКАЗКА ПОСЛЕ 3 ОШИБОК
+            if (state.currentStepErrors >= 3 && step.hint) {
+                addRobotMessage(`💡 <strong>Подсказка:</strong> ${step.hint}`);
+                state.hintUsed = true;
+                state.currentStepErrors = 0; // Сбрасываем, чтобы не спамить
+            } else if (state.currentStepErrors < 3) {
+                addRobotMessage(`❌ Неверно. Попытка ${state.currentStepErrors} из 3. Попробуй ещё раз.`);
+            }
+            
             state.phase = 'dialogue';
             enableInput(step.context);
             return;
         }
+        // Если ответ верный — сбрасываем счетчик
+        state.currentStepErrors = 0;
         await goNext(step, onFinal);
     };
 
@@ -861,11 +876,11 @@ function startScenario(options) {
         const firstStep = scenario && scenario.length ? scenario[0] : null;
         if (!firstStep) { console.warn('⚠ Сценарий пуст.'); return; }
         state.currentStepId = firstStep.id;
+        state.currentStepErrors = 0;
         if (firstStep.npc) state.currentNPC = firstStep.npc;
         await sleep(500);
         if (config.bootIntro) {
             for (const msg of config.bootIntro) {
-                // ИСПРАВЛЕНО: Убран лишний аргумент sender
                 if (msg.type === 'system') addMainMessage('system', msg.text, msg.text_tr);
                 else addMainMessage(msg.type, msg.text, msg.text_tr);
                 await sleep(1200);

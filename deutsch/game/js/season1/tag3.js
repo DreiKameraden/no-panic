@@ -1,7 +1,7 @@
 /* ============================================================
    TAG3.JS — день 3 «Расшифровка»
    Грамматика: спряжение глаголов (слабые, сильные, отделяемые приставки)
-   Сюжет: Марк открыл флешку, но она зашифрована. Игрок помогает расшифровать.
+   : Марк открыл флешку, но она зашифрована. Игрок помогает расшифровать.
    ============================================================ */
 
 const scenarioSteps = [
@@ -93,10 +93,14 @@ const scenarioSteps = [
         { type: 'system', text: '📄 РАСШИФРОВАННЫЙ ТЕКСТ:' },
         { type: 'system', text: '«Ich denke über die Zeit nach. Ich weiß, dass die Zeit relativ ist. Ich komme aus Ulm, aber ich lebe lange in Berlin. — A.E.»', text_tr: '«Я думаю о времени. Я знаю, что время относительно. Я родом из Ульма, но долго жил в Берлине. — А.Э.»' },
         { type: 'lisa', text: 'A.E.? Albert Einstein? Jonas war besessen von seiner Relativitätstheorie!', text_tr: 'А.Э.? Альберт Эйнштейн? Йонас был одержим его теорией относительности!' },
-        { type: 'mia', text: 'Das bedeutet... Jonas dachte, man kann die Zeit stoppen? Wie in einem Märchen?', text_tr: 'Это значит... Йонас думал, что можно остановить время? Как в сказке?' }
+        { type: 'mia', text: 'Das bedeutet... Jonas dachte, man kann die Zeit stoppen? Wie in einem Märchen?', text_tr: 'Это значит... Йонас думал, что можно остановить время? Как в сказке?' },
+        { type: 'mia', text: 'Onkel Jonas hat mir immer Geschichten erzählt, in denen die Zeit rückwärts lief. Ich dachte, das sind nur Märchen...', text_tr: 'Дядя Йонас всегда рассказывал мне истории, где время шло назад. Я думала, это просто сказки...' },
+        { type: 'lisa', text: 'Er hat uns nie als verrückt angesehen. Er hat uns nur... voraus gesehen.', text_tr: 'Он никогда не считал нас сумасшедшими. Он просто... видел дальше нас.' },
+        { type: 'mark', text: 'Ich habe ihn immer respektiert. Aber manchmal... hatte ich Angst vor seinen Ideen.', text_tr: 'Я всегда его уважал. Но иногда... мне было страшно от его идей.' }
+    
     ],
     choices: [
-        { text: 'Nicht stoppen. Sondern... wiederholen.', correct: true, next: 'trigger_lesson_2' },
+        { text: 'Also, gehen wie weiter?', correct: true, next: 'trigger_lesson_2' },
         { text: 'Vielleicht war er einfach verrückt.', correct: false, next: 'trigger_lesson_2' }
     ],
     question: 'Что ответить Мие?'
@@ -375,13 +379,22 @@ const scenarioSteps = [
     npc: 'mark',
     messages: [
         { type: 'mark', text: 'Ja! Die Schleife! Jonas hat eine Zeitschleife gebaut!', text_tr: 'Да! Петля! Йонас создал временную петлю!' },
-        { type: 'system', text: '📷 <img src="images/jonas_diagram.jpeg" class="scene-photo" alt="Чертеж петли">' },
+        { type: 'mark', 
+          text: '<div class="scene-photo-wrapper" data-caption=" Блокнот Йонаса // Фото от Mark"><img src="images/tag3.jpeg" class="scene-photo" alt="Рисунок Йоноса"><span class="zoom-hint">🔍 КЛИК</span></div>'},
         { type: 'lisa', text: 'Mein Gott... Das ist seine Handschrift. Er hat das alles geplant.', text_tr: 'Боже мой... Это его почерк. Он всё это спланировал.' },
-        { type: 'mia', text: 'Er wollte nicht weggehen. Er wollte zurückkommen.', text_tr: 'Он не хотел уходить. Он хотел вернуться.' }
+        { type: 'mia', text: 'Aber wo ist er dann?', text_tr: 'Но где же он тогда?' },
+        
+        { type: 'mark', text: 'Ich weiß es nicht. Ich war in seiner Wohnung, als ich den USB-Stick gesucht habe. Es wirkte, als wäre er seit einem Monat nicht mehr dort gewesen.', text_tr: 'Я не знаю. Я был у него в квартире, когда искал флешку. Было ощущение, что он там не появлялся уже месяц.' },
+        { type: 'lisa', text: 'Wir haben uns letzte Woche noch geschrieben. Aber seitdem kann ich ihn nicht erreichen.', text_tr: 'Мы переписывались с ним на той неделе. Но с тех пор я не могу до него дозвониться.' },
+        { type: 'lisa', text: 'Neulich war ich in der Wohnung, die er gemietet hatte, um näher an der Arbeit zu sein. Ihr erinnert euch doch, oder?', text_tr: 'Недавно я была в квартире, которую он снимал, чтобы быть поближе к работе. Ну, вы помните, да?' },
+        { type: 'mark', text: 'Ja. Du hast dort sein Notizbuch gefunden.', text_tr: 'Да. Ты нашла там его блокнот.' },
+        { type: 'lisa', text: 'Und dort war er ebenfalls seit Langem nicht mehr. Überall lag Staub.', text_tr: 'И там его тоже давно не было. Вся квартира была в пыли.' },
+        { type: 'mia', text: 'Zwei Wohnungen? Onkel Jonas hat doch immer gesagt, dass ein Zuhause reicht...', text_tr: 'Две квартиры? А дядя Йонас же всегда говорил, что одного дома достаточно...' },
+        { type: 'lisa', text: 'Er hat sich verändert, Mia. In den letzten Monaten. Die Arbeit hat ihn verschluckt.', text_tr: 'Он изменился, Мия. В последние месяцы. Работа поглотила его.' }
     ],
     onEnter: () => collectArtifact('jonas_diagram'), // <-- ДОБАВЛЯЕМ ЭТО
     choices: [
-        { text: 'Wir müssen zum See.', correct: true, next: 'final_assembly' }
+        { text: 'Hat er vielleicht noch Wihnung?', correct: true, next: 'final_assembly' }
     ],
     question: 'Что делать?'
 },
@@ -412,9 +425,16 @@ const scenarioSteps = [
     id: 'final_assembly',
     npc: 'mark',
     messages: [
-        { type: 'mark', text: 'Alle Fragmente sind da. Aber es fehlt noch eine Videodatei.', text_tr: 'Все фрагменты на месте. Но не хватает видеофайла.' },
-        { type: 'mark', text: 'Ich kann es nicht hier öffnen. Ich brauche den alten Computer am Waldsee.', text_tr: 'Я не могу открыть его здесь. Мне нужен старый компьютер у лесного озера.' },
-        { type: 'lisa', text: 'Dann fahren wir dorthin. Sofort.', text_tr: 'Тогда едем туда. Немедленно.' }
+        { type: 'lisa', text: 'Nein, ausgeschlossen. Das waren die einzigen beiden Wohnungen, in denen er gewohnt hat.', text_tr: 'Нет, исключено. Это были единственные две квартиры, в которых он жил.' },
+        { type: 'mia', text: 'Wartet mal, da ist doch noch das Landhaus.', text_tr: 'Погодите, но ведь есть ещё загородный дом.' },
+        { type: 'mark', text: 'Ein Landhaus?', text_tr: 'Загородный дом?' },
+        { type: 'mia', text: 'Ja. Wir haben dort oft den Sommer verbracht. Onkel Jonas hat es für seine Arbeit eingerichtet. Dort waren so viele Dinge, die ich nirgendwo sonst je gesehen habe. Und ein alter Computer im Keller.', text_tr: 'Да. Мы часто проводили там лето. Дядя Йонас оборудовал его для своей работы. Там было много вещей, которые я никогда нигде не видела. И старый компьютер в подвале.' },
+        { type: 'mark', text: 'Ein alter Computer... Das könnte es sein! Jonas hat seine wichtigsten Daten immer auf einem isolierten Rechner gespeichert. Kein Internet, keine Cloud.', text_tr: 'Старый компьютер... Это может быть оно! Йонас всегда хранил свои самые важные данные на изолированном компьютере. Никакого интернета, никакого облака.' },
+        { type: 'lisa', text: 'Wozu brauchst du diesen Computer, Mark?', text_tr: 'Зачем тебе этот компьютер, Марк?' },
+        { type: 'mark', text: 'Die Elemente sind zusammengeführt, aber die Hauptdatei ist verschlüsselt. Mein System kann sie nicht lesen. Wenn wir die Datei öffnen wollen, brauchen wir Jonas\' alten Rechner.', text_tr: 'Элементы собраны, но главный файл зашифрован. Моя система не может его прочитать. Если мы хотим открыть файл, нам нужен старый компьютер Йонаса.' },
+        { type: 'mia', text: 'Er hat immer so laut gesummt und roch nach Staub. Onkel Jonas hat gesagt, er ist "sicher, weil er alt ist".', text_tr: 'Он всегда так громко гудел и пах пылью. Дядя Йонас говорил, он "безопасный, потому что старый".' },
+        { type: 'mark', text: 'Genau. Das ist unser einziger Weg. Wir müssen zum Waldsee.', text_tr: 'Именно так. Это наш единственный путь. Нам нужно ехать к лесному озеру.' },
+        { type: 'lisa', text: 'Dann fahren wir. Sofort.', text_tr: 'Тогда едем. Немедленно.' }
     ],
     choices: [
         { text: 'Ich bin bereit.', correct: true, next: 'verter_final' }
@@ -514,7 +534,10 @@ const lessons = {
                         <strong style="color: #d2a8ff;">du:</strong> kannst, musst, darfst, sollst, willst, magst
                     </li>
                     <li style="padding: 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">
-                        <strong style="color: #d2a8ff;">wir / ihr / sie, Sie:</strong> können / könnt / dürfen (как инфинитив или с -t)
+                        <strong style="color: #d2a8ff;"> ihr </strong>  könnt / müsst / dürft
+                    </li>
+                    <li style="padding: 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">
+                        <strong style="color: #d2a8ff;">wir / sie, Sie:</strong> können / müssen / dürfen / sollen / wollen / mögen
                     </li>
                 </ul>
 
